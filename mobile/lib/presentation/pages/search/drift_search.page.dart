@@ -58,7 +58,9 @@ class DriftSearchPage extends HookConsumerWidget {
     final textSearchController = useTextEditingController();
     final appSettings = ref.read(appSettingsServiceProvider);
     final searchOrder = useState<SmartSearchOrder>(
-      appSettings.getSetting(AppSettingsEnum.smartSearchBestMatch) ? SmartSearchOrder.relevance : SmartSearchOrder.newest,
+      appSettings.getSetting(AppSettingsEnum.smartSearchBestMatch)
+          ? SmartSearchOrder.relevance
+          : SmartSearchOrder.newest,
     );
     final filter = useState<SearchFilter>(
       SearchFilter(

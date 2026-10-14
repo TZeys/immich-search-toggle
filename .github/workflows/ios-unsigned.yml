@@ -114,7 +114,7 @@ jobs:
       - name: Package IPA
         id: pkg
         run: |
-          APP=mobile/build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+          APP=$(ls -d mobile/build/ios/archive/*.xcarchive/Products/Applications/*.app | head -1)
           test -d "$APP"
           VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
           NAME="Immich-${VERSION}-sort-toggle.ipa"
@@ -122,15 +122,17 @@ jobs:
           cp -R "$APP" out/Payload/
           (cd out && zip -qry "$NAME" Payload)
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "app=out/Payload/$(basename "$APP")" >> "$GITHUB_OUTPUT"
           ls -la out
 
       - name: Inspect IPA
         run: |
-          APP=out/Payload/Runner.app
+          APP="${{ steps.pkg.outputs.app }}"
+          EXE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
-          lipo -info "$APP/Runner"
+          lipo -info "$APP/$EXE"
           ls "$APP/PlugIns" || true
           ls "$APP/Frameworks" | head -60
           if strings "$APP/Frameworks/App.framework/App" | grep -q "search_order_best_match"; then
