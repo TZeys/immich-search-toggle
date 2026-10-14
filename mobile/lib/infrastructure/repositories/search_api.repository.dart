@@ -19,9 +19,10 @@ class SearchApiRepository extends ApiRepository {
 
     if ((filter.context != null && filter.context!.isNotEmpty) ||
         (filter.assetId != null && filter.assetId!.isNotEmpty)) {
+      final query = filter.smartQuery;
       return _api.searchSmart(
         SmartSearchDto(
-          query: filter.context == null ? const Optional.absent() : Optional.present(filter.context!),
+          query: query == null ? const Optional.absent() : Optional.present(query),
           queryAssetId: filter.assetId == null ? const Optional.absent() : Optional.present(filter.assetId!),
           language: filter.language == null ? const Optional.absent() : Optional.present(filter.language!),
           country: filter.location.country == null

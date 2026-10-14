@@ -1,0 +1,146 @@
+name: Unsigned iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - 'i18n/**'
+      - '.github/workflows/ios-unsigned.yml'
+
+concurrency:
+  group: ios-unsigned
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.44.8'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Translations
+        run: |
+          dart run easy_localization:generate -S ../i18n
+          dart run bin/generate_keys.dart
+
+      - name: Analyze changed files
+        run: >
+          dart analyze --fatal-infos
+          lib/models/search/search_filter.model.dart
+          lib/infrastructure/repositories/search_api.repository.dart
+          lib/presentation/pages/search/drift_search.page.dart
+          lib/services/app_settings.service.dart
+          lib/domain/models/store.model.dart
+          test/unit/search_filter_order_test.dart
+
+      - name: Format check
+        continue-on-error: true
+        run: >
+          dart format --output=none --set-exit-if-changed
+          lib/models/search/search_filter.model.dart
+          lib/infrastructure/repositories/search_api.repository.dart
+          lib/presentation/pages/search/drift_search.page.dart
+          lib/services/app_settings.service.dart
+          lib/domain/models/store.model.dart
+          test/unit/search_filter_order_test.dart
+
+      - name: Unit test
+        run: flutter test test/unit/search_filter_order_test.dart
+
+  ios:
+    needs: check
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode_26.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+          fi
+          xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Dependencies and translations
+        working-directory: mobile
+        run: |
+          flutter pub get --enforce-lockfile
+          dart run easy_localization:generate -S ../i18n
+          dart run bin/generate_keys.dart
+
+      - name: Resolve Swift packages
+        working-directory: mobile
+        run: flutter build ios --config-only --release --no-codesign
+
+      - uses: actions/cache@v4
+        with:
+          path: mobile/ios/Pods
+          key: pods-${{ hashFiles('mobile/ios/Podfile.lock') }}
+
+      - name: CocoaPods
+        working-directory: mobile/ios
+        run: |
+          command -v pod || sudo gem install cocoapods
+          pod --version
+          pod install
+
+      - name: Build
+        working-directory: mobile
+        run: flutter build ipa --release --no-codesign
+
+      - name: Package IPA
+        id: pkg
+        run: |
+          APP=mobile/build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+          test -d "$APP"
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          NAME="Immich-${VERSION}-sort-toggle.ipa"
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          (cd out && zip -qry "$NAME" Payload)
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          ls -la out
+
+      - name: Inspect IPA
+        run: |
+          APP=out/Payload/Runner.app
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
+          lipo -info "$APP/Runner"
+          ls "$APP/PlugIns" || true
+          ls "$APP/Frameworks" | head -60
+          if strings "$APP/Frameworks/App.framework/App" | grep -q "search_order_best_match"; then
+            echo "toggle strings present in App.framework"
+          else
+            echo "::warning::toggle strings not found in App.framework"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: immich-ipa
+          path: out/${{ steps.pkg.outputs.name }}
+          retention-days: 14

@@ -19,11 +19,14 @@ import 'package:immich_mobile/presentation/pages/search/paginated_search.provide
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart';
 import 'package:immich_mobile/presentation/widgets/search/quick_date_picker.dart';
 import 'package:immich_mobile/presentation/widgets/timeline/timeline.widget.dart';
+import 'package:immich_mobile/providers/app_settings.provider.dart';
+import 'package:immich_mobile/providers/haptic_feedback.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/timeline.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/user_metadata.provider.dart';
 import 'package:immich_mobile/providers/search/search_input_focus.provider.dart';
 import 'package:immich_mobile/providers/server_info.provider.dart';
 import 'package:immich_mobile/routing/router.dart';
+import 'package:immich_mobile/services/app_settings.service.dart';
 import 'package:immich_mobile/widgets/common/feature_check.dart';
 import 'package:immich_mobile/widgets/common/search_field.dart';
 import 'package:immich_mobile/widgets/common/tag_picker.dart';
@@ -53,8 +56,13 @@ class DriftSearchPage extends HookConsumerWidget {
           : 'file_name_or_extension'.t(context: context),
     );
     final textSearchController = useTextEditingController();
+    final appSettings = ref.read(appSettingsServiceProvider);
+    final searchOrder = useState<SmartSearchOrder>(
+      appSettings.getSetting(AppSettingsEnum.smartSearchBestMatch) ? SmartSearchOrder.relevance : SmartSearchOrder.newest,
+    );
     final filter = useState<SearchFilter>(
       SearchFilter(
+        order: searchOrder.value,
         people: {},
         location: SearchLocationFilter(),
         camera: SearchCameraFilter(),
@@ -117,7 +125,7 @@ class DriftSearchPage extends HookConsumerWidget {
         locationCurrentFilterWidget.value = preFilter.location.city != null
             ? Text(preFilter.location.city!, style: context.textTheme.labelLarge)
             : null;
-        search(preFilter);
+        search(preFilter.copyWith(order: searchOrder.value));
       });
 
       return null;
@@ -473,6 +481,18 @@ class DriftSearchPage extends HookConsumerWidget {
       );
     }
 
+    toggleSearchOrder() {
+      final next = searchOrder.value == SmartSearchOrder.newest ? SmartSearchOrder.relevance : SmartSearchOrder.newest;
+      searchOrder.value = next;
+      ref.read(hapticFeedbackProvider.notifier).selectionClick();
+      unawaited(appSettings.setSetting(AppSettingsEnum.smartSearchBestMatch, next == SmartSearchOrder.relevance));
+      search(filter.value.copyWith(order: next));
+    }
+
+    final searchOrderLabel = searchOrder.value == SmartSearchOrder.newest
+        ? 'search_order_newest_first'.t(context: context)
+        : 'search_order_best_match'.t(context: context);
+
     handleTextSubmitted(String value) => search(switch (textSearchType.value) {
       TextSearchType.context => filter.value.copyWith(filename: '', context: value, description: '', ocr: ''),
       TextSearchType.filename => filter.value.copyWith(filename: value, context: '', description: '', ocr: ''),
@@ -638,6 +658,17 @@ class DriftSearchPage extends HookConsumerWidget {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   children: [
+                    if (serverFeatures.smartSearch &&
+                        (textSearchType.value == TextSearchType.context || filter.value.assetId != null))
+                      SearchFilterChip(
+                        key: const Key('search_order_chip'),
+                        icon: searchOrder.value == SmartSearchOrder.newest
+                            ? Icons.schedule_rounded
+                            : Icons.auto_awesome_outlined,
+                        onTap: toggleSearchOrder,
+                        label: searchOrderLabel,
+                        currentFilter: Text(searchOrderLabel, style: context.textTheme.labelLarge),
+                      ),
                     SearchFilterChip(
                       icon: Icons.people_alt_outlined,
                       onTap: showPeoplePicker,

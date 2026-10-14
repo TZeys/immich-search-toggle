@@ -225,8 +225,18 @@ class SearchDisplayFilters {
   int get hashCode => isNotInAlbum.hashCode ^ isArchive.hashCode ^ isFavorite.hashCode;
 }
 
+enum SmartSearchOrder {
+  newest('!date'),
+  relevance('!best');
+
+  const SmartSearchOrder(this.token);
+
+  final String token;
+}
+
 class SearchFilter {
   String? context;
+  SmartSearchOrder? order;
   String? filename;
   String? description;
   String? ocr;
@@ -245,6 +255,7 @@ class SearchFilter {
 
   SearchFilter({
     this.context,
+    this.order,
     this.filename,
     this.description,
     this.ocr,
@@ -282,8 +293,18 @@ class SearchFilter {
         mediaType == AssetType.other;
   }
 
+  String? get smartQuery {
+    final token = order?.token;
+    if (token == null) {
+      return context;
+    }
+    final text = context?.trim() ?? '';
+    return text.isEmpty ? token : '$text $token';
+  }
+
   SearchFilter copyWith({
     String? context,
+    SmartSearchOrder? order,
     String? filename,
     String? description,
     String? language,
@@ -300,6 +321,7 @@ class SearchFilter {
   }) {
     return SearchFilter(
       context: context ?? this.context,
+      order: order ?? this.order,
       filename: filename ?? this.filename,
       description: description ?? this.description,
       language: language ?? this.language,
@@ -318,7 +340,7 @@ class SearchFilter {
 
   @override
   String toString() {
-    return 'SearchFilter(context: $context, filename: $filename, description: $description, language: $language, ocr: $ocr, people: $people, location: $location, tagIds: $tagIds, camera: $camera, date: $date, display: $display, rating: $rating, mediaType: $mediaType, assetId: $assetId)';
+    return 'SearchFilter(context: $context, order: $order, filename: $filename, description: $description, language: $language, ocr: $ocr, people: $people, location: $location, tagIds: $tagIds, camera: $camera, date: $date, display: $display, rating: $rating, mediaType: $mediaType, assetId: $assetId)';
   }
 
   @override
@@ -328,6 +350,7 @@ class SearchFilter {
     }
 
     return other.context == context &&
+        other.order == order &&
         other.filename == filename &&
         other.description == description &&
         other.language == language &&
@@ -346,6 +369,7 @@ class SearchFilter {
   @override
   int get hashCode {
     return context.hashCode ^
+        order.hashCode ^
         filename.hashCode ^
         description.hashCode ^
         language.hashCode ^

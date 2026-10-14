@@ -1848,6 +1848,8 @@
   "search_no_people_named": "No people named \"{name}\"",
   "search_no_result": "No results found, try a different search term or combination",
   "search_options": "Search options",
+  "search_order_best_match": "Best match",
+  "search_order_newest_first": "Newest first",
   "search_page_search_photos_videos": "Search for your photos and videos",
   "search_page_view_all_button": "View all",
   "search_people": "Search people",
