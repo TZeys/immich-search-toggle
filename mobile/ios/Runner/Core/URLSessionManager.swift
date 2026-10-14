@@ -5,6 +5,7 @@ let CLIENT_CERT_LABEL = "app.alextran.immich.client_identity"
 let HEADERS_KEY = "immich.request_headers"
 let SERVER_URLS_KEY = "immich.server_urls"
 let APP_GROUP = Bundle.main.object(forInfoDictionaryKey: "AppGroupId") as! String
+let HAS_APP_GROUP = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: APP_GROUP) != nil
 let COOKIE_EXPIRY_DAYS: TimeInterval = 400
 
 enum AuthCookie: CaseIterable {
@@ -29,7 +30,7 @@ enum AuthCookie: CaseIterable {
 }
 
 extension UserDefaults {
-  static let group = UserDefaults(suiteName: APP_GROUP)!
+  static let group = HAS_APP_GROUP ? UserDefaults(suiteName: APP_GROUP)! : UserDefaults.standard
 }
 
 /// Manages a shared URLSession with SSL configuration support.
@@ -55,7 +56,9 @@ class URLSessionManager: NSObject {
     let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
     return "immich-ios/\(version)"
   }()
-  static let cookieStorage = HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier: APP_GROUP)
+  static let cookieStorage = HAS_APP_GROUP
+    ? HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier: APP_GROUP)
+    : HTTPCookieStorage.shared
   private static var serverUrls: [String] = []
   private static var isSyncing = false
 
