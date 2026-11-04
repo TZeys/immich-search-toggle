@@ -1,0 +1,410 @@
+From 48d1e12f1b2697409cdacf6e884046069c407d63 Mon Sep 17 00:00:00 2001
+From: tzeys <tzeytimo@gmail.com>
+Date: Mon, 10 Aug 2026 05:46:02 +0200
+Subject: [PATCH 1/2] smart search: optional reverse-chronological ordering
+
+Wraps the existing knn query as a candidate subquery with LIMIT N, then
+sorts that set by fileCreatedAt DESC (id DESC as tiebreaker) and paginates
+over it. All filters stay inside the candidate query.
+
+Off by default. With IMMICH_SEARCH_CHRONOLOGICAL unset or false the query
+builder is untouched and behaviour is identical to upstream.
+
+A per-search override can be typed into the query itself, which is the only
+channel that reaches the server unchanged from every client. The token is
+stripped before the text is encoded, so CLIP never sees it and the embedding
+cache still keys on the real query.
+
+IMMICH_SEARCH_CHRONOLOGICAL    enable (default false)
+IMMICH_SEARCH_CANDIDATE_LIMIT  candidate pool size (default 1000)
+IMMICH_SEARCH_MAX_DISTANCE     optional cosine distance cutoff (default none)
+IMMICH_SEARCH_RELEVANCE_TOKEN  force relevance for one search (default !best)
+IMMICH_SEARCH_CHRONO_TOKEN     force chronological for one search (default !date)
+---
+ server/src/repositories/search.repository.ts |   8 +
+ server/src/services/search.service.ts        |   5 +
+ server/src/utils/chrono-search.spec.ts       | 216 +++++++++++++++++++
+ server/src/utils/chrono-search.ts            |  83 +++++++
+ 4 files changed, 312 insertions(+)
+ create mode 100644 server/src/utils/chrono-search.spec.ts
+ create mode 100644 server/src/utils/chrono-search.ts
+
+diff --git a/server/src/repositories/search.repository.ts b/server/src/repositories/search.repository.ts
+index a49c17065..4d2233e33 100644
+--- a/server/src/repositories/search.repository.ts
++++ b/server/src/repositories/search.repository.ts
+@@ -10,6 +10,7 @@ import { AssetStatus, AssetType, AssetVisibility, VectorIndex } from 'src/enum.j
+ import { probes } from 'src/repositories/database.repository.js';
+ import { DB } from 'src/schema/index.js';
+ import { AssetExifTable } from 'src/schema/tables/asset-exif.table.js';
++import { buildChronoSmartSearch, getChronoSearchOptions } from 'src/utils/chrono-search.js';
+ import {
+   anyUuid,
+   searchAssetBuilder,
+@@ -93,6 +94,7 @@ export interface SearchExifOptions {
+ export interface SearchEmbeddingOptions {
+   embedding: string;
+   userIds: string[];
++  chronological?: boolean;
+ }
+ 
+ export interface SearchOcrOptions {
+@@ -322,8 +324,14 @@ export class SearchRepository {
+       throw new Error(`Invalid value for 'size': ${pagination.size}`);
+     }
+ 
++    const chrono = getChronoSearchOptions();
++
+     return this.db.transaction().execute(async (trx) => {
+       await sql`set local vchordrq.probes = ${sql.lit(probes[VectorIndex.Clip])}`.execute(trx);
++      if (options.chronological ?? chrono.enabled) {
++        const items = await buildChronoSmartSearch(trx, pagination, options, chrono).execute();
++        return paginationHelper(items, pagination.size);
++      }
+       const items = await searchAssetBuilderLegacy(trx, options)
+         .select(columns.searchAsset)
+         .innerJoin('smart_search', 'asset.id', 'smart_search.assetId')
+diff --git a/server/src/services/search.service.ts b/server/src/services/search.service.ts
+index 6c8f484fe..83ce81d01 100644
+--- a/server/src/services/search.service.ts
++++ b/server/src/services/search.service.ts
+@@ -27,6 +27,7 @@ import { AssetSearchScope } from 'src/repositories/search.repository.js';
+ import { BaseService } from 'src/services/base.service.js';
+ import { requireElevatedPermission } from 'src/utils/access.js';
+ import { getMyPartnerIds } from 'src/utils/asset.util.js';
++import { getChronoSearchOptions, takeChronoToken } from 'src/utils/chrono-search.js';
+ import { isSmartSearchEnabled } from 'src/utils/misc.js';
+ import { decodeSearchCursor, encodeSearchCursor } from 'src/utils/search-cursor.js';
+ import { applyLockedVisibilityPolicy, collectFilterIds } from 'src/utils/search-filter.js';
+@@ -179,6 +180,9 @@ export class SearchService extends BaseService {
+       throw new BadRequestException('Smart search is not enabled');
+     }
+ 
++    const chrono = getChronoSearchOptions();
++    const chronological = takeChronoToken(dto, chrono);
++
+     const userIds = this.getUserIdsToSearch(auth, dto.visibility);
+     const embedding = await this.resolveEmbedding(auth, dto, machineLearning);
+     const page = dto.page ?? 1;
+@@ -190,6 +194,7 @@ export class SearchService extends BaseService {
+         userIds: await userIds,
+         viewingUserId: auth.user.id,
+         embedding,
++        chronological,
+         visibility: dto.visibility ?? (auth.session?.hasElevatedPermission ? undefined : 'not-locked'),
+       },
+     );
+diff --git a/server/src/utils/chrono-search.spec.ts b/server/src/utils/chrono-search.spec.ts
+new file mode 100644
+index 000000000..1f7552adc
+--- /dev/null
++++ b/server/src/utils/chrono-search.spec.ts
+@@ -0,0 +1,216 @@
++import { Kysely } from 'kysely';
++import { AssetVisibility } from 'src/enum.js';
++import { SmartSearchOptions } from 'src/repositories/search.repository.js';
++import { DB } from 'src/schema/index.js';
++import { buildChronoSmartSearch, getChronoSearchOptions, takeChronoToken } from 'src/utils/chrono-search.js';
++import { getKyselyConfig } from 'src/utils/database.js';
++
++// never connects: only .compile() is called
++const db = new Kysely<DB>(getKyselyConfig({ connectionType: 'url', url: 'postgres://immich@localhost:5432/immich' }));
++
++const baseOptions = (overrides: Partial<SmartSearchOptions> = {}): SmartSearchOptions => ({
++  embedding: '[0.1,0.2,0.3]',
++  userIds: ['3fe388e4-2078-44d7-b36c-39d9dee3a657'],
++  visibility: 'not-locked',
++  ...overrides,
++});
++
++type ChronoOptions = ReturnType<typeof getChronoSearchOptions>;
++
++const chronoOptions = (overrides: Partial<ChronoOptions> = {}): ChronoOptions => ({
++  ...getChronoSearchOptions({}),
++  enabled: true,
++  ...overrides,
++});
++
++const compile = (options: Partial<SmartSearchOptions>, chrono: Partial<ChronoOptions>) =>
++  buildChronoSmartSearch(db, { page: 1, size: 100 }, baseOptions(options), chronoOptions(chrono)).compile();
++
++describe('getChronoSearchOptions', () => {
++  const defaults = {
++    enabled: false,
++    candidateLimit: 1000,
++    maxDistance: undefined,
++    relevanceToken: '!best',
++    chronoToken: '!date',
++  };
++
++  it('should default to upstream behaviour when nothing is set', () => {
++    expect(getChronoSearchOptions({})).toEqual(defaults);
++  });
++
++  it('should treat empty strings as unset', () => {
++    const env = {
++      IMMICH_SEARCH_CHRONOLOGICAL: '',
++      IMMICH_SEARCH_CANDIDATE_LIMIT: '',
++      IMMICH_SEARCH_MAX_DISTANCE: '',
++      IMMICH_SEARCH_RELEVANCE_TOKEN: '',
++      IMMICH_SEARCH_CHRONO_TOKEN: '',
++    };
++    expect(getChronoSearchOptions(env)).toEqual(defaults);
++  });
++
++  it.each(['true', '1', 'yes', 'on'])('should enable for %s', (value) => {
++    expect(getChronoSearchOptions({ IMMICH_SEARCH_CHRONOLOGICAL: value }).enabled).toBe(true);
++  });
++
++  it.each(['false', '0', 'no', 'off', 'invalid'])('should stay disabled for %s', (value) => {
++    expect(getChronoSearchOptions({ IMMICH_SEARCH_CHRONOLOGICAL: value }).enabled).toBe(false);
++  });
++
++  it('should read a valid candidate limit', () => {
++    expect(getChronoSearchOptions({ IMMICH_SEARCH_CANDIDATE_LIMIT: '250' }).candidateLimit).toBe(250);
++  });
++
++  it.each(['0', '-5', 'abc', '1.5', '999999999'])('should fall back to 1000 for limit %s', (value) => {
++    expect(getChronoSearchOptions({ IMMICH_SEARCH_CANDIDATE_LIMIT: value }).candidateLimit).toBe(1000);
++  });
++
++  it('should read a valid max distance', () => {
++    expect(getChronoSearchOptions({ IMMICH_SEARCH_MAX_DISTANCE: '0.45' }).maxDistance).toBe(0.45);
++  });
++
++  it.each(['-1', '3', 'abc'])('should ignore an out-of-range max distance %s', (value) => {
++    expect(getChronoSearchOptions({ IMMICH_SEARCH_MAX_DISTANCE: value }).maxDistance).toBeUndefined();
++  });
++});
++
++describe('takeChronoToken', () => {
++  const chrono = getChronoSearchOptions({});
++
++  it('should leave an ordinary query alone', () => {
++    const dto = { query: 'beach sunset' };
++    expect(takeChronoToken(dto, chrono)).toBeUndefined();
++    expect(dto.query).toBe('beach sunset');
++  });
++
++  it.each([
++    ['beach sunset !best', 'beach sunset'],
++    ['!best beach sunset', 'beach sunset'],
++    ['beach !best sunset', 'beach sunset'],
++    ['beach sunset !BEST', 'beach sunset'],
++  ])('should force relevance and strip the token from %s', (query, expected) => {
++    const dto = { query };
++    expect(takeChronoToken(dto, chrono)).toBe(false);
++    expect(dto.query).toBe(expected);
++  });
++
++  it('should force chronological with the chrono token', () => {
++    const dto = { query: 'beach sunset !date' };
++    expect(takeChronoToken(dto, chrono)).toBe(true);
++    expect(dto.query).toBe('beach sunset');
++  });
++
++  it('should let relevance win when both tokens are present', () => {
++    const dto = { query: 'beach !date !best' };
++    expect(takeChronoToken(dto, chrono)).toBe(false);
++  });
++
++  it.each(['best', 'the best beach', '!bestest', 'x!best', 'greatest!best'])(
++    'should not match %s as a token',
++    (query) => {
++      const dto = { query };
++      expect(takeChronoToken(dto, chrono)).toBeUndefined();
++      expect(dto.query).toBe(query);
++    },
++  );
++
++  it('should empty the query when the token is all there is', () => {
++    const dto = { query: '!best' };
++    expect(takeChronoToken(dto, chrono)).toBe(false);
++    expect(dto.query).toBe('');
++  });
++
++  it('should ignore an empty or missing query', () => {
++    expect(takeChronoToken({}, chrono)).toBeUndefined();
++    expect(takeChronoToken({ query: '' }, chrono)).toBeUndefined();
++  });
++
++  it('should honour custom tokens from the environment', () => {
++    const custom = getChronoSearchOptions({ IMMICH_SEARCH_RELEVANCE_TOKEN: '#relevant' });
++    const dto = { query: 'beach #relevant' };
++    expect(takeChronoToken(dto, custom)).toBe(false);
++    expect(dto.query).toBe('beach');
++  });
++
++  it('should disable a token when it is set to empty', () => {
++    const custom = { ...getChronoSearchOptions({}), relevanceToken: '' };
++    const dto = { query: 'beach !best' };
++    expect(takeChronoToken(dto, custom)).toBeUndefined();
++    expect(dto.query).toBe('beach !best');
++  });
++});
++
++describe('buildChronoSmartSearch', () => {
++  it('should order the outer query by fileCreatedAt desc with a stable tiebreaker', () => {
++    const { sql } = compile({}, {});
++    expect(sql).toContain('order by "asset"."fileCreatedAt" desc, "asset"."id" desc');
++  });
++
++  it('should keep the knn ordering and candidate limit inside the subquery', () => {
++    const { sql } = compile({}, { candidateLimit: 250 });
++    const subquery = sql.slice(sql.indexOf('('), sql.lastIndexOf(') as "asset"'));
++    expect(subquery).toContain('order by (smart_search.embedding <=>');
++    expect(subquery).toContain('limit');
++    expect(sql).toContain('inner join "smart_search"');
++  });
++
++  it('should paginate over the sorted candidate set, not the knn set', () => {
++    const { sql, parameters } = buildChronoSmartSearch(
++      db,
++      { page: 3, size: 50 },
++      baseOptions(),
++      chronoOptions({ candidateLimit: 400 }),
++    ).compile();
++
++    const outer = sql.slice(sql.lastIndexOf(') as "asset"'));
++    expect(outer).toContain('limit');
++    expect(outer).toContain('offset');
++    // candidate limit, then page size + 1, then offset
++    expect(parameters).toEqual(expect.arrayContaining([400, 51, 100]));
++  });
++
++  it('should apply the max distance cutoff inside the candidate query', () => {
++    const { sql, parameters } = compile({}, { maxDistance: 0.6 });
++    const subquery = sql.slice(sql.indexOf('('), sql.lastIndexOf(') as "asset"'));
++    expect(subquery).toContain('smart_search.embedding <=>');
++    expect(subquery).toMatch(/\)\s*<=\s*\$\d+/);
++    expect(parameters).toContain(0.6);
++  });
++
++  it('should omit the cutoff when no max distance is configured', () => {
++    const { sql } = compile({}, { maxDistance: undefined });
++    expect(sql).not.toMatch(/\)\s*<=\s*\$\d+/);
++  });
++
++  it('should apply every filter inside the candidate query so N candidates are N matches', () => {
++    const { sql } = compile(
++      {
++        personIds: ['a7b2c3d4-1111-2222-3333-444455556666'],
++        takenAfter: new Date('2024-01-01'),
++        takenBefore: new Date('2024-12-31'),
++        isFavorite: true,
++        visibility: AssetVisibility.Timeline,
++      },
++      {},
++    );
++
++    const outer = sql.slice(sql.lastIndexOf(') as "asset"'));
++    expect(outer).not.toContain('where');
++    expect(outer).not.toContain('join');
++
++    const subquery = sql.slice(sql.indexOf('('), sql.lastIndexOf(') as "asset"'));
++    expect(subquery).toContain('"asset"."ownerId"');
++    expect(subquery).toContain('"asset"."fileCreatedAt" >=');
++    expect(subquery).toContain('"asset"."fileCreatedAt" <=');
++    expect(subquery).toContain('"asset"."isFavorite"');
++    expect(subquery).toContain('"asset"."visibility"');
++    expect(subquery).toContain('"asset"."deletedAt" is null');
++    expect(subquery).toContain('has_people');
++  });
++
++  it('should deduplicate the asset_exif join when several exif filters are used', () => {
++    const { sql } = compile({ city: 'Berlin', make: 'Canon', model: 'R6', withExif: true }, {});
++    expect(sql.match(/inner join "asset_exif"/g)).toHaveLength(1);
++  });
++});
+diff --git a/server/src/utils/chrono-search.ts b/server/src/utils/chrono-search.ts
+new file mode 100644
+index 000000000..bffa4f89c
+--- /dev/null
++++ b/server/src/utils/chrono-search.ts
+@@ -0,0 +1,83 @@
++import { DeduplicateJoinsPlugin, Kysely, sql } from 'kysely';
++import { columns } from 'src/database.js';
++import type { SearchPaginationOptions, SmartSearchOptions } from 'src/repositories/search.repository.js';
++import { DB } from 'src/schema/index.js';
++import { searchAssetBuilderLegacy } from 'src/utils/database.js';
++import z from 'zod';
++
++const ChronoSearchSchema = z.object({
++  enabled: z.stringbool().catch(false),
++  candidateLimit: z.coerce.number().int().min(1).max(100_000).catch(1000),
++  maxDistance: z.coerce.number().min(0).max(2).optional().catch(undefined),
++  relevanceToken: z.string().trim().catch('!best'),
++  chronoToken: z.string().trim().catch('!date'),
++});
++
++export type ChronoSearchOptions = z.infer<typeof ChronoSearchSchema>;
++
++export const getChronoSearchOptions = (env: NodeJS.ProcessEnv = process.env): ChronoSearchOptions =>
++  ChronoSearchSchema.parse({
++    enabled: env.IMMICH_SEARCH_CHRONOLOGICAL || undefined,
++    candidateLimit: env.IMMICH_SEARCH_CANDIDATE_LIMIT || undefined,
++    maxDistance: env.IMMICH_SEARCH_MAX_DISTANCE || undefined,
++    relevanceToken: env.IMMICH_SEARCH_RELEVANCE_TOKEN || undefined,
++    chronoToken: env.IMMICH_SEARCH_CHRONO_TOKEN || undefined,
++  });
++
++const stripToken = (query: string, token: string) => {
++  if (!token) {
++    return { found: false, query };
++  }
++  const escaped = token.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
++  const stripped = query.replaceAll(new RegExp(String.raw`(^|\s)${escaped}(?=\s|$)`, 'gi'), ' ');
++  return { found: stripped !== query, query: stripped.replaceAll(/\s+/g, ' ').trim() };
++};
++
++/**
++ * Reads an ordering token out of the search text and removes it, so the token never
++ * reaches CLIP and the embedding cache still keys on the real query. Mutates dto.query.
++ * Returns undefined when no token was present, leaving the server default in charge.
++ */
++export const takeChronoToken = (dto: { query?: string }, chrono: ChronoSearchOptions): boolean | undefined => {
++  if (!dto.query) {
++    return undefined;
++  }
++
++  const relevance = stripToken(dto.query, chrono.relevanceToken);
++  if (relevance.found) {
++    dto.query = relevance.query;
++    return false;
++  }
++
++  const chronological = stripToken(dto.query, chrono.chronoToken);
++  if (chronological.found) {
++    dto.query = chronological.query;
++    return true;
++  }
++
++  return undefined;
++};
++
++export const buildChronoSmartSearch = (
++  db: Kysely<DB>,
++  pagination: SearchPaginationOptions,
++  options: SmartSearchOptions,
++  chrono: ChronoSearchOptions,
++) => {
++  const distance = sql<number>`(smart_search.embedding <=> ${options.embedding})`;
++  const candidates = searchAssetBuilderLegacy(db, options)
++    .select(columns.searchAsset)
++    .innerJoin('smart_search', 'asset.id', 'smart_search.assetId')
++    .$if(chrono.maxDistance !== undefined, (qb) => qb.where(distance, '<=', chrono.maxDistance!))
++    .orderBy(distance)
++    .limit(chrono.candidateLimit);
++
++  return db
++    .withPlugin(new DeduplicateJoinsPlugin())
++    .selectFrom(candidates.as('asset'))
++    .selectAll()
++    .orderBy('asset.fileCreatedAt', 'desc')
++    .orderBy('asset.id', 'desc')
++    .limit(pagination.size + 1)
++    .offset((pagination.page - 1) * pagination.size);
++};
+-- 
+2.39.5
+

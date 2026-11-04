@@ -1,0 +1,317 @@
+diff --git a/i18n/de.json b/i18n/de.json
+index 910166a..72ab0be 100644
+--- a/i18n/de.json
++++ b/i18n/de.json
+@@ -1848,6 +1848,8 @@
+   "search_no_people_named": "Keine Person mit dem Namen \"{name}\"",
+   "search_no_result": "Keine Ergebnisse gefunden, probiere eine andere Kombination oder einen anderen Suchbegriff",
+   "search_options": "Suchoptionen",
++  "search_order_best_match": "Beste Treffer",
++  "search_order_newest_first": "Neueste zuerst",
+   "search_page_search_photos_videos": "Nach deinen Fotos und Videos suchen",
+   "search_page_view_all_button": "Alle anzeigen",
+   "search_people": "Suche nach Personen",
+diff --git a/i18n/en.json b/i18n/en.json
+index 1dbd50e..be53a52 100644
+--- a/i18n/en.json
++++ b/i18n/en.json
+@@ -1848,6 +1848,8 @@
+   "search_no_people_named": "No people named \"{name}\"",
+   "search_no_result": "No results found, try a different search term or combination",
+   "search_options": "Search options",
++  "search_order_best_match": "Best match",
++  "search_order_newest_first": "Newest first",
+   "search_page_search_photos_videos": "Search for your photos and videos",
+   "search_page_view_all_button": "View all",
+   "search_people": "Search people",
+diff --git a/mobile/ios/Runner/Core/URLSessionManager.swift b/mobile/ios/Runner/Core/URLSessionManager.swift
+index 48963aa..5b8ac44 100644
+--- a/mobile/ios/Runner/Core/URLSessionManager.swift
++++ b/mobile/ios/Runner/Core/URLSessionManager.swift
+@@ -5,6 +5,7 @@ let CLIENT_CERT_LABEL = "app.alextran.immich.client_identity"
+ let HEADERS_KEY = "immich.request_headers"
+ let SERVER_URLS_KEY = "immich.server_urls"
+ let APP_GROUP = Bundle.main.object(forInfoDictionaryKey: "AppGroupId") as! String
++let HAS_APP_GROUP = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: APP_GROUP) != nil
+ let COOKIE_EXPIRY_DAYS: TimeInterval = 400
+ 
+ enum AuthCookie: CaseIterable {
+@@ -29,7 +30,7 @@ enum AuthCookie: CaseIterable {
+ }
+ 
+ extension UserDefaults {
+-  static let group = UserDefaults(suiteName: APP_GROUP)!
++  static let group = HAS_APP_GROUP ? UserDefaults(suiteName: APP_GROUP)! : UserDefaults.standard
+ }
+ 
+ /// Manages a shared URLSession with SSL configuration support.
+@@ -55,7 +56,9 @@ class URLSessionManager: NSObject {
+     let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
+     return "immich-ios/\(version)"
+   }()
+-  static let cookieStorage = HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier: APP_GROUP)
++  static let cookieStorage = HAS_APP_GROUP
++    ? HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier: APP_GROUP)
++    : HTTPCookieStorage.shared
+   private static var serverUrls: [String] = []
+   private static var isSyncing = false
+ 
+diff --git a/mobile/lib/domain/models/store.model.dart b/mobile/lib/domain/models/store.model.dart
+index be1b0c5..e5959fd 100644
+--- a/mobile/lib/domain/models/store.model.dart
++++ b/mobile/lib/domain/models/store.model.dart
+@@ -16,6 +16,8 @@ enum StoreKey<T> {
+   // Read-only Mode settings
+   readonlyModeEnabled<bool>._(138),
+ 
++  smartSearchBestMatch<bool>._(9100),
++
+   syncMigrationStatus<String>._(1013),
+ 
+   // Legacy keys that have been migrated to the new metadata store
+diff --git a/mobile/lib/infrastructure/repositories/search_api.repository.dart b/mobile/lib/infrastructure/repositories/search_api.repository.dart
+index 395d404..1c85e85 100644
+--- a/mobile/lib/infrastructure/repositories/search_api.repository.dart
++++ b/mobile/lib/infrastructure/repositories/search_api.repository.dart
+@@ -19,9 +19,10 @@ class SearchApiRepository extends ApiRepository {
+ 
+     if ((filter.context != null && filter.context!.isNotEmpty) ||
+         (filter.assetId != null && filter.assetId!.isNotEmpty)) {
++      final query = filter.smartQuery;
+       return _api.searchSmart(
+         SmartSearchDto(
+-          query: filter.context == null ? const Optional.absent() : Optional.present(filter.context!),
++          query: query == null ? const Optional.absent() : Optional.present(query),
+           queryAssetId: filter.assetId == null ? const Optional.absent() : Optional.present(filter.assetId!),
+           language: filter.language == null ? const Optional.absent() : Optional.present(filter.language!),
+           country: filter.location.country == null
+diff --git a/mobile/lib/models/search/search_filter.model.dart b/mobile/lib/models/search/search_filter.model.dart
+index 825acb3..d44780a 100644
+--- a/mobile/lib/models/search/search_filter.model.dart
++++ b/mobile/lib/models/search/search_filter.model.dart
+@@ -225,8 +225,18 @@ class SearchDisplayFilters {
+   int get hashCode => isNotInAlbum.hashCode ^ isArchive.hashCode ^ isFavorite.hashCode;
+ }
+ 
++enum SmartSearchOrder {
++  newest('!date'),
++  relevance('!best');
++
++  const SmartSearchOrder(this.token);
++
++  final String token;
++}
++
+ class SearchFilter {
+   String? context;
++  SmartSearchOrder? order;
+   String? filename;
+   String? description;
+   String? ocr;
+@@ -245,6 +255,7 @@ class SearchFilter {
+ 
+   SearchFilter({
+     this.context,
++    this.order,
+     this.filename,
+     this.description,
+     this.ocr,
+@@ -282,8 +293,18 @@ class SearchFilter {
+         mediaType == AssetType.other;
+   }
+ 
++  String? get smartQuery {
++    final token = order?.token;
++    if (token == null) {
++      return context;
++    }
++    final text = context?.trim() ?? '';
++    return text.isEmpty ? token : '$text $token';
++  }
++
+   SearchFilter copyWith({
+     String? context,
++    SmartSearchOrder? order,
+     String? filename,
+     String? description,
+     String? language,
+@@ -300,6 +321,7 @@ class SearchFilter {
+   }) {
+     return SearchFilter(
+       context: context ?? this.context,
++      order: order ?? this.order,
+       filename: filename ?? this.filename,
+       description: description ?? this.description,
+       language: language ?? this.language,
+@@ -318,7 +340,7 @@ class SearchFilter {
+ 
+   @override
+   String toString() {
+-    return 'SearchFilter(context: $context, filename: $filename, description: $description, language: $language, ocr: $ocr, people: $people, location: $location, tagIds: $tagIds, camera: $camera, date: $date, display: $display, rating: $rating, mediaType: $mediaType, assetId: $assetId)';
++    return 'SearchFilter(context: $context, order: $order, filename: $filename, description: $description, language: $language, ocr: $ocr, people: $people, location: $location, tagIds: $tagIds, camera: $camera, date: $date, display: $display, rating: $rating, mediaType: $mediaType, assetId: $assetId)';
+   }
+ 
+   @override
+@@ -328,6 +350,7 @@ class SearchFilter {
+     }
+ 
+     return other.context == context &&
++        other.order == order &&
+         other.filename == filename &&
+         other.description == description &&
+         other.language == language &&
+@@ -346,6 +369,7 @@ class SearchFilter {
+   @override
+   int get hashCode {
+     return context.hashCode ^
++        order.hashCode ^
+         filename.hashCode ^
+         description.hashCode ^
+         language.hashCode ^
+diff --git a/mobile/lib/presentation/pages/search/drift_search.page.dart b/mobile/lib/presentation/pages/search/drift_search.page.dart
+index 22546b8..fb53bb9 100644
+--- a/mobile/lib/presentation/pages/search/drift_search.page.dart
++++ b/mobile/lib/presentation/pages/search/drift_search.page.dart
+@@ -19,11 +19,14 @@ import 'package:immich_mobile/presentation/pages/search/paginated_search.provide
+ import 'package:immich_mobile/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/search/quick_date_picker.dart';
+ import 'package:immich_mobile/presentation/widgets/timeline/timeline.widget.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
++import 'package:immich_mobile/providers/haptic_feedback.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/timeline.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/user_metadata.provider.dart';
+ import 'package:immich_mobile/providers/search/search_input_focus.provider.dart';
+ import 'package:immich_mobile/providers/server_info.provider.dart';
+ import 'package:immich_mobile/routing/router.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/widgets/common/feature_check.dart';
+ import 'package:immich_mobile/widgets/common/search_field.dart';
+ import 'package:immich_mobile/widgets/common/tag_picker.dart';
+@@ -53,8 +56,15 @@ class DriftSearchPage extends HookConsumerWidget {
+           : 'file_name_or_extension'.t(context: context),
+     );
+     final textSearchController = useTextEditingController();
++    final appSettings = ref.read(appSettingsServiceProvider);
++    final searchOrder = useState<SmartSearchOrder>(
++      appSettings.getSetting(AppSettingsEnum.smartSearchBestMatch)
++          ? SmartSearchOrder.relevance
++          : SmartSearchOrder.newest,
++    );
+     final filter = useState<SearchFilter>(
+       SearchFilter(
++        order: searchOrder.value,
+         people: {},
+         location: SearchLocationFilter(),
+         camera: SearchCameraFilter(),
+@@ -117,7 +127,7 @@ class DriftSearchPage extends HookConsumerWidget {
+         locationCurrentFilterWidget.value = preFilter.location.city != null
+             ? Text(preFilter.location.city!, style: context.textTheme.labelLarge)
+             : null;
+-        search(preFilter);
++        search(preFilter.copyWith(order: searchOrder.value));
+       });
+ 
+       return null;
+@@ -473,6 +483,18 @@ class DriftSearchPage extends HookConsumerWidget {
+       );
+     }
+ 
++    toggleSearchOrder() {
++      final next = searchOrder.value == SmartSearchOrder.newest ? SmartSearchOrder.relevance : SmartSearchOrder.newest;
++      searchOrder.value = next;
++      ref.read(hapticFeedbackProvider.notifier).selectionClick();
++      unawaited(appSettings.setSetting(AppSettingsEnum.smartSearchBestMatch, next == SmartSearchOrder.relevance));
++      search(filter.value.copyWith(order: next));
++    }
++
++    final searchOrderLabel = searchOrder.value == SmartSearchOrder.newest
++        ? 'search_order_newest_first'.t(context: context)
++        : 'search_order_best_match'.t(context: context);
++
+     handleTextSubmitted(String value) => search(switch (textSearchType.value) {
+       TextSearchType.context => filter.value.copyWith(filename: '', context: value, description: '', ocr: ''),
+       TextSearchType.filename => filter.value.copyWith(filename: value, context: '', description: '', ocr: ''),
+@@ -638,6 +660,17 @@ class DriftSearchPage extends HookConsumerWidget {
+                   scrollDirection: Axis.horizontal,
+                   padding: const EdgeInsets.symmetric(horizontal: 16),
+                   children: [
++                    if (serverFeatures.smartSearch &&
++                        (textSearchType.value == TextSearchType.context || filter.value.assetId != null))
++                      SearchFilterChip(
++                        key: const Key('search_order_chip'),
++                        icon: searchOrder.value == SmartSearchOrder.newest
++                            ? Icons.schedule_rounded
++                            : Icons.auto_awesome_outlined,
++                        onTap: toggleSearchOrder,
++                        label: searchOrderLabel,
++                        currentFilter: Text(searchOrderLabel, style: context.textTheme.labelLarge),
++                      ),
+                     SearchFilterChip(
+                       icon: Icons.people_alt_outlined,
+                       onTap: showPeoplePicker,
+diff --git a/mobile/lib/services/app_settings.service.dart b/mobile/lib/services/app_settings.service.dart
+index 28bce32..954bcd4 100644
+--- a/mobile/lib/services/app_settings.service.dart
++++ b/mobile/lib/services/app_settings.service.dart
+@@ -5,6 +5,7 @@ enum AppSettingsEnum<T> {
+   advancedTroubleshooting<bool>(StoreKey.advancedTroubleshooting, null, false),
+   manageLocalMediaAndroid<bool>(StoreKey.manageLocalMediaAndroid, null, false),
+   enableHapticFeedback<bool>(StoreKey.enableHapticFeedback, null, true),
++  smartSearchBestMatch<bool>(StoreKey.smartSearchBestMatch, null, false),
+   readonlyModeEnabled<bool>(StoreKey.readonlyModeEnabled, "readonlyModeEnabled", false);
+ 
+   const AppSettingsEnum(this.storeKey, this.hiveKey, this.defaultValue);
+diff --git a/mobile/test/unit/search_filter_order_test.dart b/mobile/test/unit/search_filter_order_test.dart
+new file mode 100644
+index 0000000..b6700a5
+--- /dev/null
++++ b/mobile/test/unit/search_filter_order_test.dart
+@@ -0,0 +1,48 @@
++import 'package:flutter_test/flutter_test.dart';
++import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
++import 'package:immich_mobile/models/search/search_filter.model.dart';
++
++SearchFilter _filter({String? context, String? assetId, SmartSearchOrder? order}) => SearchFilter(
++  context: context,
++  assetId: assetId,
++  order: order,
++  people: {},
++  location: SearchLocationFilter(),
++  camera: SearchCameraFilter(),
++  date: SearchDateFilter(),
++  display: SearchDisplayFilters(isNotInAlbum: false, isArchive: false, isFavorite: false),
++  rating: SearchRatingFilter(),
++  mediaType: AssetType.other,
++);
++
++void main() {
++  group('SearchFilter.smartQuery', () {
++    test('passes the text through untouched when no order is set', () {
++      expect(_filter(context: 'beach').smartQuery, 'beach');
++      expect(_filter().smartQuery, isNull);
++    });
++
++    test('appends the newest-first token', () {
++      expect(_filter(context: 'beach at sunset', order: SmartSearchOrder.newest).smartQuery, 'beach at sunset !date');
++    });
++
++    test('appends the best-match token', () {
++      expect(_filter(context: '  dog  ', order: SmartSearchOrder.relevance).smartQuery, 'dog !best');
++    });
++
++    test('sends only the token for a similar-photos search', () {
++      expect(_filter(assetId: 'a1', order: SmartSearchOrder.relevance).smartQuery, '!best');
++      expect(_filter(context: '', assetId: 'a1', order: SmartSearchOrder.newest).smartQuery, '!date');
++    });
++
++    test('order takes part in equality so flipping it re-runs the search', () {
++      final a = _filter(context: 'cat', order: SmartSearchOrder.newest);
++      expect(a == a.copyWith(order: SmartSearchOrder.newest), isTrue);
++      expect(a == a.copyWith(order: SmartSearchOrder.relevance), isFalse);
++    });
++
++    test('order alone does not make a search', () {
++      expect(_filter(order: SmartSearchOrder.relevance).isEmpty, isTrue);
++    });
++  });
++}
