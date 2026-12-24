@@ -1,0 +1,4326 @@
+diff --git a/i18n/de.json b/i18n/de.json
+index 72ab0be..ccdb3e9 100644
+--- a/i18n/de.json
++++ b/i18n/de.json
+@@ -852,6 +852,10 @@
+   "delete_others": "Andere löschen",
+   "delete_permanently": "Endgültig löschen",
+   "delete_permanently_action_prompt": "{count} endgültig gelöscht",
++  "delete_server_only_confirmation": "Davon gibt es keine Kopie auf deinem Handy. Es wird auf dem Server in den Papierkorb verschoben.",
++  "delete_setting_local_subtitle": "Beim Löschen eines Fotos oder Videos wird auch die Kopie auf diesem Handy gelöscht. Wenn aus, landet es nur auf dem Server im Papierkorb.",
++  "delete_setting_local_title": "Auch von diesem Handy löschen",
++  "delete_setting_title": "Löschen",
+   "delete_shared_link": "geteilten Link löschen",
+   "delete_shared_link_dialog_title": "Geteilten Link löschen",
+   "delete_tag": "Tag löschen",
+@@ -923,19 +927,40 @@
+   "edit_user": "Nutzer bearbeiten",
+   "edit_workflow": "Workflow bearbeiten",
+   "editor": "Bearbeiten",
++  "editor_declined": "Nicht gespeichert, die Änderung wurde nicht erlaubt",
+   "editor_discard_edits_confirm": "Änderungen verwerfen",
+   "editor_discard_edits_prompt": "Es sind ungespeicherte Änderungen vorhanden. Sicher, dass diese verworfen werden sollen?",
+   "editor_discard_edits_title": "Änderungen verwerfen?",
++  "editor_draw": "Zeichnen",
+   "editor_edits_applied_error": "Änderungen konnten nicht angewendet werden",
+   "editor_edits_applied_success": "Änderungen erfolgreich angewendet",
++  "editor_eraser": "Radierer",
+   "editor_flip_horizontal": "Horizontal spiegeln",
+   "editor_flip_vertical": "Vertikal spiegeln",
+   "editor_handle_corner": "{corner, select, top_left {Oben links} top_right {Oben rechts} bottom_left {Unten links} bottom_right {Unten rechts} other {A}} Eckgriff",
+   "editor_handle_edge": "{edge, select, top {Oben} bottom {Unten} left {Links} right {Rechts} other {Ein}} Kantenanfasser",
++  "editor_highlighter": "Textmarker",
++  "editor_live_photo_note": "Das ist ein Live Photo. Die bearbeitete Version wird ein normales Foto ohne Bewegung.",
++  "editor_open_failed": "Konnte nicht zum Bearbeiten geöffnet werden: {error}",
+   "editor_orientation": "Ausrichtung",
++  "editor_pen": "Stift",
++  "editor_redo": "Wiederholen",
+   "editor_reset_all_changes": "Änderungen zurücksetzen",
++  "editor_revert": "Bearbeitung auf dem Server entfernen",
+   "editor_rotate_left": "Um 90° gegen den Uhrzeigersinn drehen",
+   "editor_rotate_right": "Um 90° im Uhrzeigersinn drehen",
++  "editor_save_copy": "Als Kopie speichern",
++  "editor_save_copy_subtitle": "Behält das Original und legt die bearbeitete Version daneben",
++  "editor_save_failed": "Speichern fehlgeschlagen: {error}",
++  "editor_save_original": "Als Original speichern",
++  "editor_save_original_subtitle": "Ersetzt es auf dem Server und auf diesem Handy. Die alte Version kommt in den Server-Papierkorb.",
++  "editor_saved": "Gespeichert",
++  "editor_stage_finishing": "Wird abgeschlossen",
++  "editor_stage_phone": "Wird auf dem Handy gespeichert",
++  "editor_stage_rendering": "Bearbeitung wird angewendet",
++  "editor_stage_uploading": "Wird hochgeladen",
++  "editor_trim": "Kürzen",
++  "editor_trim_length": "Länge {length}",
+   "email": "E-Mail",
+   "email_notifications": "E-Mail Benachrichtigungen",
+   "empty_folder": "Dieser Ordner ist leer",
+diff --git a/i18n/en.json b/i18n/en.json
+index be53a52..8fb5eaa 100644
+--- a/i18n/en.json
++++ b/i18n/en.json
+@@ -852,6 +852,10 @@
+   "delete_others": "Delete others",
+   "delete_permanently": "Delete permanently",
+   "delete_permanently_action_prompt": "{count} deleted permanently",
++  "delete_server_only_confirmation": "There is no copy of this on your phone. It will be moved to the trash on the server.",
++  "delete_setting_local_subtitle": "Deleting a photo or video also deletes the copy on this phone. When off, it is only moved to the trash on the server.",
++  "delete_setting_local_title": "Also delete from this phone",
++  "delete_setting_title": "Deleting",
+   "delete_shared_link": "Delete shared link",
+   "delete_shared_link_dialog_title": "Delete Shared Link",
+   "delete_tag": "Delete tag",
+@@ -923,19 +927,40 @@
+   "edit_user": "Edit user",
+   "edit_workflow": "Edit workflow",
+   "editor": "Editor",
++  "editor_declined": "Not saved, the change was not allowed",
+   "editor_discard_edits_confirm": "Discard edits",
+   "editor_discard_edits_prompt": "You have unsaved edits. Are you sure you want to discard them?",
+   "editor_discard_edits_title": "Discard edits?",
++  "editor_draw": "Draw",
+   "editor_edits_applied_error": "Failed to apply edits",
+   "editor_edits_applied_success": "Edits applied successfully",
++  "editor_eraser": "Eraser",
+   "editor_flip_horizontal": "Flip horizontal",
+   "editor_flip_vertical": "Flip vertical",
+   "editor_handle_corner": "{corner, select, top_left {Top-left} top_right {Top-right} bottom_left {Bottom-left} bottom_right {Bottom-right} other {A}} corner handle",
+   "editor_handle_edge": "{edge, select, top {Top} bottom {Bottom} left {Left} right {Right} other {An}} edge handle",
++  "editor_highlighter": "Highlighter",
++  "editor_live_photo_note": "This is a Live Photo. The edited version will be a still photo without the motion part.",
++  "editor_open_failed": "Could not open this for editing: {error}",
+   "editor_orientation": "Orientation",
++  "editor_pen": "Pen",
++  "editor_redo": "Redo",
+   "editor_reset_all_changes": "Reset changes",
++  "editor_revert": "Remove the edits made on the server",
+   "editor_rotate_left": "Rotate 90° counterclockwise",
+   "editor_rotate_right": "Rotate 90° clockwise",
++  "editor_save_copy": "Save as copy",
++  "editor_save_copy_subtitle": "Keeps the original and adds the edited version next to it",
++  "editor_save_failed": "Could not save: {error}",
++  "editor_save_original": "Save as original",
++  "editor_save_original_subtitle": "Replaces it on the server and on this phone. The old version goes to the server trash.",
++  "editor_saved": "Saved",
++  "editor_stage_finishing": "Finishing",
++  "editor_stage_phone": "Saving to your phone",
++  "editor_stage_rendering": "Applying your edits",
++  "editor_stage_uploading": "Uploading",
++  "editor_trim": "Trim",
++  "editor_trim_length": "Length {length}",
+   "email": "Email",
+   "email_notifications": "Email notifications",
+   "empty_folder": "This folder is empty",
+diff --git a/mobile/ios/EditorTests/FlutterStub.swift b/mobile/ios/EditorTests/FlutterStub.swift
+new file mode 100644
+index 0000000..fe35293
+--- /dev/null
++++ b/mobile/ios/EditorTests/FlutterStub.swift
+@@ -0,0 +1,19 @@
++import Foundation
++
++public protocol FlutterBinaryMessenger: NSObjectProtocol {}
++
++public typealias FlutterResult = (Any?) -> Void
++
++public class FlutterMethodCall: NSObject {
++  public let method = ""
++  public let arguments: Any? = nil
++}
++
++public class FlutterError: NSObject {
++  public init(code: String, message: String?, details: Any?) {}
++}
++
++public class FlutterMethodChannel: NSObject {
++  public init(name: String, binaryMessenger: FlutterBinaryMessenger) {}
++  public func setMethodCallHandler(_ handler: ((FlutterMethodCall, @escaping FlutterResult) -> Void)?) {}
++}
+diff --git a/mobile/ios/EditorTests/PHAssetStub.swift b/mobile/ios/EditorTests/PHAssetStub.swift
+new file mode 100644
+index 0000000..38692ed
+--- /dev/null
++++ b/mobile/ios/EditorTests/PHAssetStub.swift
+@@ -0,0 +1,5 @@
++import Photos
++
++extension PHAsset {
++  func getResource() -> PHAssetResource? { nil }
++}
+diff --git a/mobile/ios/EditorTests/main.swift b/mobile/ios/EditorTests/main.swift
+new file mode 100644
+index 0000000..2f95b71
+--- /dev/null
++++ b/mobile/ios/EditorTests/main.swift
+@@ -0,0 +1,246 @@
++import AVFoundation
++import CoreImage
++import Foundation
++import ImageIO
++import UniformTypeIdentifiers
++
++setvbuf(stdout, nil, _IONBF, 0)
++var failures = 0
++func check(_ ok: Bool, _ what: String) {
++  print((ok ? "ok    " : "FAIL  ") + what)
++  if !ok { failures += 1 }
++}
++
++let work = FileManager.default.temporaryDirectory.appendingPathComponent("editor-tests-\(UUID().uuidString)")
++try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
++let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
++
++func canvas(_ width: Int, _ height: Int) -> CGContext {
++  CGContext(
++    data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: srgb,
++    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
++}
++
++func quadrants(_ width: Int, _ height: Int) -> CGImage {
++  let c = canvas(width, height)
++  let w = CGFloat(width) / 2
++  let h = CGFloat(height) / 2
++  let parts: [(CGFloat, CGFloat, [CGFloat])] = [
++    (0, h, [1, 0, 0, 1]), (w, h, [0, 1, 0, 1]), (0, 0, [0, 0, 1, 1]), (w, 0, [1, 1, 0, 1]),
++  ]
++  for (x, y, color) in parts {
++    c.setFillColor(CGColor(colorSpace: srgb, components: color)!)
++    c.fill(CGRect(x: x, y: y, width: w, height: h))
++  }
++  return c.makeImage()!
++}
++
++func name(_ image: CGImage, _ x: Double, _ y: Double) -> String {
++  let c = canvas(1, 1)
++  let w = CGFloat(image.width)
++  let h = CGFloat(image.height)
++  c.interpolationQuality = .none
++  c.draw(image, in: CGRect(x: -(CGFloat(x) * w).rounded(.down), y: -((1 - CGFloat(y)) * h).rounded(.down), width: w, height: h))
++  let p = c.data!.assumingMemoryBound(to: UInt8.self)
++  let on = (p[0] > 150, p[1] > 150, p[2] > 150)
++  switch on {
++  case (true, false, false): return "R"
++  case (false, true, false): return "G"
++  case (false, false, true): return "B"
++  case (true, true, false): return "Y"
++  case (true, true, true): return "W"
++  case (false, false, false): return "K"
++  default: return "?"
++  }
++}
++
++func layout(_ image: CGImage) -> String {
++  name(image, 0.25, 0.25) + name(image, 0.75, 0.25) + name(image, 0.25, 0.75) + name(image, 0.75, 0.75)
++}
++
++func load(_ url: URL) -> (CGImage, [String: Any], String) {
++  let source = CGImageSourceCreateWithURL(url as CFURL, nil)!
++  return (
++    CGImageSourceCreateImageAtIndex(source, 0, nil)!,
++    CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as! [String: Any],
++    CGImageSourceGetType(source)! as String
++  )
++}
++
++func write(_ image: CGImage, _ file: String, _ type: UTType, orientation: Int) -> URL {
++  let url = work.appendingPathComponent(file)
++  let destination = CGImageDestinationCreateWithURL(url as CFURL, type.identifier as CFString, 1, nil)!
++  let properties: [CFString: Any] = [
++    kCGImagePropertyOrientation: orientation,
++    kCGImagePropertyGPSDictionary: [
++      kCGImagePropertyGPSLatitude: 49.5, kCGImagePropertyGPSLatitudeRef: "N",
++      kCGImagePropertyGPSLongitude: 8.5, kCGImagePropertyGPSLongitudeRef: "E",
++    ],
++    kCGImagePropertyExifDictionary: [kCGImagePropertyExifDateTimeOriginal: "2024:05:06 07:08:09"],
++    kCGImagePropertyMakerAppleDictionary: ["17": "LIVE-ID"],
++  ]
++  CGImageDestinationAddImage(destination, image, properties as CFDictionary)
++  precondition(CGImageDestinationFinalize(destination))
++  return url
++}
++
++func spec(_ map: [String: Any]) -> EditSpec { EditSpec(map) }
++
++func render(_ input: URL, _ map: [String: Any]) throws -> (CGImage, [String: Any], String) {
++  let directory = work.appendingPathComponent(UUID().uuidString)
++  try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++  return load(try MediaRenderer.renderImage(input: input, directory: directory, spec: spec(map), allowHEIC: true))
++}
++
++let jpeg = write(quadrants(400, 200), "a.jpg", .jpeg, orientation: 1)
++let heic = write(quadrants(400, 200), "a.heic", .heic, orientation: 1)
++let sideways = write(quadrants(400, 200), "b.jpg", .jpeg, orientation: 6)
++
++for (label, input) in [("jpeg", jpeg), ("heic", heic)] {
++  check(layout(try render(input, [:]).0) == "RGBY", "\(label) untouched")
++  let right = try render(input, ["quarterTurns": 1])
++  check(layout(right.0) == "BRYG" && right.0.width == 200 && right.0.height == 400, "\(label) clockwise turn")
++  check(layout(try render(input, ["quarterTurns": 3]).0) == "GYRB", "\(label) counterclockwise turn")
++  check(layout(try render(input, ["quarterTurns": 2]).0) == "YBGR", "\(label) half turn")
++  check(layout(try render(input, ["flipHorizontal": true]).0) == "GRYB", "\(label) flip horizontal")
++  check(layout(try render(input, ["flipVertical": true]).0) == "BYRG", "\(label) flip vertical")
++  check(layout(try render(input, ["flipHorizontal": true, "quarterTurns": 1]).0) == "YGBR", "\(label) flip then turn")
++  let crop = try render(input, ["crop": [0.5, 0.0, 0.5, 0.5]])
++  check(layout(crop.0) == "GGGG" && crop.0.width == 200 && crop.0.height == 100, "\(label) crop")
++  let cropTurn = try render(input, ["crop": [0.0, 0.0, 0.5, 1.0], "quarterTurns": 1])
++  check(layout(cropTurn.0) == "BRBR" && cropTurn.0.width == 200 && cropTurn.0.height == 200, "\(label) crop then turn")
++}
++
++let out = try render(heic, ["quarterTurns": 1])
++check(out.2 == UTType.heic.identifier, "heic stays heic")
++let plain = try render(jpeg, ["quarterTurns": 1])
++check(plain.2 == UTType.jpeg.identifier, "jpeg stays jpeg")
++for (label, result) in [("heic", out), ("jpeg", plain)] {
++  let gps = result.1[kCGImagePropertyGPSDictionary as String] as? [String: Any]
++  let exif = result.1[kCGImagePropertyExifDictionary as String] as? [String: Any]
++  check(abs((gps?[kCGImagePropertyGPSLatitude as String] as? Double ?? 0) - 49.5) < 0.001, "\(label) keeps place")
++  check(exif?[kCGImagePropertyExifDateTimeOriginal as String] as? String == "2024:05:06 07:08:09", "\(label) keeps date")
++  check(result.1[kCGImagePropertyOrientation as String] as? Int ?? 1 == 1, "\(label) orientation reset")
++  check(result.1[kCGImagePropertyMakerAppleDictionary as String] == nil, "\(label) drops the live photo id")
++}
++
++let upright = try render(sideways, [:])
++check(layout(upright.0) == "BRYG" && upright.0.width == 200, "orientation tag is baked in")
++let preview = work.appendingPathComponent("preview.jpg")
++let size = try MediaRenderer.imagePreview(input: sideways, output: preview, maxPixels: 100)
++check(size == CGSize(width: 200, height: 400) && load(preview).0.height == 100, "preview reports the full size")
++check(layout(load(preview).0) == "BRYG", "preview is upright")
++
++let black: [String: Any] = ["points": [0.1, 0.25, 0.4, 0.25], "width": 0.05, "color": NSNumber(value: 0xFF00_0000 as Int64)]
++let drawn = try render(jpeg, ["strokes": [black]]).0
++check(name(drawn, 0.25, 0.25) == "K", "stroke is where it was drawn")
++check(name(drawn, 0.25, 0.4) == "R" && name(drawn, 0.6, 0.25) == "G", "nothing drawn elsewhere")
++let drawnCrop = try render(jpeg, ["strokes": [black], "crop": [0.0, 0.0, 0.5, 0.5]]).0
++check(name(drawnCrop, 0.5, 0.5) == "K" && name(drawnCrop, 0.5, 0.9) == "R", "stroke moves with the crop")
++let dot: [String: Any] = ["points": [0.75, 0.75], "width": 0.1, "color": NSNumber(value: 0xFF00_0000 as Int64)]
++let dotted = try render(sideways, ["strokes": [dot]]).0
++check(name(dotted, 0.75, 0.75) == "K" && name(dotted, 0.75, 0.6) == "G", "dot on a rotated photo")
++
++if #available(macOS 15.0, *) {
++  let sdr = CIImage(cgImage: quadrants(400, 200))
++  let hdr = sdr.applyingFilter("CIExposureAdjust", parameters: ["inputEV": 2.0])
++  let file = work.appendingPathComponent("hdr.heic")
++  try CIContext().writeHEIFRepresentation(
++    of: sdr, to: file, format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.displayP3)!,
++    options: [.hdrImage: hdr])
++  if MediaRenderer.hasGainMap(file) {
++    let directory = work.appendingPathComponent("hdr")
++    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++    let edited = try MediaRenderer.renderImage(
++      input: file, directory: directory, spec: spec(["quarterTurns": 1]), allowHEIC: true)
++    check(MediaRenderer.hasGainMap(edited), "hdr survives an edit")
++    check(layout(load(edited).0) == "BRYG", "hdr photo is turned")
++  } else {
++    print("skip  hdr, this machine writes no gain map")
++  }
++}
++
++func makeVideo() async throws -> URL {
++  let url = work.appendingPathComponent("in.mov")
++  let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
++  let input = AVAssetWriterInput(
++    mediaType: .video,
++    outputSettings: [
++      AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 640, AVVideoHeightKey: 320,
++      AVVideoCompressionPropertiesKey: [AVVideoMaxKeyFrameIntervalKey: 300],
++    ])
++  input.transform = CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 320, ty: 0)
++  let place = AVMutableMetadataItem()
++  place.identifier = .quickTimeMetadataLocationISO6709
++  place.value = "+49.5000+008.5000/" as NSString
++  writer.metadata = [place]
++  let adaptor = AVAssetWriterInputPixelBufferAdaptor(
++    assetWriterInput: input,
++    sourcePixelBufferAttributes: [
++      kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
++      kCVPixelBufferWidthKey as String: 640, kCVPixelBufferHeightKey as String: 320,
++    ])
++  writer.add(input)
++  writer.startWriting()
++  writer.startSession(atSourceTime: .zero)
++  let context = CIContext()
++  let early = CIImage(cgImage: quadrants(640, 320))
++  let late = CIImage(color: .white).cropped(to: early.extent)
++  for i in 0..<90 {
++    while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 2_000_000) }
++    var buffer: CVPixelBuffer?
++    CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &buffer)
++    context.render(i < 60 ? early : late, to: buffer!, bounds: early.extent, colorSpace: srgb)
++    adaptor.append(buffer!, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: 30))
++  }
++  input.markAsFinished()
++  await writer.finishWriting()
++  precondition(writer.status == .completed)
++  return url
++}
++
++func frame(_ video: URL, _ ms: Int64) throws -> CGImage {
++  let url = work.appendingPathComponent("\(UUID().uuidString).jpg")
++  try MediaRenderer.videoFrame(input: video, output: url, atMs: ms, maxPixels: 1000, exact: true)
++  return load(url).0
++}
++
++func renderVideo(_ input: URL, _ map: [String: Any]) async throws -> URL {
++  let directory = work.appendingPathComponent(UUID().uuidString)
++  try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++  return try await MediaRenderer.renderVideo(input: input, directory: directory, spec: spec(map))
++}
++
++let video = try await makeVideo()
++let info = try await MediaRenderer.videoInfo(input: video)
++check(info.size == CGSize(width: 320, height: 640) && abs(info.durationMs - 3000) < 50, "video info")
++check(layout(try frame(video, 500)) == "BRYG", "video preview is upright")
++
++let trimmed = try await renderVideo(video, ["startMs": 1500, "endMs": 2500])
++let trimmedInfo = try await MediaRenderer.videoInfo(input: trimmed)
++check(abs(trimmedInfo.durationMs - 1000) < 70, "trim length \(trimmedInfo.durationMs) ms")
++check(trimmedInfo.size == info.size, "trim keeps the orientation")
++check(layout(try frame(trimmed, 100)) == "BRYG", "trim starts at the right moment")
++check(layout(try frame(trimmed, 800)) == "WWWW", "trim ends at the right moment")
++let places = try await AVURLAsset(url: trimmed).load(.metadata).filter {
++  $0.identifier == .quickTimeMetadataLocationISO6709
++}
++check(!places.isEmpty, "trim keeps the place")
++
++let cropped = try await renderVideo(video, ["crop": [0.0, 0.0, 1.0, 0.5], "startMs": 1000, "endMs": 1800])
++let croppedInfo = try await MediaRenderer.videoInfo(input: cropped)
++check(croppedInfo.size == CGSize(width: 320, height: 320), "crop size \(croppedInfo.size)")
++check(abs(croppedInfo.durationMs - 800) < 70, "crop and trim length \(croppedInfo.durationMs) ms")
++check(layout(try frame(cropped, 300)) == "BRBR", "crop shows the right part")
++let turned = try await renderVideo(video, ["quarterTurns": 1])
++check(try await MediaRenderer.videoInfo(input: turned).size == CGSize(width: 640, height: 320), "turned video size")
++check(layout(try frame(turned, 300)) == "YBGR", "turned video")
++check(layout(try frame(try await renderVideo(video, ["flipHorizontal": true]), 300)) == "RBGY", "mirrored video")
++
++let known = work.appendingPathComponent("abc")
++try Data("abc".utf8).write(to: known)
++check(try MediaRenderer.sha1(of: known) == "qZk+NkcGgWq6PiVxeFDCbJzQ2J0=", "checksum")
++
++try? FileManager.default.removeItem(at: work)
++print(failures == 0 ? "all passed" : "\(failures) failed")
++exit(failures == 0 ? 0 : 1)
+diff --git a/mobile/ios/Runner.xcodeproj/project.pbxproj b/mobile/ios/Runner.xcodeproj/project.pbxproj
+index 227fe24..de274cf 100644
+--- a/mobile/ios/Runner.xcodeproj/project.pbxproj
++++ b/mobile/ios/Runner.xcodeproj/project.pbxproj
+@@ -166,6 +166,13 @@
+ 			path = Sync;
+ 			sourceTree = "<group>";
+ 		};
++		ED170A5B2F9A00010087DBF9 /* Editor */ = {
++			isa = PBXFileSystemSynchronizedRootGroup;
++			exceptions = (
++			);
++			path = Editor;
++			sourceTree = "<group>";
++		};
+ 		F0B57D3D2DF764BD00DC5BCC /* WidgetExtension */ = {
+ 			isa = PBXFileSystemSynchronizedRootGroup;
+ 			exceptions = (
+@@ -290,6 +297,7 @@
+ 				FE1BB4562F8319560087DBF9 /* Utility */,
+ 				FEE084F22EC172080045228E /* Schemas */,
+ 				B231F52D2E93A44A00BC45D1 /* Core */,
++				ED170A5B2F9A00010087DBF9 /* Editor */,
+ 				B25D37792E72CA15008B6CA7 /* Connectivity */,
+ 				B21E34A62E5AF9760031FDB9 /* Background */,
+ 				B2CF7F8C2DDE4EBB00744BF6 /* Sync */,
+@@ -387,6 +395,7 @@
+ 			);
+ 			fileSystemSynchronizedGroups = (
+ 				B231F52D2E93A44A00BC45D1 /* Core */,
++				ED170A5B2F9A00010087DBF9 /* Editor */,
+ 				B2CF7F8C2DDE4EBB00744BF6 /* Sync */,
+ 				FEE084F22EC172080045228E /* Schemas */,
+ 			);
+diff --git a/mobile/ios/Runner/AppDelegate.swift b/mobile/ios/Runner/AppDelegate.swift
+index e1ff3b1..11ed698 100644
+--- a/mobile/ios/Runner/AppDelegate.swift
++++ b/mobile/ios/Runner/AppDelegate.swift
+@@ -32,6 +32,7 @@ import native_video_player
+     BackgroundWorkerFgHostApiSetup.setUp(binaryMessenger: messenger, api: BackgroundWorkerApiImpl())
+     ConnectivityApiSetup.setUp(binaryMessenger: messenger, api: ConnectivityApiImpl())
+     NetworkApiSetup.setUp(binaryMessenger: messenger, api: NetworkApiImpl())
++    MediaEditorPlugin.register(messenger: messenger)
+   }
+ 
+   public static func cancelPlugins(with engine: FlutterEngine) {
+diff --git a/mobile/ios/Runner/Editor/MediaEditorPlugin.swift b/mobile/ios/Runner/Editor/MediaEditorPlugin.swift
+new file mode 100644
+index 0000000..0c9a3ac
+--- /dev/null
++++ b/mobile/ios/Runner/Editor/MediaEditorPlugin.swift
+@@ -0,0 +1,217 @@
++import AVFoundation
++import Flutter
++import Photos
++import UniformTypeIdentifiers
++
++final class MediaEditorPlugin {
++  private struct Failure: Error {
++    let code: String
++    let message: String
++  }
++
++  private static let channelName = "immich/media_editor"
++  private var exportSession: AVAssetExportSession?
++
++  static func register(messenger: FlutterBinaryMessenger) {
++    let plugin = MediaEditorPlugin()
++    let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
++    channel.setMethodCallHandler { call, result in
++      let args = call.arguments as? [String: Any] ?? [:]
++      if call.method == "progress" {
++        return result(Double(plugin.exportSession?.progress ?? 0))
++      }
++      if call.method == "cancel" {
++        plugin.exportSession?.cancelExport()
++        return result(nil)
++      }
++      Task.detached(priority: .userInitiated) {
++        let reply: Any?
++        do {
++          reply = try await plugin.handle(call.method, args)
++        } catch let failure as Failure {
++          reply = FlutterError(code: failure.code, message: failure.message, details: nil)
++        } catch let error as PHPhotosError where error.code == .userCancelled {
++          reply = FlutterError(code: "cancelled", message: error.localizedDescription, details: nil)
++        } catch {
++          reply = FlutterError(code: "failed", message: error.localizedDescription, details: nil)
++        }
++        await MainActor.run { result(reply) }
++      }
++    }
++  }
++
++  private func handle(_ method: String, _ args: [String: Any]) async throws -> Any? {
++    switch method {
++    case "exportLocal":
++      return try await exportLocal(id: string(args, "id"), directory: url(args, "directory")).path
++    case "prepare":
++      return try await prepare(args)
++    case "videoFrame":
++      let output = try url(args, "output")
++      try MediaRenderer.videoFrame(
++        input: url(args, "input"),
++        output: output,
++        atMs: (args["atMs"] as? NSNumber)?.int64Value ?? 0,
++        maxPixels: args["maxPixels"] as? Int ?? 1600,
++        exact: args["exact"] as? Bool ?? true
++      )
++      return output.path
++    case "render":
++      return try await render(args)
++    case "replaceLocal":
++      return try await replaceLocal(id: string(args, "id"), file: url(args, "file"))
++    case "saveCopy":
++      return try await saveCopy(
++        sourceId: string(args, "id"),
++        file: url(args, "file"),
++        name: string(args, "name"),
++        isVideo: args["isVideo"] as? Bool ?? false
++      )
++    case "deleteLocal":
++      return try await deleteLocal(ids: args["ids"] as? [String] ?? [])
++    default:
++      throw Failure(code: "unknown", message: "Unknown method \(method)")
++    }
++  }
++
++  private func string(_ args: [String: Any], _ key: String) throws -> String {
++    guard let value = args[key] as? String else { throw Failure(code: "failed", message: "Missing \(key)") }
++    return value
++  }
++
++  private func url(_ args: [String: Any], _ key: String) throws -> URL {
++    URL(fileURLWithPath: try string(args, key))
++  }
++
++  private func find(_ id: String) throws -> PHAsset {
++    guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else {
++      throw Failure(code: "missing", message: "This item is no longer in the photo library")
++    }
++    return asset
++  }
++
++  private func exportLocal(id: String, directory: URL) async throws -> URL {
++    guard let resource = try find(id).getResource() else {
++      throw Failure(code: "missing", message: "The photo library has no file for this item")
++    }
++    let ext = (resource.originalFilename as NSString).pathExtension
++    let output = directory.appendingPathComponent("source").appendingPathExtension(ext.isEmpty ? "bin" : ext)
++    try? FileManager.default.removeItem(at: output)
++    let options = PHAssetResourceRequestOptions()
++    options.isNetworkAccessAllowed = true
++    try await PHAssetResourceManager.default().writeData(for: resource, toFile: output, options: options)
++    return output
++  }
++
++  private func prepare(_ args: [String: Any]) async throws -> [String: Any] {
++    let input = try url(args, "input")
++    let preview = try url(args, "directory").appendingPathComponent("preview.jpg")
++    if args["isVideo"] as? Bool ?? false {
++      let info = try await MediaRenderer.videoInfo(input: input)
++      try MediaRenderer.videoFrame(input: input, output: preview, atMs: 0, maxPixels: 1600, exact: false)
++      return [
++        "preview": preview.path, "width": Int(info.size.width), "height": Int(info.size.height),
++        "durationMs": info.durationMs,
++      ]
++    }
++    let size = try autoreleasepool { try MediaRenderer.imagePreview(input: input, output: preview, maxPixels: 2400) }
++    return ["preview": preview.path, "width": Int(size.width), "height": Int(size.height), "durationMs": 0]
++  }
++
++  private func render(_ args: [String: Any]) async throws -> [String: Any] {
++    let input = try url(args, "input")
++    let directory = try url(args, "directory")
++    let spec = EditSpec(args["spec"] as? [String: Any] ?? [:])
++    let output: URL
++    if args["isVideo"] as? Bool ?? false {
++      defer { exportSession = nil }
++      output = try await MediaRenderer.renderVideo(input: input, directory: directory, spec: spec) {
++        self.exportSession = $0
++      }
++    } else {
++      var allowHEIC = false
++      if #available(iOS 17, *) { allowHEIC = true }
++      output = try autoreleasepool {
++        try MediaRenderer.renderImage(input: input, directory: directory, spec: spec, allowHEIC: allowHEIC)
++      }
++    }
++    return ["path": output.path, "checksum": try MediaRenderer.sha1(of: output)]
++  }
++
++  private func replaceLocal(id: String, file: URL) async throws -> [String: Any] {
++    let asset = try find(id)
++    guard asset.canPerform(.content) else {
++      throw Failure(code: "readonly", message: "Photos does not allow changes to this item")
++    }
++    let options = PHContentEditingInputRequestOptions()
++    options.isNetworkAccessAllowed = true
++    options.canHandleAdjustmentData = { _ in true }
++    let input: PHContentEditingInput = try await withCheckedThrowingContinuation { done in
++      asset.requestContentEditingInput(with: options) { input, info in
++        if let input {
++          done.resume(returning: input)
++        } else {
++          let error = info[PHContentEditingInputErrorKey] as? Error
++          done.resume(
++            throwing: error ?? Failure(code: "failed", message: "Photos did not open this item for editing"))
++        }
++      }
++    }
++    let output = PHContentEditingOutput(contentEditingInput: input)
++    output.adjustmentData = PHAdjustmentData(
++      formatIdentifier: "app.immich.editor", formatVersion: "1", data: Data("{\"baked\":true}".utf8))
++    var destination = output.renderedContentURL
++    if #available(iOS 17, *), file.pathExtension.lowercased() == "heic" {
++      destination = try output.renderedContentURL(for: .heic)
++    }
++    try? FileManager.default.removeItem(at: destination)
++    try FileManager.default.copyItem(at: file, to: destination)
++    try await PHPhotoLibrary.shared().performChanges {
++      PHAssetChangeRequest(for: asset).contentEditingOutput = output
++    }
++    return try await stored(id)
++  }
++
++  private func saveCopy(sourceId: String, file: URL, name: String, isVideo: Bool) async throws -> [String: Any] {
++    let source = try find(sourceId)
++    var newId: String?
++    try await PHPhotoLibrary.shared().performChanges {
++      let request = PHAssetCreationRequest.forAsset()
++      let options = PHAssetResourceCreationOptions()
++      options.originalFilename = name
++      request.addResource(with: isVideo ? .video : .photo, fileURL: file, options: options)
++      request.creationDate = source.creationDate
++      request.location = source.location
++      guard let placeholder = request.placeholderForCreatedAsset else { return }
++      newId = placeholder.localIdentifier
++      let albums = PHAssetCollection.fetchAssetCollectionsContaining(source, with: .album, options: nil)
++      albums.enumerateObjects { album, _, _ in
++        if album.assetCollectionSubtype != .albumCloudShared, album.canPerform(.addContent) {
++          PHAssetCollectionChangeRequest(for: album)?.addAssets([placeholder] as NSArray)
++        }
++      }
++    }
++    guard let newId else { throw Failure(code: "failed", message: "Photos did not save the copy") }
++    return try await stored(newId)
++  }
++
++  private func stored(_ id: String) async throws -> [String: Any] {
++    guard let resource = try find(id).getResource() else { return ["id": id] }
++    let copy = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++    defer { try? FileManager.default.removeItem(at: copy) }
++    let options = PHAssetResourceRequestOptions()
++    options.isNetworkAccessAllowed = true
++    try await PHAssetResourceManager.default().writeData(for: resource, toFile: copy, options: options)
++    return ["id": id, "checksum": try MediaRenderer.sha1(of: copy)]
++  }
++
++  private func deleteLocal(ids: [String]) async throws -> [String] {
++    let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
++    if assets.count > 0 {
++      try await PHPhotoLibrary.shared().performChanges {
++        PHAssetChangeRequest.deleteAssets(assets)
++      }
++    }
++    return ids
++  }
++}
+diff --git a/mobile/ios/Runner/Editor/MediaRenderer.swift b/mobile/ios/Runner/Editor/MediaRenderer.swift
+new file mode 100644
+index 0000000..970f76a
+--- /dev/null
++++ b/mobile/ios/Runner/Editor/MediaRenderer.swift
+@@ -0,0 +1,374 @@
++import AVFoundation
++import CoreImage
++import CryptoKit
++import Foundation
++import ImageIO
++import UniformTypeIdentifiers
++
++enum MediaRenderError: LocalizedError {
++  case unreadable
++  case exportFailed(String)
++
++  var errorDescription: String? {
++    switch self {
++    case .unreadable: return "The file could not be read"
++    case .exportFailed(let reason): return "The edited file could not be written: \(reason)"
++    }
++  }
++}
++
++struct EditStroke {
++  let points: [CGPoint]
++  let width: CGFloat
++  let color: UInt32
++}
++
++struct EditSpec {
++  var crop = CGRect(x: 0, y: 0, width: 1, height: 1)
++  var quarterTurns = 0
++  var flipHorizontal = false
++  var flipVertical = false
++  var strokes: [EditStroke] = []
++  var startMs: Int64?
++  var endMs: Int64?
++
++  init() {}
++
++  init(_ map: [String: Any]) {
++    if let c = map["crop"] as? [Double], c.count == 4 {
++      crop = CGRect(x: c[0], y: c[1], width: c[2], height: c[3])
++    }
++    quarterTurns = (((map["quarterTurns"] as? Int ?? 0) % 4) + 4) % 4
++    flipHorizontal = map["flipHorizontal"] as? Bool ?? false
++    flipVertical = map["flipVertical"] as? Bool ?? false
++    startMs = (map["startMs"] as? NSNumber)?.int64Value
++    endMs = (map["endMs"] as? NSNumber)?.int64Value
++    strokes = (map["strokes"] as? [[String: Any]] ?? []).map { stroke in
++      let flat = stroke["points"] as? [Double] ?? []
++      return EditStroke(
++        points: stride(from: 0, to: flat.count - 1, by: 2).map { CGPoint(x: flat[$0], y: flat[$0 + 1]) },
++        width: CGFloat(stroke["width"] as? Double ?? 0),
++        color: UInt32(truncatingIfNeeded: (stroke["color"] as? NSNumber)?.int64Value ?? 0)
++      )
++    }
++  }
++
++  var changesFrame: Bool {
++    quarterTurns != 0 || flipHorizontal || flipVertical || crop != CGRect(x: 0, y: 0, width: 1, height: 1)
++  }
++
++  func pixelCrop(_ size: CGSize) -> CGRect {
++    let left = min(max((crop.minX * size.width).rounded(), 0), size.width - 1)
++    let top = min(max((crop.minY * size.height).rounded(), 0), size.height - 1)
++    let right = min(max((crop.maxX * size.width).rounded(), left + 1), size.width)
++    let bottom = min(max((crop.maxY * size.height).rounded(), top + 1), size.height)
++    return CGRect(x: left, y: top, width: right - left, height: bottom - top)
++  }
++}
++
++enum MediaRenderer {
++  private static let context = CIContext(options: [.cacheIntermediates: false])
++
++  static func sha1(of url: URL) throws -> String {
++    let handle = try FileHandle(forReadingFrom: url)
++    defer { try? handle.close() }
++    var hasher = Insecure.SHA1()
++    while let chunk = try handle.read(upToCount: 1 << 20), !chunk.isEmpty {
++      hasher.update(data: chunk)
++    }
++    return Data(hasher.finalize()).base64EncodedString()
++  }
++
++  static func imagePreview(input: URL, output: URL, maxPixels: Int) throws -> CGSize {
++    let image = try uprightImage(input)
++    let scale = min(1, CGFloat(maxPixels) / max(image.extent.width, image.extent.height))
++    let scaled = onWhite(image.transformed(by: CGAffineTransform(scaleX: scale, y: scale)))
++    try context.writeJPEGRepresentation(
++      of: scaled.cropped(to: scaled.extent.integral),
++      to: output,
++      colorSpace: rgbSpace(image),
++      options: [quality: 0.9]
++    )
++    return image.extent.size
++  }
++
++  static func renderImage(input: URL, directory: URL, spec: EditSpec, allowHEIC: Bool) throws -> URL {
++    let base = try uprightImage(input)
++    let size = base.extent.size
++    let overlay = strokeOverlay(spec.strokes, size: size)
++    var result = apply(spec, to: onWhite(base), overlay: overlay)
++
++    var properties = base.properties
++    properties[kCGImagePropertyOrientation as String] = 1
++    properties[kCGImagePropertyMakerAppleDictionary as String] = nil
++    if var tiff = properties[kCGImagePropertyTIFFDictionary as String] as? [String: Any] {
++      tiff[kCGImagePropertyTIFFOrientation as String] = 1
++      properties[kCGImagePropertyTIFFDictionary as String] = tiff
++    }
++    if var exif = properties[kCGImagePropertyExifDictionary as String] as? [String: Any] {
++      exif[kCGImagePropertyExifPixelXDimension as String] = Int(result.extent.width)
++      exif[kCGImagePropertyExifPixelYDimension as String] = Int(result.extent.height)
++      properties[kCGImagePropertyExifDictionary as String] = exif
++    }
++    result = result.settingProperties(properties)
++
++    var options: [CIImageRepresentationOption: Any] = [quality: 0.95]
++    if #available(iOS 18.0, macOS 15.0, *), hasGainMap(input),
++      let hdr = CIImage(contentsOf: input, options: [.applyOrientationProperty: true, .expandToHDR: true])
++    {
++      options[.hdrImage] = apply(spec, to: atOrigin(hdr), overlay: overlay)
++    }
++
++    let space = rgbSpace(base)
++    if allowHEIC && isHEIC(input) {
++      let output = directory.appendingPathComponent("edited.heic")
++      do {
++        try context.writeHEIFRepresentation(of: result, to: output, format: .RGBA8, colorSpace: space, options: options)
++        return output
++      } catch {
++        try? FileManager.default.removeItem(at: output)
++      }
++    }
++    let output = directory.appendingPathComponent("edited.jpg")
++    try context.writeJPEGRepresentation(of: result, to: output, colorSpace: space, options: options)
++    return output
++  }
++
++  private static let quality = CIImageRepresentationOption(
++    rawValue: kCGImageDestinationLossyCompressionQuality as String
++  )
++
++  private static func uprightImage(_ url: URL) throws -> CIImage {
++    guard let image = CIImage(contentsOf: url, options: [.applyOrientationProperty: true]), !image.extent.isInfinite
++    else { throw MediaRenderError.unreadable }
++    return atOrigin(image).settingProperties(image.properties)
++  }
++
++  private static func atOrigin(_ image: CIImage) -> CIImage {
++    image.transformed(by: CGAffineTransform(translationX: -image.extent.minX, y: -image.extent.minY))
++  }
++
++  private static func onWhite(_ image: CIImage) -> CIImage {
++    image.composited(over: CIImage(color: .white).cropped(to: image.extent))
++  }
++
++  private static func rgbSpace(_ image: CIImage) -> CGColorSpace {
++    if let space = image.colorSpace, space.model == .rgb, space.supportsOutput { return space }
++    return CGColorSpace(name: CGColorSpace.sRGB)!
++  }
++
++  private static func isHEIC(_ url: URL) -> Bool {
++    guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
++      let type = CGImageSourceGetType(source) as String?
++    else { return false }
++    return type == UTType.heic.identifier || type == UTType.heif.identifier
++  }
++
++  @available(iOS 18.0, macOS 15.0, *)
++  static func hasGainMap(_ url: URL) -> Bool {
++    guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return false }
++    return [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap].contains {
++      CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, CGImageSourceGetPrimaryImageIndex(source), $0) != nil
++    }
++  }
++
++  private static func apply(_ spec: EditSpec, to image: CIImage, overlay: CIImage?) -> CIImage {
++    let size = image.extent.size
++    var result = overlay.map { $0.composited(over: image) } ?? image
++    let crop = spec.pixelCrop(size)
++    result = atOrigin(
++      result.cropped(to: CGRect(x: crop.minX, y: size.height - crop.maxY, width: crop.width, height: crop.height))
++    )
++    if spec.flipHorizontal { result = atOrigin(result.oriented(.upMirrored)) }
++    if spec.flipVertical { result = atOrigin(result.oriented(.downMirrored)) }
++    switch spec.quarterTurns {
++    case 1: result = atOrigin(result.oriented(.right))
++    case 2: result = atOrigin(result.oriented(.down))
++    case 3: result = atOrigin(result.oriented(.left))
++    default: break
++    }
++    return result
++  }
++
++  private static func strokeOverlay(_ strokes: [EditStroke], size: CGSize) -> CIImage? {
++    let scaled = strokes.filter { !$0.points.isEmpty }.map { stroke in
++      (
++        points: stroke.points.map { CGPoint(x: $0.x * size.width, y: (1 - $0.y) * size.height) },
++        width: stroke.width * size.width,
++        color: stroke.color
++      )
++    }
++    var bounds = CGRect.null
++    for stroke in scaled {
++      for point in stroke.points {
++        bounds = bounds.union(CGRect(origin: point, size: .zero).insetBy(dx: -stroke.width, dy: -stroke.width))
++      }
++    }
++    bounds = bounds.intersection(CGRect(origin: .zero, size: size)).integral
++    guard !bounds.isNull, bounds.width >= 1, bounds.height >= 1,
++      let canvas = CGContext(
++        data: nil,
++        width: Int(bounds.width),
++        height: Int(bounds.height),
++        bitsPerComponent: 8,
++        bytesPerRow: 0,
++        space: CGColorSpace(name: CGColorSpace.sRGB)!,
++        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
++      )
++    else { return nil }
++
++    canvas.translateBy(x: -bounds.minX, y: -bounds.minY)
++    canvas.setLineCap(.round)
++    canvas.setLineJoin(.round)
++    for stroke in scaled {
++      let argb = stroke.color
++      let color = CGColor(
++        srgbRed: CGFloat((argb >> 16) & 0xff) / 255,
++        green: CGFloat((argb >> 8) & 0xff) / 255,
++        blue: CGFloat(argb & 0xff) / 255,
++        alpha: CGFloat((argb >> 24) & 0xff) / 255
++      )
++      let points = stroke.points
++      if points.count == 1 {
++        canvas.setFillColor(color)
++        canvas.fillEllipse(
++          in: CGRect(origin: points[0], size: .zero).insetBy(dx: -stroke.width / 2, dy: -stroke.width / 2)
++        )
++        continue
++      }
++      canvas.setStrokeColor(color)
++      canvas.setLineWidth(stroke.width)
++      canvas.move(to: points[0])
++      for i in 1..<(points.count - 1) where points.count > 2 {
++        let next = points[i + 1]
++        canvas.addQuadCurve(
++          to: CGPoint(x: (points[i].x + next.x) / 2, y: (points[i].y + next.y) / 2),
++          control: points[i]
++        )
++      }
++      canvas.addLine(to: points[points.count - 1])
++      canvas.strokePath()
++    }
++    return canvas.makeImage().map {
++      CIImage(cgImage: $0).transformed(by: CGAffineTransform(translationX: bounds.minX, y: bounds.minY))
++    }
++  }
++
++  static func videoInfo(input: URL) async throws -> (size: CGSize, durationMs: Int64) {
++    let asset = AVURLAsset(url: input)
++    guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw MediaRenderError.unreadable }
++    let (size, transform) = try await track.load(.naturalSize, .preferredTransform)
++    let upright = CGRect(origin: .zero, size: size).applying(transform)
++    let duration = try await asset.load(.duration)
++    return (upright.size, Int64(duration.seconds * 1000))
++  }
++
++  static func videoFrame(input: URL, output: URL, atMs: Int64, maxPixels: Int, exact: Bool) throws {
++    let generator = AVAssetImageGenerator(asset: AVURLAsset(url: input))
++    generator.appliesPreferredTrackTransform = true
++    generator.maximumSize = CGSize(width: maxPixels, height: maxPixels)
++    if exact {
++      generator.requestedTimeToleranceBefore = .zero
++      generator.requestedTimeToleranceAfter = CMTime(value: 100, timescale: 1000)
++    }
++    let image = try generator.copyCGImage(at: CMTime(value: atMs, timescale: 1000), actualTime: nil)
++    guard
++      let destination = CGImageDestinationCreateWithURL(output as CFURL, UTType.jpeg.identifier as CFString, 1, nil)
++    else { throw MediaRenderError.exportFailed("no destination") }
++    CGImageDestinationAddImage(destination, image, nil)
++    guard CGImageDestinationFinalize(destination) else { throw MediaRenderError.exportFailed("frame") }
++  }
++
++  static func renderVideo(
++    input: URL,
++    directory: URL,
++    spec: EditSpec,
++    onSession: (AVAssetExportSession) -> Void = { _ in }
++  ) async throws -> URL {
++    let asset = AVURLAsset(url: input, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
++    let duration = try await asset.load(.duration)
++    let preset = spec.changesFrame ? AVAssetExportPresetHEVCHighestQuality : AVAssetExportPresetPassthrough
++    guard let session = AVAssetExportSession(asset: asset, presetName: preset) else {
++      throw MediaRenderError.exportFailed("unsupported video")
++    }
++    let output = directory.appendingPathComponent("edited.mov")
++    try? FileManager.default.removeItem(at: output)
++    session.outputURL = output
++    session.outputFileType = .mov
++    session.directoryForTemporaryFiles = directory
++    session.metadata = try await asset.load(.metadata)
++
++    let start = spec.startMs.map { CMTime(value: $0, timescale: 1000) } ?? .zero
++    let end = min(spec.endMs.map { CMTime(value: $0, timescale: 1000) } ?? duration, duration)
++    session.timeRange = CMTimeRange(start: start, end: end)
++
++    if spec.changesFrame {
++      session.videoComposition = try await frameComposition(asset: asset, duration: duration, spec: spec)
++    }
++
++    onSession(session)
++    await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
++      session.exportAsynchronously { done.resume() }
++    }
++    guard session.status == .completed else {
++      throw MediaRenderError.exportFailed(session.error?.localizedDescription ?? "status \(session.status.rawValue)")
++    }
++    return output
++  }
++
++  private static func frameComposition(
++    asset: AVURLAsset,
++    duration: CMTime,
++    spec: EditSpec
++  ) async throws -> AVVideoComposition {
++    guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw MediaRenderError.unreadable }
++    let (size, preferred, formats, rate) = try await track.load(
++      .naturalSize, .preferredTransform, .formatDescriptions, .nominalFrameRate)
++    let upright = CGRect(origin: .zero, size: size).applying(preferred)
++
++    var crop = spec.pixelCrop(upright.size)
++    crop.size.width = max(2, (crop.width / 2).rounded(.down) * 2)
++    crop.size.height = max(2, (crop.height / 2).rounded(.down) * 2)
++
++    var transform = preferred.concatenating(
++      CGAffineTransform(translationX: -upright.minX - crop.minX, y: -upright.minY - crop.minY))
++    if spec.flipHorizontal {
++      transform = transform.concatenating(CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: crop.width, ty: 0))
++    }
++    if spec.flipVertical {
++      transform = transform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: crop.height))
++    }
++    var renderSize = crop.size
++    for _ in 0..<spec.quarterTurns {
++      transform = transform.concatenating(CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: renderSize.height, ty: 0))
++      renderSize = CGSize(width: renderSize.height, height: renderSize.width)
++    }
++
++    let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: track)
++    layer.setTransform(transform, at: .zero)
++    let instruction = AVMutableVideoCompositionInstruction()
++    instruction.timeRange = CMTimeRange(start: .zero, duration: duration)
++    instruction.layerInstructions = [layer]
++
++    let composition = AVMutableVideoComposition(propertiesOf: asset)
++    composition.instructions = [instruction]
++    composition.renderSize = renderSize
++    if !composition.frameDuration.isValid || composition.frameDuration.seconds <= 0 {
++      composition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(rate > 0 ? rate.rounded() : 30))
++    }
++    if let format = formats.first {
++      func tag(_ key: CFString) -> String? {
++        CMFormatDescriptionGetExtension(format, extensionKey: key) as? String
++      }
++      if let primaries = tag(kCMFormatDescriptionExtension_ColorPrimaries),
++        let transfer = tag(kCMFormatDescriptionExtension_TransferFunction),
++        let matrix = tag(kCMFormatDescriptionExtension_YCbCrMatrix)
++      {
++        composition.colorPrimaries = primaries
++        composition.colorTransferFunction = transfer
++        composition.colorYCbCrMatrix = matrix
++      }
++    }
++    return composition
++  }
++}
+diff --git a/mobile/ios/Runner/Info.plist b/mobile/ios/Runner/Info.plist
+index 31feda2..03c326e 100644
+--- a/mobile/ios/Runner/Info.plist
++++ b/mobile/ios/Runner/Info.plist
+@@ -105,7 +105,7 @@
+       </dict>
+     </array>
+     <key>CFBundleVersion</key>
+-    <string>4</string>
++    <string>5</string>
+     <key>ITSAppUsesNonExemptEncryption</key>
+     <false />
+     <key>LSApplicationQueriesSchemes</key>
+diff --git a/mobile/lib/domain/models/media_edit.model.dart b/mobile/lib/domain/models/media_edit.model.dart
+new file mode 100644
+index 0000000..632d184
+--- /dev/null
++++ b/mobile/lib/domain/models/media_edit.model.dart
+@@ -0,0 +1,116 @@
++import 'package:flutter/foundation.dart';
++import 'package:flutter/painting.dart';
++
++enum MediaSaveMode { copy, original }
++
++@immutable
++class EditStroke {
++  final List<Offset> points;
++  final double width;
++  final Color color;
++
++  const EditStroke({required this.points, required this.width, required this.color});
++
++  EditStroke add(Offset point) => EditStroke(points: [...points, point], width: width, color: color);
++
++  Path toPath(Size size) {
++    final scaled = points.map((p) => p.scale(size.width, size.height)).toList(growable: false);
++    final path = Path()..moveTo(scaled.first.dx, scaled.first.dy);
++    for (var i = 1; i < scaled.length - 1; i++) {
++      final end = Offset.lerp(scaled[i], scaled[i + 1], 0.5)!;
++      path.quadraticBezierTo(scaled[i].dx, scaled[i].dy, end.dx, end.dy);
++    }
++    path.lineTo(scaled.last.dx, scaled.last.dy);
++    return path;
++  }
++
++  bool touches(Offset point, double radius, double aspectRatio) {
++    Offset square(Offset o) => Offset(o.dx, o.dy / aspectRatio);
++    final target = square(point);
++    final reach = radius + width / 2;
++    for (var i = 0; i < points.length; i++) {
++      final a = square(points[i]);
++      final b = square(points[i + 1 < points.length ? i + 1 : i]);
++      final ab = b - a;
++      final t = ab.distanceSquared == 0
++          ? 0.0
++          : (((target - a).dx * ab.dx + (target - a).dy * ab.dy) / ab.distanceSquared).clamp(0.0, 1.0);
++      if ((target - (a + ab * t)).distance <= reach) {
++        return true;
++      }
++    }
++    return false;
++  }
++
++  Map<String, Object> toMap() => {
++    'points': [
++      for (final p in points) ...[p.dx, p.dy],
++    ],
++    'width': width,
++    'color': color.toARGB32(),
++  };
++}
++
++@immutable
++class MediaEditSpec {
++  static const fullFrame = Rect.fromLTRB(0, 0, 1, 1);
++
++  final Rect crop;
++  final int quarterTurns;
++  final bool flipHorizontal;
++  final bool flipVertical;
++  final List<EditStroke> strokes;
++  final int? startMs;
++  final int? endMs;
++
++  const MediaEditSpec({
++    this.crop = fullFrame,
++    this.quarterTurns = 0,
++    this.flipHorizontal = false,
++    this.flipVertical = false,
++    this.strokes = const [],
++    this.startMs,
++    this.endMs,
++  });
++
++  bool get isEmpty =>
++      crop == fullFrame &&
++      quarterTurns % 4 == 0 &&
++      !flipHorizontal &&
++      !flipVertical &&
++      strokes.isEmpty &&
++      startMs == null &&
++      endMs == null;
++
++  Map<String, Object?> toMap() => {
++    'crop': [crop.left, crop.top, crop.width, crop.height],
++    'quarterTurns': quarterTurns,
++    'flipHorizontal': flipHorizontal,
++    'flipVertical': flipVertical,
++    'strokes': strokes.map((s) => s.toMap()).toList(growable: false),
++    'startMs': startMs,
++    'endMs': endMs,
++  };
++}
++
++class MediaEditSource {
++  final String directory;
++  final String path;
++  final String previewPath;
++  final int width;
++  final int height;
++  final int durationMs;
++  final bool isVideo;
++
++  const MediaEditSource({
++    required this.directory,
++    required this.path,
++    required this.previewPath,
++    required this.width,
++    required this.height,
++    required this.durationMs,
++    required this.isVideo,
++  });
++
++  double get aspectRatio => width / height;
++}
+diff --git a/mobile/lib/domain/models/store.model.dart b/mobile/lib/domain/models/store.model.dart
+index e5959fd..171dd9a 100644
+--- a/mobile/lib/domain/models/store.model.dart
++++ b/mobile/lib/domain/models/store.model.dart
+@@ -17,6 +17,7 @@ enum StoreKey<T> {
+   readonlyModeEnabled<bool>._(138),
+ 
+   smartSearchBestMatch<bool>._(9100),
++  deleteLocalWithRemote<bool>._(9101),
+ 
+   syncMigrationStatus<String>._(1013),
+ 
+diff --git a/mobile/lib/infrastructure/repositories/local_asset.repository.dart b/mobile/lib/infrastructure/repositories/local_asset.repository.dart
+index c34d2c4..bd9b65c 100644
+--- a/mobile/lib/infrastructure/repositories/local_asset.repository.dart
++++ b/mobile/lib/infrastructure/repositories/local_asset.repository.dart
+@@ -76,6 +76,36 @@ class DriftLocalAssetRepository extends DriftDatabaseRepository {
+     });
+   }
+ 
++  Future<Set<String>> getLocalIdsForRemote(Iterable<String> remoteIds) async {
++    final sharedAlbumAssets = _db.localAlbumAssetEntity.selectOnly()
++      ..addColumns([_db.localAlbumAssetEntity.assetId])
++      ..join([
++        innerJoin(
++          _db.localAlbumEntity,
++          _db.localAlbumAssetEntity.albumId.equalsExp(_db.localAlbumEntity.id),
++          useColumns: false,
++        ),
++      ])
++      ..where(_db.localAlbumEntity.isIosSharedAlbum.equals(true));
++
++    final result = <String>{};
++    for (final slice in remoteIds.toSet().slices(kDriftMaxChunk)) {
++      final query =
++          _db.localAssetEntity.selectOnly().join([
++              innerJoin(
++                _db.remoteAssetEntity,
++                _db.localAssetEntity.checksum.equalsExp(_db.remoteAssetEntity.checksum),
++                useColumns: false,
++              ),
++            ])
++            ..addColumns([_db.localAssetEntity.id])
++            ..where(_db.remoteAssetEntity.id.isIn(slice) & _db.localAssetEntity.id.isNotInQuery(sharedAlbumAssets));
++      final ids = await query.map((row) => row.read(_db.localAssetEntity.id)!).get();
++      result.addAll(ids);
++    }
++    return result;
++  }
++
+   Future<LocalAsset?> getById(String id) {
+     final query = _db.localAssetEntity.select()..where((lae) => lae.id.equals(id));
+ 
+diff --git a/mobile/lib/presentation/pages/editor/draw_canvas.widget.dart b/mobile/lib/presentation/pages/editor/draw_canvas.widget.dart
+new file mode 100644
+index 0000000..7bcaebd
+--- /dev/null
++++ b/mobile/lib/presentation/pages/editor/draw_canvas.widget.dart
+@@ -0,0 +1,176 @@
++import 'package:flutter/material.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/presentation/pages/editor/stroke_painter.dart';
++
++enum DrawTool { pen, highlighter, eraser }
++
++class DrawCanvas extends StatefulWidget {
++  final ImageProvider image;
++  final double aspectRatio;
++  final Rect crop;
++  final int quarterTurns;
++  final bool flipHorizontal;
++  final bool flipVertical;
++  final List<EditStroke> strokes;
++  final DrawTool tool;
++  final Color color;
++  final double thickness;
++  final ValueChanged<List<EditStroke>> onChanged;
++
++  const DrawCanvas({
++    super.key,
++    required this.image,
++    required this.aspectRatio,
++    required this.crop,
++    required this.quarterTurns,
++    required this.flipHorizontal,
++    required this.flipVertical,
++    required this.strokes,
++    required this.tool,
++    required this.color,
++    required this.thickness,
++    required this.onChanged,
++  });
++
++  @override
++  State<DrawCanvas> createState() => _DrawCanvasState();
++}
++
++class _DrawCanvasState extends State<DrawCanvas> {
++  final _zoom = TransformationController();
++  final _pointers = <int>{};
++  EditStroke? _current;
++  List<EditStroke>? _erased;
++
++  bool _zooming = false;
++
++  @override
++  void dispose() {
++    _zoom.dispose();
++    super.dispose();
++  }
++
++  void _down(PointerDownEvent event, Size size) {
++    _pointers.add(event.pointer);
++    if (_pointers.length > 1) {
++      setState(() {
++        _zooming = true;
++        _current = null;
++        _erased = null;
++      });
++      return;
++    }
++    if (_zooming) {
++      return;
++    }
++    final point = _toFraction(event.localPosition, size);
++    if (widget.tool == DrawTool.eraser) {
++      _erased = widget.strokes;
++      _erase(point, size);
++      return;
++    }
++    final isHighlighter = widget.tool == DrawTool.highlighter;
++    final width = widget.thickness * (isHighlighter ? 3 : 1) / _zoom.value.getMaxScaleOnAxis() / size.width;
++    setState(() {
++      _current = EditStroke(
++        points: [point],
++        width: width,
++        color: isHighlighter ? widget.color.withValues(alpha: 0.4) : widget.color,
++      );
++    });
++  }
++
++  void _move(PointerMoveEvent event, Size size) {
++    if (_zooming) {
++      return;
++    }
++    final point = _toFraction(event.localPosition, size);
++    if (_erased != null) {
++      _erase(point, size);
++      return;
++    }
++    final current = _current;
++    if (current != null) {
++      setState(() => _current = current.add(point));
++    }
++  }
++
++  void _up(PointerEvent event) {
++    _pointers.remove(event.pointer);
++    final current = _current;
++    final erased = _erased;
++    if (!_zooming && event is PointerUpEvent) {
++      if (current != null) {
++        widget.onChanged([...widget.strokes, current]);
++      } else if (erased != null && erased.length != widget.strokes.length) {
++        widget.onChanged(erased);
++      }
++    }
++    setState(() {
++      _current = null;
++      _erased = null;
++      _zooming = _zooming && _pointers.isNotEmpty;
++    });
++  }
++
++  void _erase(Offset point, Size size) {
++    final radius = 12 / _zoom.value.getMaxScaleOnAxis() / size.width;
++    setState(() {
++      _erased = _erased!.where((s) => !s.touches(point, radius, widget.aspectRatio)).toList(growable: false);
++    });
++  }
++
++  Offset _toFraction(Offset local, Size size) => Offset(local.dx / size.width, local.dy / size.height);
++
++  @override
++  Widget build(BuildContext context) {
++    final crop = widget.crop;
++    final current = _current;
++    final strokes = [...?_erased, if (_erased == null) ...widget.strokes, ?current];
++
++    return InteractiveViewer(
++      transformationController: _zoom,
++      panEnabled: false,
++      maxScale: 8,
++      child: Center(
++        child: RotatedBox(
++          quarterTurns: widget.quarterTurns % 4,
++          child: Transform.flip(
++            flipX: widget.flipHorizontal,
++            flipY: widget.flipVertical,
++            child: AspectRatio(
++              aspectRatio: widget.aspectRatio * crop.width / crop.height,
++              child: LayoutBuilder(
++                builder: (context, constraints) {
++                  final size = Size(constraints.maxWidth / crop.width, constraints.maxHeight / crop.height);
++                  return Stack(
++                    clipBehavior: Clip.hardEdge,
++                    children: [
++                      Positioned(
++                        left: -crop.left * size.width,
++                        top: -crop.top * size.height,
++                        width: size.width,
++                        height: size.height,
++                        child: Listener(
++                          behavior: HitTestBehavior.opaque,
++                          onPointerDown: (event) => _down(event, size),
++                          onPointerMove: (event) => _move(event, size),
++                          onPointerUp: _up,
++                          onPointerCancel: _up,
++                          child: CustomPaint(
++                            foregroundPainter: StrokePainter(strokes),
++                            child: Image(image: widget.image, fit: BoxFit.fill, gaplessPlayback: true),
++                          ),
++                        ),
++                      ),
++                    ],
++                  );
++                },
++              ),
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/mobile/lib/presentation/pages/editor/media_editor.page.dart b/mobile/lib/presentation/pages/editor/media_editor.page.dart
+new file mode 100644
+index 0000000..832c0fe
+--- /dev/null
++++ b/mobile/lib/presentation/pages/editor/media_editor.page.dart
+@@ -0,0 +1,691 @@
++import 'dart:async';
++import 'dart:io';
++import 'dart:math' as math;
++
++import 'package:crop_image/crop_image.dart';
++import 'package:easy_localization/easy_localization.dart' hide TextDirection;
++import 'package:flutter/material.dart';
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/constants/aspect_ratios.dart';
++import 'package:immich_mobile/constants/enums.dart';
++import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
++import 'package:immich_mobile/domain/models/events.model.dart';
++import 'package:immich_mobile/domain/models/exif.model.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/domain/utils/event_stream.dart';
++import 'package:immich_mobile/presentation/pages/edit/editor.provider.dart';
++import 'package:immich_mobile/presentation/pages/editor/draw_canvas.widget.dart';
++import 'package:immich_mobile/presentation/pages/editor/stroke_painter.dart';
++import 'package:immich_mobile/presentation/pages/editor/video_trimmer.widget.dart';
++import 'package:immich_mobile/presentation/pages/search/paginated_search.provider.dart';
++import 'package:immich_mobile/providers/asset_viewer/asset_viewer.provider.dart';
++import 'package:immich_mobile/providers/infrastructure/action.provider.dart';
++import 'package:immich_mobile/providers/infrastructure/asset.provider.dart';
++import 'package:immich_mobile/providers/theme.provider.dart';
++import 'package:immich_mobile/providers/user.provider.dart';
++import 'package:immich_mobile/repositories/media_editor.repository.dart';
++import 'package:immich_mobile/services/media_editor.service.dart';
++import 'package:immich_mobile/theme/theme_data.dart';
++import 'package:immich_mobile/widgets/common/immich_toast.dart';
++import 'package:logging/logging.dart';
++import 'package:path/path.dart' as p;
++
++enum _EditorMode { trim, crop, draw }
++
++const _colors = [
++  Color(0xFFFF3B30),
++  Color(0xFFFF9500),
++  Color(0xFFFFCC00),
++  Color(0xFF34C759),
++  Color(0xFF0A84FF),
++  Color(0xFFAF52DE),
++  Color(0xFFFFFFFF),
++  Color(0xFF000000),
++];
++
++class MediaEditorPage extends ConsumerStatefulWidget {
++  final BaseAsset asset;
++
++  const MediaEditorPage({super.key, required this.asset});
++
++  @override
++  ConsumerState<MediaEditorPage> createState() => _MediaEditorPageState();
++}
++
++class _MediaEditorPageState extends ConsumerState<MediaEditorPage> {
++  static final _log = Logger('MediaEditorPage');
++
++  late final MediaEditorService _service = ref.read(mediaEditorServiceProvider);
++  late _EditorMode _mode = widget.asset.isVideo ? _EditorMode.trim : _EditorMode.crop;
++
++  MediaEditSource? _source;
++  Object? _error;
++  double? _openProgress;
++  bool _disposed = false;
++
++  String? _framePath;
++  int _positionMs = 0;
++  int _startMs = 0;
++  int _endMs = 0;
++
++  final List<List<EditStroke>> _undo = [];
++  final List<List<EditStroke>> _redo = [];
++  List<EditStroke> _strokes = const [];
++  DrawTool _tool = DrawTool.pen;
++  Color _color = _colors.first;
++  double _thickness = 6;
++
++  (MediaSaveStage, double?)? _saving;
++
++  @override
++  void initState() {
++    super.initState();
++    unawaited(_open());
++  }
++
++  @override
++  void dispose() {
++    _disposed = true;
++    final source = _source;
++    if (source != null) {
++      unawaited(_service.close(source));
++    }
++    super.dispose();
++  }
++
++  Future<void> _open() async {
++    try {
++      final source = await _service.open(
++        widget.asset,
++        onProgress: (value) {
++          if (mounted) {
++            setState(() => _openProgress = value.clamp(0.0, 1.0));
++          }
++        },
++      );
++      if (_disposed) {
++        await _service.close(source);
++        return;
++      }
++      ref.read(editorStateProvider.notifier).init(const [], ExifInfo(width: source.width, height: source.height));
++      setState(() {
++        _source = source;
++        _framePath = source.previewPath;
++        _endMs = source.durationMs;
++      });
++    } catch (error, stack) {
++      _log.severe('Could not open ${widget.asset.name} for editing', error, stack);
++      if (mounted) {
++        setState(() => _error = error);
++      }
++    }
++  }
++
++  MediaEditSpec _spec(EditorState state) {
++    final source = _source!;
++    final isTrimmed = source.isVideo && (_startMs > 0 || _endMs < source.durationMs);
++    return MediaEditSpec(
++      crop: state.crop,
++      quarterTurns: (state.rotationAngle ~/ 90) % 4,
++      flipHorizontal: state.flipHorizontal,
++      flipVertical: state.flipVertical,
++      strokes: _strokes,
++      startMs: isTrimmed ? _startMs : null,
++      endMs: isTrimmed ? _endMs : null,
++    );
++  }
++
++  void _setStrokes(List<EditStroke> strokes) => setState(() {
++    _undo.add(_strokes);
++    _redo.clear();
++    _strokes = strokes;
++  });
++
++  void _step(List<List<EditStroke>> from, List<List<EditStroke>> to) => setState(() {
++    to.add(_strokes);
++    _strokes = from.removeLast();
++  });
++
++  Future<void> _setMode(_EditorMode mode) async {
++    setState(() => _mode = mode);
++    final source = _source;
++    if (mode != _EditorMode.crop || source == null || !source.isVideo) {
++      return;
++    }
++    try {
++      final path = await ref
++          .read(mediaEditorRepositoryProvider)
++          .videoFrame(
++            input: source.path,
++            output: p.join(source.directory, 'frame$_positionMs.jpg'),
++            atMs: math.max(0, math.min(_positionMs, source.durationMs - 100)),
++            maxPixels: 1600,
++          );
++      if (mounted) {
++        setState(() => _framePath = path);
++      }
++    } catch (error) {
++      _log.fine('No frame at $_positionMs ms', error);
++    }
++  }
++
++  Future<void> _chooseSave() async {
++    final asset = widget.asset;
++    final isMotion = asset.isMotionPhoto;
++    final mode = await showModalBottomSheet<MediaSaveMode>(
++      context: context,
++      showDragHandle: true,
++      builder: (context) => SafeArea(
++        child: Column(
++          mainAxisSize: MainAxisSize.min,
++          children: [
++            ListTile(
++              key: const Key('save_copy'),
++              leading: const Icon(Icons.copy_rounded),
++              title: Text('editor_save_copy'.tr()),
++              subtitle: Text('editor_save_copy_subtitle'.tr()),
++              onTap: () => Navigator.of(context).pop(MediaSaveMode.copy),
++            ),
++            ListTile(
++              key: const Key('save_original'),
++              leading: const Icon(Icons.save_rounded),
++              title: Text('editor_save_original'.tr()),
++              subtitle: Text('editor_save_original_subtitle'.tr()),
++              onTap: () => Navigator.of(context).pop(MediaSaveMode.original),
++            ),
++            if (isMotion)
++              Padding(
++                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
++                child: Text('editor_live_photo_note'.tr(), style: Theme.of(context).textTheme.bodySmall),
++              ),
++          ],
++        ),
++      ),
++    );
++    if (mode != null && mounted) {
++      await _save(mode);
++    }
++  }
++
++  Future<void> _save(MediaSaveMode mode) async {
++    final userId = ref.read(currentUserProvider)?.id;
++    if (userId == null) {
++      return;
++    }
++    setState(() => _saving = (MediaSaveStage.rendering, null));
++    try {
++      final result = await _service.save(
++        asset: widget.asset,
++        source: _source!,
++        spec: _spec(ref.read(editorStateProvider)),
++        mode: mode,
++        userId: userId,
++        onProgress: (stage, progress) {
++          if (mounted) {
++            setState(() => _saving = (stage, progress));
++          }
++        },
++      );
++      PaintingBinding.instance.imageCache
++        ..clear()
++        ..clearLiveImages();
++      await _showReplacement(result);
++      if (!mounted) {
++        return;
++      }
++      ImmichToast.show(context: context, msg: 'editor_saved'.tr(), toastType: ToastType.success);
++      Navigator.of(context).pop();
++    } on PhotoLibraryDeclined {
++      if (mounted) {
++        setState(() => _saving = null);
++        ImmichToast.show(context: context, msg: 'editor_declined'.tr());
++      }
++    } catch (error, stack) {
++      _log.severe('Could not save the edit of ${widget.asset.name}', error, stack);
++      if (mounted) {
++        setState(() => _saving = null);
++        ImmichToast.show(
++          context: context,
++          msg: 'editor_save_failed'.tr(namedArgs: {'error': _describe(error)}),
++          toastType: ToastType.error,
++          durationInSecond: 6,
++        );
++      }
++    }
++  }
++
++  Future<void> _showReplacement(MediaSaveResult result) async {
++    final oldId = result.replacedRemoteId;
++    final newId = result.remoteId;
++    if (oldId != null && newId != null) {
++      final replacement = await ref.read(assetServiceProvider).getRemoteAsset(newId);
++      if (replacement == null || !mounted) {
++        return;
++      }
++      ref.read(paginatedSearchProvider.notifier).replaceAsset(oldId, replacement);
++      ref.read(assetViewerProvider.notifier).setAsset(replacement);
++    }
++    EventStream.shared.emit(const TimelineReloadEvent());
++  }
++
++  String _describe(Object error) => switch (error) {
++    MediaEditorException(:final message) => message,
++    _ => error.toString(),
++  };
++
++  Future<void> _revertServerEdits() async {
++    setState(() => _saving = (MediaSaveStage.finishing, null));
++    final result = await ref.read(actionProvider.notifier).applyEdits(ActionSource.viewer, const []);
++    if (!mounted) {
++      return;
++    }
++    setState(() => _saving = null);
++    ImmichToast.show(
++      context: context,
++      msg: result.success ? 'editor_saved'.tr() : 'editor_edits_applied_error'.tr(),
++      toastType: result.success ? ToastType.success : ToastType.error,
++    );
++    if (result.success) {
++      Navigator.of(context).pop();
++    }
++  }
++
++  Future<bool> _confirmDiscard() async =>
++      await showDialog<bool>(
++        context: context,
++        builder: (context) => AlertDialog(
++          title: Text('editor_discard_edits_title'.tr()),
++          content: Text('editor_discard_edits_prompt'.tr()),
++          actions: [
++            TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text('cancel'.tr())),
++            TextButton(
++              onPressed: () => Navigator.of(context).pop(true),
++              child: Text('editor_discard_edits_confirm'.tr()),
++            ),
++          ],
++        ),
++      ) ??
++      false;
++
++  @override
++  Widget build(BuildContext context) {
++    final state = ref.watch(editorStateProvider);
++    final source = _source;
++    final hasEdits = source != null && !_spec(state).isEmpty;
++    final saving = _saving;
++
++    return PopScope(
++      canPop: !hasEdits && saving == null,
++      onPopInvokedWithResult: (didPop, _) async {
++        if (didPop || _saving != null) {
++          return;
++        }
++        if (await _confirmDiscard() && context.mounted) {
++          Navigator.of(context).pop();
++        }
++      },
++      child: Theme(
++        data: getThemeData(colorScheme: ref.watch(immichThemeProvider).dark, locale: context.locale),
++        child: Scaffold(
++          backgroundColor: Colors.black,
++          appBar: AppBar(
++            backgroundColor: Colors.black,
++            leading: IconButton(
++              icon: const Icon(Icons.close_rounded),
++              onPressed: saving == null ? () => Navigator.of(context).maybePop() : null,
++            ),
++            title: Text('edit'.tr()),
++            actions: [
++              if (widget.asset.isEdited && source != null)
++                IconButton(
++                  tooltip: 'editor_revert'.tr(),
++                  icon: const Icon(Icons.settings_backup_restore_rounded),
++                  onPressed: saving == null ? _revertServerEdits : null,
++                ),
++              TextButton(
++                key: const Key('editor_save'),
++                onPressed: hasEdits && saving == null ? _chooseSave : null,
++                child: Text('save'.tr()),
++              ),
++            ],
++          ),
++          body: SafeArea(
++            child: Stack(
++              children: [
++                if (source != null)
++                  _buildEditor(source, state)
++                else if (_error != null)
++                  Center(
++                    child: Padding(
++                      padding: const EdgeInsets.all(32),
++                      child: Text(
++                        'editor_open_failed'.tr(namedArgs: {'error': _describe(_error!)}),
++                        textAlign: TextAlign.center,
++                      ),
++                    ),
++                  )
++                else
++                  Center(child: CircularProgressIndicator(value: _openProgress)),
++                if (saving != null)
++                  Positioned.fill(
++                    child: _SavingOverlay(stage: saving.$1, progress: saving.$2),
++                  ),
++              ],
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++
++  Widget _buildEditor(MediaEditSource source, EditorState state) {
++    return Column(
++      children: [
++        Expanded(
++          child: switch (_mode) {
++            _EditorMode.trim => VideoTrimmer(
++              source: source,
++              startMs: _startMs,
++              endMs: _endMs,
++              onChanged: (start, end) => setState(() {
++                _startMs = start;
++                _endMs = end;
++              }),
++              onPosition: (ms) => _positionMs = ms,
++            ),
++            _EditorMode.crop => _CropView(
++              key: ValueKey(_framePath),
++              image: FileImage(File(_framePath!)),
++              strokes: _strokes,
++            ),
++            _EditorMode.draw => Padding(
++              padding: const EdgeInsets.all(12),
++              child: DrawCanvas(
++                image: FileImage(File(source.previewPath)),
++                aspectRatio: source.aspectRatio,
++                crop: state.crop,
++                quarterTurns: state.rotationAngle ~/ 90,
++                flipHorizontal: state.flipHorizontal,
++                flipVertical: state.flipVertical,
++                strokes: _strokes,
++                tool: _tool,
++                color: _color,
++                thickness: _thickness,
++                onChanged: _setStrokes,
++              ),
++            ),
++          },
++        ),
++        if (_mode == _EditorMode.crop) const _CropControls(),
++        if (_mode == _EditorMode.draw) _buildDrawControls(),
++        const SizedBox(height: 8),
++        SegmentedButton<_EditorMode>(
++          showSelectedIcon: false,
++          segments: [
++            if (source.isVideo)
++              ButtonSegment(
++                value: _EditorMode.trim,
++                icon: const Icon(Icons.content_cut_rounded),
++                label: Text('editor_trim'.tr()),
++              ),
++            ButtonSegment(value: _EditorMode.crop, icon: const Icon(Icons.crop_rounded), label: Text('crop'.tr())),
++            if (!source.isVideo)
++              ButtonSegment(
++                value: _EditorMode.draw,
++                icon: const Icon(Icons.draw_rounded),
++                label: Text('editor_draw'.tr()),
++              ),
++          ],
++          selected: {_mode},
++          onSelectionChanged: (selection) => _setMode(selection.first),
++        ),
++        const SizedBox(height: 12),
++      ],
++    );
++  }
++
++  Widget _buildDrawControls() {
++    return Column(
++      children: [
++        Row(
++          mainAxisAlignment: MainAxisAlignment.center,
++          children: [
++            for (final (tool, icon, label) in [
++              (DrawTool.pen, Icons.edit_rounded, 'editor_pen'),
++              (DrawTool.highlighter, Icons.border_color_rounded, 'editor_highlighter'),
++              (DrawTool.eraser, Icons.auto_fix_normal_rounded, 'editor_eraser'),
++            ])
++              IconButton(
++                key: Key(label),
++                tooltip: label.tr(),
++                isSelected: _tool == tool,
++                color: _tool == tool ? Theme.of(context).colorScheme.primary : Colors.white70,
++                icon: Icon(icon),
++                onPressed: () => setState(() => _tool = tool),
++              ),
++            const SizedBox(width: 16),
++            IconButton(
++              key: const Key('editor_undo'),
++              tooltip: 'undo'.tr(),
++              icon: const Icon(Icons.undo_rounded),
++              onPressed: _undo.isEmpty ? null : () => _step(_undo, _redo),
++            ),
++            IconButton(
++              key: const Key('editor_redo'),
++              tooltip: 'editor_redo'.tr(),
++              icon: const Icon(Icons.redo_rounded),
++              onPressed: _redo.isEmpty ? null : () => _step(_redo, _undo),
++            ),
++          ],
++        ),
++        Padding(
++          padding: const EdgeInsets.symmetric(horizontal: 16),
++          child: Row(
++            mainAxisAlignment: MainAxisAlignment.spaceBetween,
++            children: [
++              for (final color in _colors)
++                GestureDetector(
++                  key: ValueKey(color),
++                  behavior: HitTestBehavior.opaque,
++                  onTap: () => setState(() => _color = color),
++                  child: Padding(
++                    padding: const EdgeInsets.all(4),
++                    child: Container(
++                      width: 30,
++                      height: 30,
++                      decoration: BoxDecoration(
++                        color: color,
++                        shape: BoxShape.circle,
++                        border: Border.all(
++                          color: color == _color ? Theme.of(context).colorScheme.primary : Colors.white24,
++                          width: color == _color ? 4 : 1,
++                        ),
++                      ),
++                    ),
++                  ),
++                ),
++            ],
++          ),
++        ),
++        Slider(value: _thickness, min: 2, max: 24, onChanged: (value) => setState(() => _thickness = value)),
++      ],
++    );
++  }
++}
++
++class _SavingOverlay extends StatelessWidget {
++  final MediaSaveStage stage;
++  final double? progress;
++
++  const _SavingOverlay({required this.stage, required this.progress});
++
++  @override
++  Widget build(BuildContext context) {
++    final label = switch (stage) {
++      MediaSaveStage.rendering => 'editor_stage_rendering',
++      MediaSaveStage.uploading => 'editor_stage_uploading',
++      MediaSaveStage.savingToPhone => 'editor_stage_phone',
++      MediaSaveStage.finishing => 'editor_stage_finishing',
++    };
++    return ColoredBox(
++      color: Colors.black87,
++      child: Center(
++        child: Column(
++          mainAxisSize: MainAxisSize.min,
++          children: [
++            CircularProgressIndicator(value: progress),
++            const SizedBox(height: 16),
++            Text(label.tr()),
++          ],
++        ),
++      ),
++    );
++  }
++}
++
++class _CropControls extends ConsumerWidget {
++  const _CropControls();
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final state = ref.watch(editorStateProvider);
++    final editor = ref.read(editorStateProvider.notifier);
++    return Column(
++      children: [
++        Row(
++          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
++          children: [
++            IconButton(
++              key: const Key('rotate_left'),
++              tooltip: 'editor_rotate_left'.tr(),
++              icon: const Icon(Icons.rotate_left_rounded),
++              onPressed: editor.rotateCCW,
++            ),
++            IconButton(
++              key: const Key('rotate_right'),
++              tooltip: 'editor_rotate_right'.tr(),
++              icon: const Icon(Icons.rotate_right_rounded),
++              onPressed: editor.rotateCW,
++            ),
++            IconButton(
++              tooltip: 'editor_flip_horizontal'.tr(),
++              icon: const Icon(Icons.flip_rounded),
++              onPressed: editor.flipHorizontally,
++            ),
++            IconButton(
++              tooltip: 'editor_flip_vertical'.tr(),
++              icon: const RotatedBox(quarterTurns: 1, child: Icon(Icons.flip_rounded)),
++              onPressed: editor.flipVertically,
++            ),
++            TextButton(onPressed: state.hasEdits ? editor.resetEdits : null, child: Text('reset'.tr())),
++          ],
++        ),
++        SizedBox(
++          height: 44,
++          child: ListView(
++            scrollDirection: Axis.horizontal,
++            padding: const EdgeInsets.symmetric(horizontal: 12),
++            children: [
++              for (final ratio in aspectRatioPresets)
++                Padding(
++                  padding: const EdgeInsets.symmetric(horizontal: 4),
++                  child: ChoiceChip(
++                    label: Text(switch (ratio) {
++                      CropAspectRatio.free => 'crop_aspect_ratio_free'.tr(),
++                      CropAspectRatio.original => 'crop_aspect_ratio_original'.tr(),
++                      _ => ratio.label,
++                    }),
++                    showCheckmark: false,
++                    selected: state.aspectRatio == ratio,
++                    onSelected: (_) => editor.setAspectRatio(ratio),
++                  ),
++                ),
++            ],
++          ),
++        ),
++      ],
++    );
++  }
++}
++
++class _CropView extends ConsumerStatefulWidget {
++  final ImageProvider image;
++  final List<EditStroke> strokes;
++
++  const _CropView({super.key, required this.image, required this.strokes});
++
++  @override
++  ConsumerState<_CropView> createState() => _CropViewState();
++}
++
++class _CropViewState extends ConsumerState<_CropView> {
++  late final CropController _controller = CropController(defaultCrop: ref.read(editorStateProvider).crop);
++
++  @override
++  void initState() {
++    super.initState();
++    _controller.addListener(_onCrop);
++  }
++
++  @override
++  void dispose() {
++    _controller.removeListener(_onCrop);
++    _controller.dispose();
++    super.dispose();
++  }
++
++  void _onCrop() {
++    if (mounted && _controller.crop != ref.read(editorStateProvider).crop) {
++      ref.read(editorStateProvider.notifier).setCrop(_controller.crop);
++    }
++  }
++
++  void _onState(EditorState? previous, EditorState current) {
++    if (previous?.aspectRatio != current.aspectRatio) {
++      final isSideways = current.rotationAngle % 180 != 0;
++      _controller.aspectRatio = switch (current.aspectRatio) {
++        CropAspectRatio.original => current.originalWidth / current.originalHeight,
++        final ratio => ratio.ratio == null || !isSideways ? ratio.ratio : 1 / ratio.ratio!,
++      };
++    }
++    if (_controller.crop != current.crop) {
++      _controller.crop = current.crop;
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final state = ref.watch(editorStateProvider);
++    ref.listen(editorStateProvider, _onState);
++
++    return LayoutBuilder(
++      builder: (context, constraints) {
++        final isSideways = state.rotationAngle % 180 != 0;
++        return Center(
++          child: AnimatedRotation(
++            turns: state.rotationAngle / 360,
++            duration: state.animationDuration,
++            curve: Curves.easeInOut,
++            onEnd: ref.read(editorStateProvider.notifier).normalizeRotation,
++            child: Transform.flip(
++              flipX: state.flipHorizontal,
++              flipY: state.flipVertical,
++              child: OverflowBox(
++                maxWidth: isSideways ? constraints.maxHeight : constraints.maxWidth,
++                maxHeight: isSideways ? constraints.maxWidth : constraints.maxHeight,
++                child: CropImage(
++                  controller: _controller,
++                  image: Image(image: widget.image),
++                  paddingSize: 16,
++                  gridColor: Colors.white,
++                  minimumImageSize: 40,
++                  overlayPainter: widget.strokes.isEmpty ? null : StrokePainter(widget.strokes),
++                ),
++              ),
++            ),
++          ),
++        );
++      },
++    );
++  }
++}
+diff --git a/mobile/lib/presentation/pages/editor/stroke_painter.dart b/mobile/lib/presentation/pages/editor/stroke_painter.dart
+new file mode 100644
+index 0000000..d19e65d
+--- /dev/null
++++ b/mobile/lib/presentation/pages/editor/stroke_painter.dart
+@@ -0,0 +1,36 @@
++import 'package:flutter/material.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++
++class StrokePainter extends CustomPainter {
++  final List<EditStroke> strokes;
++
++  const StrokePainter(this.strokes);
++
++  @override
++  void paint(Canvas canvas, Size size) {
++    canvas.clipRect(Offset.zero & size);
++    for (final stroke in strokes) {
++      if (stroke.points.isEmpty) {
++        continue;
++      }
++      final width = stroke.width * size.width;
++      if (stroke.points.length == 1) {
++        final center = stroke.points.first.scale(size.width, size.height);
++        canvas.drawCircle(center, width / 2, Paint()..color = stroke.color);
++        continue;
++      }
++      canvas.drawPath(
++        stroke.toPath(size),
++        Paint()
++          ..color = stroke.color
++          ..strokeWidth = width
++          ..style = PaintingStyle.stroke
++          ..strokeCap = StrokeCap.round
++          ..strokeJoin = StrokeJoin.round,
++      );
++    }
++  }
++
++  @override
++  bool shouldRepaint(StrokePainter oldDelegate) => !identical(oldDelegate.strokes, strokes);
++}
+diff --git a/mobile/lib/presentation/pages/editor/video_trimmer.widget.dart b/mobile/lib/presentation/pages/editor/video_trimmer.widget.dart
+new file mode 100644
+index 0000000..2f9e376
+--- /dev/null
++++ b/mobile/lib/presentation/pages/editor/video_trimmer.widget.dart
+@@ -0,0 +1,330 @@
++import 'dart:async';
++import 'dart:io';
++import 'dart:math' as math;
++
++import 'package:flutter/material.dart';
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/extensions/translate_extensions.dart';
++import 'package:immich_mobile/repositories/media_editor.repository.dart';
++import 'package:native_video_player/native_video_player.dart';
++import 'package:path/path.dart' as p;
++
++const kMinTrimMs = 300;
++
++String formatTrimTime(int ms) {
++  final tenths = (ms / 100).round();
++  final minutes = tenths ~/ 600;
++  final seconds = (tenths % 600) / 10;
++  return '$minutes:${seconds.toStringAsFixed(1).padLeft(4, '0')}';
++}
++
++class VideoTrimmer extends ConsumerStatefulWidget {
++  final MediaEditSource source;
++  final int startMs;
++  final int endMs;
++  final void Function(int startMs, int endMs) onChanged;
++  final ValueChanged<int> onPosition;
++
++  const VideoTrimmer({
++    super.key,
++    required this.source,
++    required this.startMs,
++    required this.endMs,
++    required this.onChanged,
++    required this.onPosition,
++  });
++
++  @override
++  ConsumerState<VideoTrimmer> createState() => _VideoTrimmerState();
++}
++
++class _VideoTrimmerState extends ConsumerState<VideoTrimmer> {
++  static const _frameCount = 10;
++
++  final _frames = List<String?>.filled(_frameCount, null);
++  NativeVideoPlayerController? _player;
++  late int _position = widget.startMs;
++  bool _isPlaying = false;
++  bool _endSelected = false;
++  bool _isSeeking = false;
++  int? _nextSeek;
++
++  int get _duration => widget.source.durationMs;
++
++  @override
++  void initState() {
++    super.initState();
++    unawaited(_loadFrames());
++  }
++
++  @override
++  void dispose() {
++    _player?.onPlaybackPositionChanged.removeListener(_onPosition);
++    _player?.onPlaybackEnded.removeListener(_onEnded);
++    super.dispose();
++  }
++
++  Future<void> _loadFrames() async {
++    final editor = ref.read(mediaEditorRepositoryProvider);
++    for (var i = 0; i < _frameCount; i++) {
++      try {
++        final path = await editor.videoFrame(
++          input: widget.source.path,
++          output: p.join(widget.source.directory, 'strip$i.jpg'),
++          atMs: _duration * i ~/ _frameCount,
++          maxPixels: 200,
++          exact: false,
++        );
++        if (!mounted) {
++          return;
++        }
++        setState(() => _frames[i] = path);
++      } catch (_) {}
++    }
++  }
++
++  Future<void> _onViewReady(NativeVideoPlayerController player) async {
++    _player = player;
++    player.onPlaybackPositionChanged.addListener(_onPosition);
++    player.onPlaybackEnded.addListener(_onEnded);
++    final source = await VideoSource.init(path: widget.source.path, type: VideoSourceType.file);
++    await player.loadVideoSource(source);
++    await player.setVolume(1);
++    if (mounted) {
++      _seek(widget.startMs);
++    }
++  }
++
++  void _onPosition() {
++    final position = _player?.onPlaybackPositionChanged.value;
++    if (!mounted || position == null || !_isPlaying) {
++      return;
++    }
++    if (position >= widget.endMs) {
++      _onEnded();
++      return;
++    }
++    setState(() => _position = position);
++    widget.onPosition(position);
++  }
++
++  void _onEnded() {
++    if (!mounted) {
++      return;
++    }
++    unawaited(_player?.pause());
++    setState(() => _isPlaying = false);
++    _seek(widget.startMs);
++  }
++
++  Future<void> _togglePlay() async {
++    if (_isPlaying) {
++      setState(() => _isPlaying = false);
++      await _player?.pause();
++      return;
++    }
++    if (_position < widget.startMs || _position >= widget.endMs - 50) {
++      await _player?.seekTo(widget.startMs);
++    }
++    if (!mounted) {
++      return;
++    }
++    setState(() => _isPlaying = true);
++    await _player?.play();
++  }
++
++  void _seek(int ms) {
++    setState(() => _position = ms);
++    widget.onPosition(ms);
++    _nextSeek = ms;
++    if (!_isSeeking) {
++      unawaited(_runSeeks());
++    }
++  }
++
++  Future<void> _runSeeks() async {
++    _isSeeking = true;
++    try {
++      while (_nextSeek != null) {
++        final target = _nextSeek!;
++        _nextSeek = null;
++        await _player?.seekTo(target);
++      }
++    } finally {
++      _isSeeking = false;
++    }
++  }
++
++  void _pause() {
++    if (_isPlaying) {
++      setState(() => _isPlaying = false);
++      unawaited(_player?.pause());
++    }
++  }
++
++  void _setHandle(int ms) {
++    _pause();
++    final int gap = math.min(kMinTrimMs, _duration);
++    if (_endSelected) {
++      final end = ms.clamp(math.min<int>(widget.startMs + gap, _duration), _duration);
++      widget.onChanged(widget.startMs, end);
++      _seek(end);
++    } else {
++      final start = ms.clamp(0, math.max<int>(0, widget.endMs - gap));
++      widget.onChanged(start, widget.endMs);
++      _seek(start);
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    return Column(
++      children: [
++        Expanded(
++          child: Center(
++            child: AspectRatio(
++              aspectRatio: widget.source.aspectRatio,
++              child: NativeVideoPlayerView(onViewReady: _onViewReady),
++            ),
++          ),
++        ),
++        const SizedBox(height: 12),
++        Row(
++          mainAxisAlignment: MainAxisAlignment.center,
++          children: [
++            IconButton(
++              key: const Key('trim_back'),
++              tooltip: '-0.1 s',
++              icon: const Icon(Icons.chevron_left_rounded),
++              onPressed: () => _setHandle((_endSelected ? widget.endMs : widget.startMs) - 100),
++            ),
++            IconButton(
++              key: const Key('trim_play'),
++              iconSize: 40,
++              icon: Icon(_isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
++              onPressed: _togglePlay,
++            ),
++            IconButton(
++              key: const Key('trim_forward'),
++              tooltip: '+0.1 s',
++              icon: const Icon(Icons.chevron_right_rounded),
++              onPressed: () => _setHandle((_endSelected ? widget.endMs : widget.startMs) + 100),
++            ),
++          ],
++        ),
++        Padding(
++          padding: const EdgeInsets.symmetric(horizontal: 20),
++          child: SizedBox(height: 56, child: _buildStrip(context)),
++        ),
++        Padding(
++          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
++          child: Row(
++            mainAxisAlignment: MainAxisAlignment.spaceBetween,
++            children: [
++              Text(formatTrimTime(widget.startMs)),
++              Text(
++                'editor_trim_length'.t(
++                  context: context,
++                  args: {'length': formatTrimTime(widget.endMs - widget.startMs)},
++                ),
++              ),
++              Text(formatTrimTime(widget.endMs)),
++            ],
++          ),
++        ),
++      ],
++    );
++  }
++
++  Widget _buildStrip(BuildContext context) {
++    final accent = Theme.of(context).colorScheme.primary;
++    return LayoutBuilder(
++      builder: (context, constraints) {
++        const handle = 16.0;
++        final track = constraints.maxWidth - 2 * handle;
++        double x(int ms) => _duration == 0 ? 0 : track * ms / _duration;
++        int ms(double dx) => (((dx - handle) / track).clamp(0.0, 1.0) * _duration).round();
++        final left = x(widget.startMs);
++        final right = handle + x(widget.endMs);
++
++        Widget grip(bool isEnd) => Container(
++          width: handle,
++          decoration: BoxDecoration(
++            color: accent,
++            borderRadius: isEnd
++                ? const BorderRadius.horizontal(right: Radius.circular(8))
++                : const BorderRadius.horizontal(left: Radius.circular(8)),
++          ),
++          child: Icon(
++            isEnd ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
++            size: handle,
++            color: Theme.of(context).colorScheme.onPrimary,
++          ),
++        );
++
++        return GestureDetector(
++          key: const Key('trim_strip'),
++          behavior: HitTestBehavior.opaque,
++          onHorizontalDragDown: (details) {
++            final dx = details.localPosition.dx;
++            setState(() => _endSelected = (dx - right).abs() < (dx - left).abs());
++          },
++          onHorizontalDragUpdate: (details) => _setHandle(ms(details.localPosition.dx)),
++          child: Stack(
++            children: [
++              Positioned.fill(
++                left: handle,
++                right: handle,
++                child: Row(
++                  children: [
++                    for (final frame in _frames)
++                      Expanded(
++                        child: frame == null
++                            ? const ColoredBox(color: Colors.white12, child: SizedBox.expand())
++                            : Image.file(File(frame), fit: BoxFit.cover, height: double.infinity),
++                      ),
++                  ],
++                ),
++              ),
++              Positioned(
++                left: handle,
++                width: left,
++                top: 0,
++                bottom: 0,
++                child: const ColoredBox(color: Colors.black54),
++              ),
++              Positioned(
++                left: right,
++                right: handle,
++                top: 0,
++                bottom: 0,
++                child: const ColoredBox(color: Colors.black54),
++              ),
++              Positioned(
++                left: left + handle,
++                width: math.max(0, right - left - handle),
++                top: 0,
++                bottom: 0,
++                child: DecoratedBox(
++                  decoration: BoxDecoration(
++                    border: Border.symmetric(horizontal: BorderSide(color: accent, width: 3)),
++                  ),
++                ),
++              ),
++              Positioned(left: left, top: 0, bottom: 0, child: grip(false)),
++              Positioned(left: right, top: 0, bottom: 0, child: grip(true)),
++              Positioned(
++                left: handle + x(_position.clamp(0, _duration)) - 1,
++                top: 0,
++                bottom: 0,
++                width: 2,
++                child: const ColoredBox(color: Colors.white),
++              ),
++            ],
++          ),
++        );
++      },
++    );
++  }
++}
+diff --git a/mobile/lib/presentation/pages/search/paginated_search.provider.dart b/mobile/lib/presentation/pages/search/paginated_search.provider.dart
+index 4f49d41..f212191 100644
+--- a/mobile/lib/presentation/pages/search/paginated_search.provider.dart
++++ b/mobile/lib/presentation/pages/search/paginated_search.provider.dart
+@@ -1,76 +1,88 @@
+-import 'dart:async';
+-
+-import 'package:hooks_riverpod/hooks_riverpod.dart';
+-import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
+-import 'package:immich_mobile/domain/services/search.service.dart';
+-import 'package:immich_mobile/models/search/search_filter.model.dart';
+-import 'package:immich_mobile/providers/infrastructure/search.provider.dart';
+-
+-final searchPreFilterProvider = NotifierProvider<SearchFilterProvider, SearchFilter?>(SearchFilterProvider.new);
+-
+-class SearchFilterProvider extends Notifier<SearchFilter?> {
+-  @override
+-  SearchFilter? build() {
+-    return null;
+-  }
+-
+-  void setFilter(SearchFilter? filter) {
+-    state = filter;
+-  }
+-
+-  void clear() {
+-    state = null;
+-  }
+-}
+-
+-class SearchState {
+-  final List<BaseAsset> assets;
+-  final int? nextPage;
+-  final bool isLoading;
+-
+-  const SearchState({this.assets = const [], this.nextPage = 1, this.isLoading = false});
+-}
+-
+-final paginatedSearchProvider = StateNotifierProvider<PaginatedSearchNotifier, SearchState>(
+-  (ref) => PaginatedSearchNotifier(ref.watch(searchServiceProvider)),
+-);
+-
+-class PaginatedSearchNotifier extends StateNotifier<SearchState> {
+-  final SearchService _searchService;
+-  final _assetCountController = StreamController<int>.broadcast();
+-
+-  PaginatedSearchNotifier(this._searchService) : super(const SearchState());
+-
+-  Stream<int> get assetCount => _assetCountController.stream;
+-
+-  Future<void> search(SearchFilter filter) async {
+-    if (state.nextPage == null || state.isLoading) {
+-      return;
+-    }
+-
+-    state = SearchState(assets: state.assets, nextPage: state.nextPage, isLoading: true);
+-
+-    final result = await _searchService.search(filter, state.nextPage!);
+-
+-    if (result == null) {
+-      state = SearchState(assets: state.assets, nextPage: state.nextPage);
+-      return;
+-    }
+-
+-    final assets = [...state.assets, ...result.assets];
+-    state = SearchState(assets: assets, nextPage: result.nextPage);
+-
+-    _assetCountController.add(assets.length);
+-  }
+-
+-  void clear() {
+-    state = const SearchState();
+-    _assetCountController.add(0);
+-  }
+-
+-  @override
+-  void dispose() {
+-    _assetCountController.close();
+-    super.dispose();
+-  }
+-}
++import 'dart:async';
++
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
++import 'package:immich_mobile/domain/services/search.service.dart';
++import 'package:immich_mobile/models/search/search_filter.model.dart';
++import 'package:immich_mobile/providers/infrastructure/search.provider.dart';
++
++final searchPreFilterProvider = NotifierProvider<SearchFilterProvider, SearchFilter?>(SearchFilterProvider.new);
++
++class SearchFilterProvider extends Notifier<SearchFilter?> {
++  @override
++  SearchFilter? build() {
++    return null;
++  }
++
++  void setFilter(SearchFilter? filter) {
++    state = filter;
++  }
++
++  void clear() {
++    state = null;
++  }
++}
++
++class SearchState {
++  final List<BaseAsset> assets;
++  final int? nextPage;
++  final bool isLoading;
++
++  const SearchState({this.assets = const [], this.nextPage = 1, this.isLoading = false});
++}
++
++final paginatedSearchProvider = StateNotifierProvider<PaginatedSearchNotifier, SearchState>(
++  (ref) => PaginatedSearchNotifier(ref.watch(searchServiceProvider)),
++);
++
++class PaginatedSearchNotifier extends StateNotifier<SearchState> {
++  final SearchService _searchService;
++  final _assetCountController = StreamController<int>.broadcast();
++
++  PaginatedSearchNotifier(this._searchService) : super(const SearchState());
++
++  Stream<int> get assetCount => _assetCountController.stream;
++
++  Future<void> search(SearchFilter filter) async {
++    if (state.nextPage == null || state.isLoading) {
++      return;
++    }
++
++    state = SearchState(assets: state.assets, nextPage: state.nextPage, isLoading: true);
++
++    final result = await _searchService.search(filter, state.nextPage!);
++
++    if (result == null) {
++      state = SearchState(assets: state.assets, nextPage: state.nextPage);
++      return;
++    }
++
++    final assets = [...state.assets, ...result.assets];
++    state = SearchState(assets: assets, nextPage: result.nextPage);
++
++    _assetCountController.add(assets.length);
++  }
++
++  void replaceAsset(String remoteId, BaseAsset replacement) {
++    if (!state.assets.any((asset) => asset.remoteId == remoteId)) {
++      return;
++    }
++    state = SearchState(
++      assets: [for (final asset in state.assets) asset.remoteId == remoteId ? replacement : asset],
++      nextPage: state.nextPage,
++      isLoading: state.isLoading,
++    );
++    _assetCountController.add(state.assets.length);
++  }
++
++  void clear() {
++    state = const SearchState();
++    _assetCountController.add(0);
++  }
++
++  @override
++  void dispose() {
++    _assetCountController.close();
++    super.dispose();
++  }
++}
+diff --git a/mobile/lib/presentation/widgets/action_buttons/delete_action_button.widget.dart b/mobile/lib/presentation/widgets/action_buttons/delete_action_button.widget.dart
+index 2a7c4ba..f56838a 100644
+--- a/mobile/lib/presentation/widgets/action_buttons/delete_action_button.widget.dart
++++ b/mobile/lib/presentation/widgets/action_buttons/delete_action_button.widget.dart
+@@ -16,7 +16,6 @@ import 'package:immich_mobile/widgets/common/immich_toast.dart';
+ /// This delete action has the following behavior:
+ /// - Set the deletedAt information, put the asset in the trash in the server
+ /// which will be permanently deleted after the number of days configure by the admin
+-/// - Prompt to delete the asset locally
+ class DeleteActionButton extends ConsumerWidget {
+   final ActionSource source;
+   final bool showConfirmation;
+@@ -35,12 +34,15 @@ class DeleteActionButton extends ConsumerWidget {
+       return;
+     }
+ 
+-    if (showConfirmation) {
++    if (showConfirmation && !await ref.read(actionProvider.notifier).hasLocalToDelete(source)) {
++      if (!context.mounted) {
++        return;
++      }
+       final confirm = await showDialog<bool>(
+         context: context,
+         builder: (context) => AlertDialog(
+           title: Text('delete'.t(context: context)),
+-          content: Text('delete_action_confirmation_message'.t(context: context)),
++          content: Text('delete_server_only_confirmation'.t(context: context)),
+           actions: [
+             TextButton(
+               onPressed: () => Navigator.of(context).pop(false),
+@@ -65,6 +67,9 @@ class DeleteActionButton extends ConsumerWidget {
+     final stackIndex = ref.read(assetViewerProvider).stackIndex;
+ 
+     final result = await ref.read(actionProvider.notifier).trashRemoteAndDeleteLocal(source);
++    if (result == null) {
++      return;
++    }
+     ref.read(multiSelectProvider.notifier).reset();
+ 
+     if (source == ActionSource.viewer && result.success) {
+diff --git a/mobile/lib/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart b/mobile/lib/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart
+index 267a9f5..d4474cf 100644
+--- a/mobile/lib/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart
++++ b/mobile/lib/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart
+@@ -44,11 +44,13 @@ class DeletePermanentActionButton extends ConsumerWidget {
+       return;
+     }
+ 
+-    if (source == ActionSource.viewer) {
++    final result = await ref.read(actionProvider.notifier).deleteRemoteAndLocal(source);
++    if (result == null) {
++      return;
++    }
++    if (source == ActionSource.viewer && result.success) {
+       EventStream.shared.emit(const ViewerReloadAssetEvent());
+     }
+-
+-    final result = await ref.read(actionProvider.notifier).deleteRemoteAndLocal(source);
+     ref.read(multiSelectProvider.notifier).reset();
+ 
+     final successMessage = 'delete_permanently_action_prompt'.t(
+diff --git a/mobile/lib/presentation/widgets/action_buttons/delete_trash_action_button.widget.dart b/mobile/lib/presentation/widgets/action_buttons/delete_trash_action_button.widget.dart
+index d19a188..3bb73de 100644
+--- a/mobile/lib/presentation/widgets/action_buttons/delete_trash_action_button.widget.dart
++++ b/mobile/lib/presentation/widgets/action_buttons/delete_trash_action_button.widget.dart
+@@ -36,6 +36,9 @@ class DeleteTrashActionButton extends ConsumerWidget {
+     }
+ 
+     final result = await ref.read(actionProvider.notifier).deleteRemoteAndLocal(source);
++    if (result == null) {
++      return;
++    }
+     ref.read(multiSelectProvider.notifier).reset();
+ 
+     final successMessage = 'assets_permanently_deleted_count'.t(
+diff --git a/mobile/lib/presentation/widgets/action_buttons/edit_media_action_button.widget.dart b/mobile/lib/presentation/widgets/action_buttons/edit_media_action_button.widget.dart
+new file mode 100644
+index 0000000..75c8389
+--- /dev/null
++++ b/mobile/lib/presentation/widgets/action_buttons/edit_media_action_button.widget.dart
+@@ -0,0 +1,39 @@
++import 'dart:async';
++
++import 'package:flutter/material.dart';
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
++import 'package:immich_mobile/extensions/translate_extensions.dart';
++import 'package:immich_mobile/presentation/pages/editor/media_editor.page.dart';
++import 'package:immich_mobile/presentation/widgets/action_buttons/base_action_button.widget.dart';
++import 'package:immich_mobile/providers/asset_viewer/asset_viewer.provider.dart';
++import 'package:immich_mobile/providers/asset_viewer/video_player_provider.dart';
++
++class EditMediaActionButton extends ConsumerWidget {
++  const EditMediaActionButton({super.key});
++
++  static bool supports(BaseAsset asset) => asset.isVideo || (asset.isImage && !asset.isAnimatedImage);
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    return BaseActionButton(
++      iconData: Icons.tune,
++      label: 'edit'.t(context: context),
++      onPressed: () {
++        final asset = ref.read(assetViewerProvider).currentAsset;
++        if (asset == null) {
++          return;
++        }
++        if (asset.isVideo) {
++          unawaited(ref.read(videoPlayerProvider(asset.heroTag).notifier).pause());
++        }
++        unawaited(
++          Navigator.of(
++            context,
++            rootNavigator: true,
++          ).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => MediaEditorPage(asset: asset))),
++        );
++      },
++    );
++  }
++}
+diff --git a/mobile/lib/presentation/widgets/asset_viewer/bottom_bar.widget.dart b/mobile/lib/presentation/widgets/asset_viewer/bottom_bar.widget.dart
+index 53a7aee..990f61f 100644
+--- a/mobile/lib/presentation/widgets/asset_viewer/bottom_bar.widget.dart
++++ b/mobile/lib/presentation/widgets/asset_viewer/bottom_bar.widget.dart
+@@ -4,21 +4,26 @@ import 'package:immich_mobile/constants/enums.dart';
+ import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
+ import 'package:immich_mobile/domain/services/timeline.service.dart';
+ import 'package:immich_mobile/extensions/build_context_extensions.dart';
++import 'package:immich_mobile/extensions/platform_extensions.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/add_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_local_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/edit_image_action_button.widget.dart';
++import 'package:immich_mobile/presentation/widgets/action_buttons/edit_media_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/restore_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/share_action_button.widget.dart';
++import 'package:immich_mobile/presentation/widgets/action_buttons/trash_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/upload_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/asset_viewer/ocr_toggle_button.widget.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
+ import 'package:immich_mobile/providers/asset_viewer/asset_viewer.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/readonly_mode.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/timeline.provider.dart';
+ import 'package:immich_mobile/providers/routes.provider.dart';
+ import 'package:immich_mobile/providers/server_info.provider.dart';
+ import 'package:immich_mobile/providers/user.provider.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/utils/semver.dart';
+ import 'package:immich_mobile/widgets/asset_viewer/video_controls.dart';
+ 
+@@ -40,6 +45,8 @@ class ViewerBottomBar extends ConsumerWidget {
+     final serverInfo = ref.watch(serverInfoProvider);
+     final isInTrash = ref.read(timelineServiceProvider).origin == TimelineOrigin.trash;
+ 
++    final deleteLocal = ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote);
++
+     final originalTheme = context.themeData;
+ 
+     final actions = <Widget>[
+@@ -52,17 +59,22 @@ class ViewerBottomBar extends ConsumerWidget {
+         if (!isInTrash) ...[
+           if (asset.isLocalOnly) const UploadActionButton(source: ActionSource.viewer),
+           // edit sync was added in 2.6.0
+-          if (asset.isEditable && serverInfo.serverVersion >= const SemVer(major: 2, minor: 6, patch: 0))
++          if (CurrentPlatform.isIOS) ...[
++            if ((isOwner || asset is LocalAsset) && EditMediaActionButton.supports(asset))
++              const EditMediaActionButton(),
++          ] else if (asset.isEditable && serverInfo.serverVersion >= const SemVer(major: 2, minor: 6, patch: 0))
+             const EditImageActionButton(),
+           if (asset.hasRemote) AddActionButton(originalTheme: originalTheme),
+         ],
+-        if (isOwner) ...[
+-          if (asset.isLocalOnly)
++        if (isOwner || asset is LocalAsset) ...[
++          if (asset.isLocalOnly || (asset is LocalAsset && !deleteLocal))
+             const DeleteLocalActionButton(source: ActionSource.viewer)
+-          else if (asset.isTrashed)
++          else if (asset is RemoteAsset && asset.isTrashed)
+             const DeletePermanentActionButton(source: ActionSource.viewer, useShortLabel: true)
++          else if (deleteLocal)
++            const DeleteActionButton(source: ActionSource.viewer, showConfirmation: true)
+           else
+-            const DeleteActionButton(source: ActionSource.viewer, showConfirmation: true),
++            const TrashActionButton(source: ActionSource.viewer),
+         ],
+       ],
+     ];
+diff --git a/mobile/lib/presentation/widgets/bottom_sheet/archive_bottom_sheet.widget.dart b/mobile/lib/presentation/widgets/bottom_sheet/archive_bottom_sheet.widget.dart
+index 3c9c0c6..793af53 100644
+--- a/mobile/lib/presentation/widgets/bottom_sheet/archive_bottom_sheet.widget.dart
++++ b/mobile/lib/presentation/widgets/bottom_sheet/archive_bottom_sheet.widget.dart
+@@ -6,6 +6,7 @@ import 'package:immich_mobile/domain/models/album/album.model.dart';
+ import 'package:immich_mobile/presentation/actions/action.widget.dart';
+ import 'package:immich_mobile/presentation/actions/favorite.action.dart';
+ import 'package:immich_mobile/presentation/actions/timeline.action.dart';
++import 'package:immich_mobile/presentation/widgets/action_buttons/delete_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_local_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/download_action_button.widget.dart';
+@@ -20,9 +21,11 @@ import 'package:immich_mobile/presentation/widgets/action_buttons/unarchive_acti
+ import 'package:immich_mobile/presentation/widgets/action_buttons/unstack_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/album/album_selector.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/bottom_sheet/base_bottom_sheet.widget.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/action.provider.dart';
+ import 'package:immich_mobile/providers/server_info.provider.dart';
+ import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/widgets/common/immich_toast.dart';
+ 
+ class ArchiveBottomSheet extends ConsumerStatefulWidget {
+@@ -51,6 +54,7 @@ class _ArchiveBottomSheetState extends ConsumerState<ArchiveBottomSheet> {
+   Widget build(BuildContext context) {
+     final multiselect = ref.watch(multiSelectProvider);
+     final isTrashEnable = ref.watch(serverInfoProvider.select((state) => state.serverFeatures.trash));
++    final deleteLocal = ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote);
+ 
+     Future<void> addToAlbum(RemoteAlbum album) async {
+       final result = await ref.read(actionProvider.notifier).addToAlbum(ActionSource.timeline, album);
+@@ -92,7 +96,9 @@ class _ArchiveBottomSheetState extends ConsumerState<ArchiveBottomSheet> {
+           ...actions.map((action) => ActionColumnButtonWidget(action: TimelineAction(action: action))),
+           if (multiselect.onlyRemote) const DownloadActionButton(source: ActionSource.timeline),
+           isTrashEnable
+-              ? const TrashActionButton(source: ActionSource.timeline)
++              ? (deleteLocal
++                    ? const DeleteActionButton(source: ActionSource.timeline, showConfirmation: true)
++                    : const TrashActionButton(source: ActionSource.timeline))
+               : const DeletePermanentActionButton(source: ActionSource.timeline),
+           const EditDateTimeActionButton(source: ActionSource.timeline),
+           const EditLocationActionButton(source: ActionSource.timeline),
+diff --git a/mobile/lib/presentation/widgets/bottom_sheet/favorite_bottom_sheet.widget.dart b/mobile/lib/presentation/widgets/bottom_sheet/favorite_bottom_sheet.widget.dart
+index bcb9fc6..1c23013 100644
+--- a/mobile/lib/presentation/widgets/bottom_sheet/favorite_bottom_sheet.widget.dart
++++ b/mobile/lib/presentation/widgets/bottom_sheet/favorite_bottom_sheet.widget.dart
+@@ -8,6 +8,7 @@ import 'package:immich_mobile/presentation/actions/action.widget.dart';
+ import 'package:immich_mobile/presentation/actions/favorite.action.dart';
+ import 'package:immich_mobile/presentation/actions/timeline.action.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/archive_action_button.widget.dart';
++import 'package:immich_mobile/presentation/widgets/action_buttons/delete_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_local_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/download_action_button.widget.dart';
+@@ -21,9 +22,11 @@ import 'package:immich_mobile/presentation/widgets/action_buttons/trash_action_b
+ import 'package:immich_mobile/presentation/widgets/action_buttons/unstack_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/album/album_selector.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/bottom_sheet/base_bottom_sheet.widget.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
+ import 'package:immich_mobile/providers/server_info.provider.dart';
+ import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/widgets/common/immich_toast.dart';
+ 
+ class FavoriteBottomSheet extends ConsumerWidget {
+@@ -33,6 +36,7 @@ class FavoriteBottomSheet extends ConsumerWidget {
+   Widget build(BuildContext context, WidgetRef ref) {
+     final multiselect = ref.watch(multiSelectProvider);
+     final isTrashEnable = ref.watch(serverInfoProvider.select((state) => state.serverFeatures.trash));
++    final deleteLocal = ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote);
+ 
+     Future<void> addAssetsToAlbum(RemoteAlbum album) async {
+       final selectedAssets = multiselect.selectedAssets;
+@@ -89,7 +93,9 @@ class FavoriteBottomSheet extends ConsumerWidget {
+           const ArchiveActionButton(source: ActionSource.timeline),
+           if (multiselect.onlyRemote) const DownloadActionButton(source: ActionSource.timeline),
+           isTrashEnable
+-              ? const TrashActionButton(source: ActionSource.timeline)
++              ? (deleteLocal
++                    ? const DeleteActionButton(source: ActionSource.timeline, showConfirmation: true)
++                    : const TrashActionButton(source: ActionSource.timeline))
+               : const DeletePermanentActionButton(source: ActionSource.timeline),
+           const EditDateTimeActionButton(source: ActionSource.timeline),
+           const EditLocationActionButton(source: ActionSource.timeline),
+diff --git a/mobile/lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart b/mobile/lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart
+index 1949a79..dc8cc3d 100644
+--- a/mobile/lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart
++++ b/mobile/lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart
+@@ -24,10 +24,12 @@ import 'package:immich_mobile/presentation/widgets/action_buttons/unstack_action
+ import 'package:immich_mobile/presentation/widgets/action_buttons/upload_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/album/album_selector.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/bottom_sheet/base_bottom_sheet.widget.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/action.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/user_metadata.provider.dart';
+ import 'package:immich_mobile/providers/server_info.provider.dart';
+ import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/widgets/common/immich_toast.dart';
+ 
+ class GeneralBottomSheet extends ConsumerStatefulWidget {
+@@ -56,6 +58,7 @@ class _GeneralBottomSheetState extends ConsumerState<GeneralBottomSheet> {
+   Widget build(BuildContext context) {
+     final multiselect = ref.watch(multiSelectProvider);
+     final isTrashEnable = ref.watch(serverInfoProvider.select((state) => state.serverFeatures.trash));
++    final deleteLocal = ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote);
+     final tagsEnabled = ref.watch(
+       userMetadataPreferencesProvider.select((value) => value.valueOrNull?.tagsEnabled ?? false),
+     );
+@@ -99,7 +102,9 @@ class _GeneralBottomSheetState extends ConsumerState<GeneralBottomSheet> {
+           const ShareLinkActionButton(source: ActionSource.timeline),
+           if (multiselect.onlyRemote) const DownloadActionButton(source: ActionSource.timeline),
+           isTrashEnable
+-              ? const TrashActionButton(source: ActionSource.timeline)
++              ? (deleteLocal
++                    ? const DeleteActionButton(source: ActionSource.timeline, showConfirmation: true)
++                    : const TrashActionButton(source: ActionSource.timeline))
+               : const DeletePermanentActionButton(source: ActionSource.timeline),
+           const FavoriteActionButton(source: ActionSource.timeline),
+           const ArchiveActionButton(source: ActionSource.timeline),
+@@ -109,7 +114,6 @@ class _GeneralBottomSheetState extends ConsumerState<GeneralBottomSheet> {
+           const MoveToLockFolderActionButton(source: ActionSource.timeline),
+           if (multiselect.selectedAssets.length > 1) const StackActionButton(source: ActionSource.timeline),
+           if (multiselect.hasStacked) const UnStackActionButton(source: ActionSource.timeline),
+-          if (multiselect.onlyLocal || multiselect.hasMerged) const DeleteActionButton(source: ActionSource.timeline),
+         ],
+         if (multiselect.onlyLocal || multiselect.hasMerged)
+           const DeleteLocalActionButton(source: ActionSource.timeline),
+diff --git a/mobile/lib/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart b/mobile/lib/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart
+index a292c18..4829bd1 100644
+--- a/mobile/lib/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart
++++ b/mobile/lib/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart
+@@ -7,6 +7,7 @@ import 'package:immich_mobile/presentation/actions/action.widget.dart';
+ import 'package:immich_mobile/presentation/actions/favorite.action.dart';
+ import 'package:immich_mobile/presentation/actions/timeline.action.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/archive_action_button.widget.dart';
++import 'package:immich_mobile/presentation/widgets/action_buttons/delete_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_local_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/action_buttons/download_action_button.widget.dart';
+@@ -22,10 +23,12 @@ import 'package:immich_mobile/presentation/widgets/action_buttons/trash_action_b
+ import 'package:immich_mobile/presentation/widgets/action_buttons/unstack_action_button.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/album/album_selector.widget.dart';
+ import 'package:immich_mobile/presentation/widgets/bottom_sheet/base_bottom_sheet.widget.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/action.provider.dart';
+ import 'package:immich_mobile/providers/server_info.provider.dart';
+ import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
+ import 'package:immich_mobile/providers/user.provider.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/widgets/common/immich_toast.dart';
+ 
+ class RemoteAlbumBottomSheet extends ConsumerStatefulWidget {
+@@ -55,6 +58,7 @@ class _RemoteAlbumBottomSheetState extends ConsumerState<RemoteAlbumBottomSheet>
+   Widget build(BuildContext context) {
+     final multiselect = ref.watch(multiSelectProvider);
+     final isTrashEnable = ref.watch(serverInfoProvider.select((state) => state.serverFeatures.trash));
++    final deleteLocal = ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote);
+     final ownsAlbum = ref.watch(currentUserProvider)?.id == widget.album.ownerId;
+ 
+     Future<void> addToAlbum(RemoteAlbum album) async {
+@@ -106,7 +110,9 @@ class _RemoteAlbumBottomSheetState extends ConsumerState<RemoteAlbumBottomSheet>
+           const DownloadActionButton(source: ActionSource.timeline),
+           if (ownsAlbum) ...[
+             isTrashEnable
+-                ? const TrashActionButton(source: ActionSource.timeline)
++                ? (deleteLocal
++                      ? const DeleteActionButton(source: ActionSource.timeline, showConfirmation: true)
++                      : const TrashActionButton(source: ActionSource.timeline))
+                 : const DeletePermanentActionButton(source: ActionSource.timeline),
+             const EditDateTimeActionButton(source: ActionSource.timeline),
+             const EditLocationActionButton(source: ActionSource.timeline),
+diff --git a/mobile/lib/providers/infrastructure/action.provider.dart b/mobile/lib/providers/infrastructure/action.provider.dart
+index 52e2d9e..99a2b92 100644
+--- a/mobile/lib/providers/infrastructure/action.provider.dart
++++ b/mobile/lib/providers/infrastructure/action.provider.dart
+@@ -9,6 +9,7 @@ import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
+ import 'package:immich_mobile/domain/models/asset_edit.model.dart';
+ import 'package:immich_mobile/domain/services/asset.service.dart';
+ import 'package:immich_mobile/domain/services/remote_album.service.dart';
++import 'package:immich_mobile/providers/app_settings.provider.dart';
+ import 'package:immich_mobile/providers/asset_viewer/asset_viewer.provider.dart';
+ import 'package:immich_mobile/providers/backup/asset_upload_progress.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
+@@ -21,6 +22,7 @@ import 'package:immich_mobile/providers/user.provider.dart';
+ import 'package:immich_mobile/providers/websocket.provider.dart';
+ import 'package:immich_mobile/routing/router.dart';
+ import 'package:immich_mobile/services/action.service.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
+ import 'package:immich_mobile/services/foreground_upload.service.dart';
+ import 'package:immich_mobile/utils/semver.dart';
+ import 'package:immich_mobile/widgets/asset_grid/delete_dialog.dart';
+@@ -86,6 +88,30 @@ class ActionNotifier extends Notifier<void> {
+     return localIds;
+   }
+ 
++  Future<List<String>> _getRemoteIdsToDelete(ActionSource source) async {
++    final ownerId = ref.read(currentUserProvider)?.id;
++    final ids = _getOwnedRemoteIdsForSource(source).toSet();
++    for (final remoteId in _getAssets(source).whereType<LocalAsset>().map((asset) => asset.remoteId).nonNulls) {
++      final remote = await _assetService.getRemoteAsset(remoteId);
++      if (remote != null && remote.ownerId == ownerId) {
++        ids.add(remote.id);
++      }
++    }
++    return ids.toList(growable: false);
++  }
++
++  Future<List<String>> _getLocalIdsToDelete(ActionSource source, List<String> remoteIds) async {
++    if (!ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote)) {
++      return const [];
++    }
++    final localOnlyIds = _getAssets(source).whereType<LocalAsset>().map((asset) => asset.id);
++    return {...localOnlyIds, ...await _service.getLocalIdsForRemote(remoteIds)}.toList(growable: false);
++  }
++
++  Future<bool> hasLocalToDelete(ActionSource source) async {
++    return (await _getLocalIdsToDelete(source, await _getRemoteIdsToDelete(source))).isNotEmpty;
++  }
++
+   List<String> _getOwnedRemoteIdsForSource(ActionSource source) {
+     final ownerId = ref.read(currentUserProvider)?.id;
+     return _getAssets(source).whereType<RemoteAsset>().ownedAssets(ownerId).toIds().toList(growable: false);
+@@ -247,11 +273,13 @@ class ActionNotifier extends Notifier<void> {
+     }
+   }
+ 
+-  Future<ActionResult> trashRemoteAndDeleteLocal(ActionSource source) async {
+-    final ids = _getOwnedRemoteIdsForSource(source);
+-    final localIds = _getLocalIdsForSource(source);
++  Future<ActionResult?> trashRemoteAndDeleteLocal(ActionSource source) async {
++    final ids = await _getRemoteIdsToDelete(source);
+     try {
+-      await _service.trashRemoteAndDeleteLocal(ids, localIds);
++      final localIds = await _getLocalIdsToDelete(source, ids);
++      if (!await _service.trashRemoteAndDeleteLocal(ids, localIds)) {
++        return null;
++      }
+       return ActionResult(count: ids.length, success: true);
+     } catch (error, stack) {
+       _logger.severe('Failed to delete assets', error, stack);
+@@ -259,11 +287,13 @@ class ActionNotifier extends Notifier<void> {
+     }
+   }
+ 
+-  Future<ActionResult> deleteRemoteAndLocal(ActionSource source) async {
+-    final ids = _getOwnedRemoteIdsForSource(source);
+-    final localIds = _getLocalIdsForSource(source);
++  Future<ActionResult?> deleteRemoteAndLocal(ActionSource source) async {
++    final ids = await _getRemoteIdsToDelete(source);
+     try {
+-      await _service.deleteRemoteAndLocal(ids, localIds);
++      final localIds = await _getLocalIdsToDelete(source, ids);
++      if (!await _service.deleteRemoteAndLocal(ids, localIds)) {
++        return null;
++      }
+       return ActionResult(count: ids.length, success: true);
+     } catch (error, stack) {
+       _logger.severe('Failed to delete assets', error, stack);
+diff --git a/mobile/lib/repositories/asset_api.repository.dart b/mobile/lib/repositories/asset_api.repository.dart
+index 2024b75..2370b92 100644
+--- a/mobile/lib/repositories/asset_api.repository.dart
++++ b/mobile/lib/repositories/asset_api.repository.dart
+@@ -84,6 +84,27 @@ class AssetApiRepository extends ApiRepository {
+     return _api.updateAsset(assetId, UpdateAssetDto(rating: Optional.present(rating)));
+   }
+ 
++  Future<void> copyDetails({required String from, required String to, required bool replacing}) async {
++    await _api.copyAsset(
++      AssetCopyDto(
++        sourceId: from,
++        targetId: to,
++        albums: const Optional.present(true),
++        sidecar: const Optional.present(true),
++        favorite: Optional.present(replacing),
++        sharedLinks: Optional.present(replacing),
++        stack: Optional.present(replacing),
++      ),
++    );
++  }
++
++  Future<void> keepStackCover({required String from, required String to}) async {
++    final stack = (await _api.getAssetInfo(from))?.stack.orElse(null);
++    if (stack != null && stack.primaryAssetId == from) {
++      await _stacksApi.updateStack(stack.id, StackUpdateDto(primaryAssetId: Optional.present(to)));
++    }
++  }
++
+   Future<AssetEditsResponseDto?> editAsset(String assetId, List<AssetEdit> edits) {
+     return _api.editAsset(assetId, AssetEditsCreateDto(edits: edits.map((e) => e.toApi()).toList()));
+   }
+diff --git a/mobile/lib/repositories/asset_media.repository.dart b/mobile/lib/repositories/asset_media.repository.dart
+index 4c9b6f6..d3a2187 100644
+--- a/mobile/lib/repositories/asset_media.repository.dart
++++ b/mobile/lib/repositories/asset_media.repository.dart
+@@ -14,6 +14,7 @@ import 'package:immich_mobile/infrastructure/repositories/storage.repository.dar
+ import 'package:immich_mobile/platform/native_sync_api.g.dart';
+ import 'package:immich_mobile/providers/infrastructure/platform.provider.dart';
+ import 'package:immich_mobile/providers/infrastructure/storage.provider.dart';
++import 'package:immich_mobile/repositories/media_editor.repository.dart';
+ import 'package:immich_mobile/services/api.service.dart';
+ import 'package:immich_mobile/utils/image_url_builder.dart';
+ import 'package:logging/logging.dart';
+@@ -55,6 +56,13 @@ class AssetMediaRepository {
+         return PhotoManager.editor.deleteWithIds(ids);
+       }
+     }
++    if (CurrentPlatform.isIOS) {
++      try {
++        return await const MediaEditorRepository().deleteLocal(ids);
++      } on PhotoLibraryDeclined {
++        return const [];
++      }
++    }
+     return PhotoManager.editor.deleteWithIds(ids);
+   }
+ 
+diff --git a/mobile/lib/repositories/media_editor.repository.dart b/mobile/lib/repositories/media_editor.repository.dart
+new file mode 100644
+index 0000000..f178e25
+--- /dev/null
++++ b/mobile/lib/repositories/media_editor.repository.dart
+@@ -0,0 +1,81 @@
++import 'package:flutter/services.dart';
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++
++final mediaEditorRepositoryProvider = Provider((ref) => const MediaEditorRepository());
++
++typedef RenderedMedia = ({String path, String checksum});
++typedef StoredMedia = ({String id, String? checksum});
++
++class PhotoLibraryDeclined implements Exception {
++  const PhotoLibraryDeclined();
++}
++
++class MediaEditorRepository {
++  static const channel = MethodChannel('immich/media_editor');
++
++  const MediaEditorRepository();
++
++  Future<T> _call<T>(String method, Map<String, Object?> arguments) async {
++    try {
++      return (await channel.invokeMethod<T>(method, arguments)) as T;
++    } on PlatformException catch (error) {
++      if (error.code == 'cancelled') {
++        throw const PhotoLibraryDeclined();
++      }
++      rethrow;
++    }
++  }
++
++  Future<String> exportLocal(String id, String directory) => _call('exportLocal', {'id': id, 'directory': directory});
++
++  Future<MediaEditSource> prepare({required String input, required String directory, required bool isVideo}) async {
++    final info = await _call<Map>('prepare', {'input': input, 'directory': directory, 'isVideo': isVideo});
++    return MediaEditSource(
++      directory: directory,
++      path: input,
++      previewPath: info['preview'] as String,
++      width: info['width'] as int,
++      height: info['height'] as int,
++      durationMs: info['durationMs'] as int,
++      isVideo: isVideo,
++    );
++  }
++
++  Future<String> videoFrame({
++    required String input,
++    required String output,
++    required int atMs,
++    required int maxPixels,
++    bool exact = true,
++  }) => _call('videoFrame', {'input': input, 'output': output, 'atMs': atMs, 'maxPixels': maxPixels, 'exact': exact});
++
++  Future<RenderedMedia> render(MediaEditSource source, MediaEditSpec spec) async {
++    final result = await _call<Map>('render', {
++      'input': source.path,
++      'directory': source.directory,
++      'isVideo': source.isVideo,
++      'spec': spec.toMap(),
++    });
++    return (path: result['path'] as String, checksum: result['checksum'] as String);
++  }
++
++  Future<double> progress() async => await channel.invokeMethod<double>('progress') ?? 0;
++
++  Future<void> cancel() => channel.invokeMethod<void>('cancel');
++
++  Future<StoredMedia> replaceLocal(String id, String file) async =>
++      _stored(await _call<Map>('replaceLocal', {'id': id, 'file': file}));
++
++  Future<StoredMedia> saveCopy({
++    required String sourceId,
++    required String file,
++    required String name,
++    required bool isVideo,
++  }) async => _stored(await _call<Map>('saveCopy', {'id': sourceId, 'file': file, 'name': name, 'isVideo': isVideo}));
++
++  StoredMedia _stored(Map result) => (id: result['id'] as String, checksum: result['checksum'] as String?);
++
++  Future<List<String>> deleteLocal(List<String> ids) async =>
++      (await _call<List>('deleteLocal', {'ids': ids})).cast<String>();
++}
+diff --git a/mobile/lib/repositories/upload.repository.dart b/mobile/lib/repositories/upload.repository.dart
+index 6852249..0ce949b 100644
+--- a/mobile/lib/repositories/upload.repository.dart
++++ b/mobile/lib/repositories/upload.repository.dart
+@@ -136,7 +136,7 @@ class UploadRepository {
+ 
+       try {
+         final responseBody = jsonDecode(responseBodyString);
+-        return UploadResult.success(remoteAssetId: responseBody['id'] as String);
++        return UploadResult.success(remoteAssetId: responseBody['id'] as String, statusCode: response.statusCode);
+       } catch (e) {
+         return UploadResult.error(errorMessage: 'Failed to parse server response');
+       }
+@@ -195,8 +195,8 @@ class UploadResult {
+     this.statusCode,
+   });
+ 
+-  factory UploadResult.success({required String remoteAssetId}) {
+-    return UploadResult(isSuccess: true, isCancelled: false, remoteAssetId: remoteAssetId);
++  factory UploadResult.success({required String remoteAssetId, int? statusCode}) {
++    return UploadResult(isSuccess: true, isCancelled: false, remoteAssetId: remoteAssetId, statusCode: statusCode);
+   }
+ 
+   factory UploadResult.error({String? errorMessage, int? statusCode}) {
+diff --git a/mobile/lib/services/action.service.dart b/mobile/lib/services/action.service.dart
+index 19782c8..df31d11 100644
+--- a/mobile/lib/services/action.service.dart
++++ b/mobile/lib/services/action.service.dart
+@@ -125,22 +125,32 @@ class ActionService {
+     return count;
+   }
+ 
+-  Future<void> trashRemoteAndDeleteLocal(List<String> remoteIds, List<String> localIds) async {
+-    await _assetApiRepository.delete(remoteIds, false);
+-    await _remoteAssetRepository.trash(remoteIds);
++  Future<Set<String>> getLocalIdsForRemote(List<String> remoteIds) {
++    return _localAssetRepository.getLocalIdsForRemote(remoteIds);
++  }
+ 
+-    if (localIds.isNotEmpty) {
+-      await _deleteLocalAssets(localIds);
++  Future<bool> trashRemoteAndDeleteLocal(List<String> remoteIds, List<String> localIds) async {
++    if (localIds.isNotEmpty && await _deleteLocalAssets(localIds) == 0) {
++      return false;
++    }
++
++    if (remoteIds.isNotEmpty) {
++      await _assetApiRepository.delete(remoteIds, false);
++      await _remoteAssetRepository.trash(remoteIds);
+     }
++    return true;
+   }
+ 
+-  Future<void> deleteRemoteAndLocal(List<String> remoteIds, List<String> localIds) async {
+-    await _assetApiRepository.delete(remoteIds, true);
+-    await _remoteAssetRepository.delete(remoteIds);
++  Future<bool> deleteRemoteAndLocal(List<String> remoteIds, List<String> localIds) async {
++    if (localIds.isNotEmpty && await _deleteLocalAssets(localIds) == 0) {
++      return false;
++    }
+ 
+-    if (localIds.isNotEmpty) {
+-      await _deleteLocalAssets(localIds);
++    if (remoteIds.isNotEmpty) {
++      await _assetApiRepository.delete(remoteIds, true);
++      await _remoteAssetRepository.delete(remoteIds);
+     }
++    return true;
+   }
+ 
+   Future<int> deleteLocal(List<String> localIds) async {
+diff --git a/mobile/lib/services/app_settings.service.dart b/mobile/lib/services/app_settings.service.dart
+index 954bcd4..b2a0334 100644
+--- a/mobile/lib/services/app_settings.service.dart
++++ b/mobile/lib/services/app_settings.service.dart
+@@ -6,6 +6,7 @@ enum AppSettingsEnum<T> {
+   manageLocalMediaAndroid<bool>(StoreKey.manageLocalMediaAndroid, null, false),
+   enableHapticFeedback<bool>(StoreKey.enableHapticFeedback, null, true),
+   smartSearchBestMatch<bool>(StoreKey.smartSearchBestMatch, null, false),
++  deleteLocalWithRemote<bool>(StoreKey.deleteLocalWithRemote, null, true),
+   readonlyModeEnabled<bool>(StoreKey.readonlyModeEnabled, "readonlyModeEnabled", false);
+ 
+   const AppSettingsEnum(this.storeKey, this.hiveKey, this.defaultValue);
+diff --git a/mobile/lib/services/media_editor.service.dart b/mobile/lib/services/media_editor.service.dart
+new file mode 100644
+index 0000000..0ade764
+--- /dev/null
++++ b/mobile/lib/services/media_editor.service.dart
+@@ -0,0 +1,283 @@
++import 'dart:async';
++import 'dart:io';
++
++import 'package:background_downloader/background_downloader.dart';
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/constants/constants.dart';
++import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/domain/models/store.model.dart';
++import 'package:immich_mobile/domain/utils/background_sync.dart';
++import 'package:immich_mobile/entities/store.entity.dart';
++import 'package:immich_mobile/infrastructure/repositories/local_asset.repository.dart';
++import 'package:immich_mobile/infrastructure/repositories/remote_asset.repository.dart';
++import 'package:immich_mobile/providers/background_sync.provider.dart';
++import 'package:immich_mobile/providers/infrastructure/asset.provider.dart';
++import 'package:immich_mobile/repositories/asset_api.repository.dart';
++import 'package:immich_mobile/repositories/media_editor.repository.dart';
++import 'package:immich_mobile/repositories/upload.repository.dart';
++import 'package:immich_mobile/services/api.service.dart';
++import 'package:immich_mobile/utils/image_url_builder.dart';
++import 'package:logging/logging.dart';
++import 'package:path/path.dart' as p;
++import 'package:path_provider/path_provider.dart';
++
++final mediaEditorServiceProvider = Provider(
++  (ref) => MediaEditorService(
++    ref.watch(mediaEditorRepositoryProvider),
++    ref.watch(uploadRepositoryProvider),
++    ref.watch(assetApiRepositoryProvider),
++    ref.watch(remoteAssetRepositoryProvider),
++    ref.watch(localAssetRepository),
++    ref.watch(backgroundSyncProvider),
++  ),
++);
++
++enum MediaSaveStage { rendering, uploading, savingToPhone, finishing }
++
++typedef MediaSaveProgress = void Function(MediaSaveStage stage, double? progress);
++
++class MediaEditorException implements Exception {
++  final String message;
++  const MediaEditorException(this.message);
++
++  @override
++  String toString() => message;
++}
++
++class MediaSaveResult {
++  final String? remoteId;
++  final String? localId;
++
++  final String? replacedRemoteId;
++
++  const MediaSaveResult({this.remoteId, this.localId, this.replacedRemoteId});
++}
++
++typedef _Upload = ({String id, bool isNew});
++
++class MediaEditorService {
++  final MediaEditorRepository _editor;
++  final UploadRepository _uploads;
++  final AssetApiRepository _api;
++  final RemoteAssetRepository _remoteAssets;
++  final DriftLocalAssetRepository _localAssets;
++  final BackgroundSyncManager _sync;
++  final Logger _log = Logger('MediaEditorService');
++
++  MediaEditorService(this._editor, this._uploads, this._api, this._remoteAssets, this._localAssets, this._sync);
++
++  Future<MediaEditSource> open(BaseAsset asset, {void Function(double progress)? onProgress}) async {
++    final root = Directory(p.join((await getApplicationCacheDirectory()).path, 'media_editor'));
++    if (await root.exists()) {
++      await root.delete(recursive: true);
++    }
++    final directory = await Directory(
++      p.join(root.path, '${DateTime.now().microsecondsSinceEpoch}'),
++    ).create(recursive: true);
++
++    final localId = asset.isEdited ? null : await _localIdOf(asset);
++    final input = localId != null
++        ? await _editor.exportLocal(localId, directory.path)
++        : await _download(asset, directory.path, onProgress);
++    return _editor.prepare(input: input, directory: directory.path, isVideo: asset.isVideo);
++  }
++
++  Future<void> close(MediaEditSource source) async {
++    try {
++      await Directory(source.directory).delete(recursive: true);
++    } catch (error) {
++      _log.fine('Could not remove ${source.directory}', error);
++    }
++  }
++
++  Future<MediaSaveResult> save({
++    required BaseAsset asset,
++    required MediaEditSource source,
++    required MediaEditSpec spec,
++    required MediaSaveMode mode,
++    required String userId,
++    MediaSaveProgress? onProgress,
++  }) async {
++    onProgress?.call(MediaSaveStage.rendering, null);
++    final rendered = await _render(source, spec, onProgress);
++
++    final remote = await _ownedRemoteOf(asset, userId);
++    final localId = await _localIdOf(asset);
++    if (remote == null && localId == null) {
++      throw const MediaEditorException('Nothing to save to');
++    }
++
++    final extension = p.extension(rendered.path);
++    final baseName = p.basenameWithoutExtension(asset.name);
++    final name = mode == MediaSaveMode.copy ? '$baseName-edited$extension' : '$baseName$extension';
++    final durationMs = source.isVideo ? (spec.endMs ?? source.durationMs) - (spec.startMs ?? 0) : 0;
++
++    Future<_Upload> publish(String path) async {
++      final upload = await _upload(File(path), name, remote!, durationMs, onProgress);
++      try {
++        if (upload.id != remote.id) {
++          await _api.copyDetails(from: remote.id, to: upload.id, replacing: mode == MediaSaveMode.original);
++        }
++      } catch (_) {
++        await _takeBack(upload);
++        rethrow;
++      }
++      return upload;
++    }
++
++    _Upload? upload = remote == null ? null : await publish(rendered.path);
++
++    StoredMedia? stored;
++    if (localId != null) {
++      onProgress?.call(MediaSaveStage.savingToPhone, null);
++      try {
++        stored = mode == MediaSaveMode.original
++            ? await _editor.replaceLocal(localId, rendered.path)
++            : await _editor.saveCopy(sourceId: localId, file: rendered.path, name: name, isVideo: source.isVideo);
++      } catch (_) {
++        if (upload != null) {
++          await _takeBack(upload);
++        }
++        rethrow;
++      }
++    }
++
++    onProgress?.call(MediaSaveStage.finishing, null);
++
++    final storedChecksum = stored?.checksum;
++    if (upload != null && stored != null && storedChecksum != null && storedChecksum != rendered.checksum) {
++      _log.info('Photos rewrote the edited file, uploading its version');
++      final kept = await _editor.exportLocal(stored.id, source.directory);
++      final first = upload;
++      upload = await publish(kept);
++      await _takeBack(first);
++    }
++
++    String? replacedRemoteId;
++    if (upload != null && mode == MediaSaveMode.original && upload.id != remote!.id) {
++      await _api.keepStackCover(from: remote.id, to: upload.id);
++      await _api.delete([remote.id], false);
++      await _remoteAssets.trash([remote.id]);
++      replacedRemoteId = remote.id;
++    }
++
++    try {
++      if (stored != null) {
++        await _sync.syncLocal();
++        if (storedChecksum != null) {
++          await _localAssets.updateHashes({stored.id: storedChecksum});
++        }
++      }
++      if (upload != null) {
++        await _sync.syncRemote();
++      }
++    } catch (error, stack) {
++      _log.warning('Sync after saving an edit failed', error, stack);
++    }
++
++    return MediaSaveResult(remoteId: upload?.id, localId: stored?.id, replacedRemoteId: replacedRemoteId);
++  }
++
++  Future<RenderedMedia> _render(MediaEditSource source, MediaEditSpec spec, MediaSaveProgress? onProgress) async {
++    if (!source.isVideo) {
++      return _editor.render(source, spec);
++    }
++    final timer = Timer.periodic(const Duration(milliseconds: 250), (_) async {
++      onProgress?.call(MediaSaveStage.rendering, await _editor.progress());
++    });
++    try {
++      return await _editor.render(source, spec);
++    } finally {
++      timer.cancel();
++    }
++  }
++
++  Future<String?> _localIdOf(BaseAsset asset) async {
++    if (asset.localId != null) {
++      return asset.localId;
++    }
++    final remoteId = asset.remoteId;
++    return remoteId == null ? null : (await _localAssets.getLocalIdsForRemote([remoteId])).firstOrNull;
++  }
++
++  Future<RemoteAsset?> _ownedRemoteOf(BaseAsset asset, String userId) async {
++    final remoteId = asset.remoteId;
++    if (remoteId == null) {
++      return null;
++    }
++    final remote = await _remoteAssets.get(remoteId) ?? (asset is RemoteAsset ? asset : null);
++    return remote?.ownerId == userId ? remote : null;
++  }
++
++  Future<String> _download(BaseAsset asset, String directory, void Function(double progress)? onProgress) async {
++    final remoteId = asset.remoteId;
++    if (remoteId == null) {
++      throw const MediaEditorException('No file to edit');
++    }
++    final task = DownloadTask(
++      url: getOriginalUrlForRemoteId(remoteId, edited: asset.isEdited),
++      headers: ApiService.getRequestHeaders(),
++      filename: 'edit-$remoteId${p.extension(asset.name)}',
++      baseDirectory: BaseDirectory.temporary,
++      group: kShareDownloadGroup,
++      updates: Updates.statusAndProgress,
++    );
++    final status = await FileDownloader().download(task, onProgress: onProgress);
++    if (status.status != TaskStatus.complete) {
++      throw MediaEditorException('Download failed (${status.status.name})');
++    }
++    final file = File(await task.filePath());
++    final target = p.join(directory, 'source${p.extension(asset.name)}');
++    await file.copy(target);
++    await file.delete();
++    return target;
++  }
++
++  Future<_Upload> _upload(
++    File file,
++    String name,
++    RemoteAsset remote,
++    int durationMs,
++    MediaSaveProgress? onProgress,
++  ) async {
++    onProgress?.call(MediaSaveStage.uploading, 0);
++    final result = await _uploads.uploadFile(
++      file: file,
++      originalFileName: name,
++      fields: {
++        'deviceAssetId': 'edit-${DateTime.now().microsecondsSinceEpoch}',
++        'deviceId': Store.get(StoreKey.deviceId),
++        'fileCreatedAt': remote.createdAt.toUtc().toIso8601String(),
++        'fileModifiedAt': DateTime.now().toUtc().toIso8601String(),
++        'isFavorite': 'false',
++        'duration': '$durationMs',
++        'visibility': remote.visibility.name,
++      },
++      cancelToken: null,
++      onProgress: (bytes, total) =>
++          onProgress?.call(MediaSaveStage.uploading, total > 0 ? (bytes / total).clamp(0.0, 1.0) : null),
++      logContext: 'mediaEditor[${remote.id}]',
++    );
++    final id = result.remoteAssetId;
++    if (!result.isSuccess || id == null) {
++      throw MediaEditorException(result.errorMessage ?? 'Upload failed');
++    }
++    final isNew = result.statusCode == 201;
++    if (!isNew && id != remote.id) {
++      await _api.restoreTrash([id]);
++    }
++    return (id: id, isNew: isNew);
++  }
++
++  Future<void> _takeBack(_Upload upload) async {
++    if (!upload.isNew) {
++      return;
++    }
++    try {
++      await _api.delete([upload.id], true);
++    } catch (error, stack) {
++      _log.severe('Could not remove the unused upload ${upload.id}', error, stack);
++    }
++  }
++}
+diff --git a/mobile/lib/widgets/settings/preference_settings/delete_setting.dart b/mobile/lib/widgets/settings/preference_settings/delete_setting.dart
+new file mode 100644
+index 0000000..656aa14
+--- /dev/null
++++ b/mobile/lib/widgets/settings/preference_settings/delete_setting.dart
+@@ -0,0 +1,31 @@
++import 'package:flutter/material.dart';
++import 'package:hooks_riverpod/hooks_riverpod.dart';
++import 'package:immich_mobile/extensions/translate_extensions.dart';
++import 'package:immich_mobile/services/app_settings.service.dart';
++import 'package:immich_mobile/utils/hooks/app_settings_update_hook.dart';
++import 'package:immich_mobile/widgets/settings/setting_group_title.dart';
++import 'package:immich_mobile/widgets/settings/settings_switch_list_tile.dart';
++
++class DeleteSetting extends HookConsumerWidget {
++  const DeleteSetting({super.key});
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final deleteLocalWithRemote = useAppSettingsState(AppSettingsEnum.deleteLocalWithRemote);
++
++    return Column(
++      crossAxisAlignment: CrossAxisAlignment.start,
++      children: [
++        SettingGroupTitle(
++          title: 'delete_setting_title'.t(context: context),
++          icon: Icons.delete_outline_rounded,
++        ),
++        SettingsSwitchListTile(
++          valueNotifier: deleteLocalWithRemote,
++          title: 'delete_setting_local_title'.t(context: context),
++          subtitle: 'delete_setting_local_subtitle'.t(context: context),
++        ),
++      ],
++    );
++  }
++}
+diff --git a/mobile/lib/widgets/settings/preference_settings/preference_setting.dart b/mobile/lib/widgets/settings/preference_settings/preference_setting.dart
+index afb3b47..f181ea5 100644
+--- a/mobile/lib/widgets/settings/preference_settings/preference_setting.dart
++++ b/mobile/lib/widgets/settings/preference_settings/preference_setting.dart
+@@ -1,4 +1,5 @@
+ import 'package:flutter/material.dart';
++import 'package:immich_mobile/widgets/settings/preference_settings/delete_setting.dart';
+ import 'package:immich_mobile/widgets/settings/preference_settings/haptic_setting.dart';
+ import 'package:immich_mobile/widgets/settings/preference_settings/share_setting.dart';
+ import 'package:immich_mobile/widgets/settings/preference_settings/theme_setting.dart';
+@@ -9,7 +10,7 @@ class PreferenceSetting extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    const preferenceSettings = [ThemeSetting(), HapticSetting(), ShareSetting()];
++    const preferenceSettings = [ThemeSetting(), HapticSetting(), ShareSetting(), DeleteSetting()];
+ 
+     return const SettingsSubPageScaffold(settings: preferenceSettings, showDivider: true);
+   }
+diff --git a/mobile/test/medium/repositories/local_asset_repository_test.dart b/mobile/test/medium/repositories/local_asset_repository_test.dart
+index bc74728..25f8dc3 100644
+--- a/mobile/test/medium/repositories/local_asset_repository_test.dart
++++ b/mobile/test/medium/repositories/local_asset_repository_test.dart
+@@ -19,6 +19,26 @@ void main() {
+     await ctx.dispose();
+   });
+ 
++  group('getLocalIdsForRemote', () {
++    test('finds every copy by checksum and skips iOS shared albums', () async {
++      final user = await ctx.newUser();
++      final remote = await ctx.newRemoteAsset(ownerId: user.id);
++      final other = await ctx.newRemoteAsset(ownerId: user.id);
++      final first = await ctx.newLocalAsset(checksum: remote.checksum);
++      final second = await ctx.newLocalAsset(checksum: remote.checksum);
++      final shared = await ctx.newLocalAsset(checksum: remote.checksum);
++      await ctx.newLocalAsset(checksum: other.checksum);
++      await ctx.newLocalAsset();
++      final album = await ctx.newLocalAlbum(isIosSharedAlbum: true);
++      await ctx.newLocalAlbumAsset(albumId: album.id, assetId: shared.id);
++      final normal = await ctx.newLocalAlbum();
++      await ctx.newLocalAlbumAsset(albumId: normal.id, assetId: first.id);
++
++      expect(await sut.getLocalIdsForRemote([remote.id]), {first.id, second.id});
++      expect(await sut.getLocalIdsForRemote([]), isEmpty);
++    });
++  });
++
+   group('getRemovalCandidates', () {
+     final cutoffDate = DateTime(2024, 1, 1);
+     final beforeCutoff = DateTime(2023, 12, 31);
+diff --git a/mobile/test/services/action.service_test.dart b/mobile/test/services/action.service_test.dart
+index 72691a3..59f16e1 100644
+--- a/mobile/test/services/action.service_test.dart
++++ b/mobile/test/services/action.service_test.dart
+@@ -70,6 +70,38 @@ void main() {
+     await Store.clear();
+   });
+ 
++  group('deleting phone and server copies', () {
++    setUp(() {
++      when(() => assetApiRepository.delete(any(), any())).thenAnswer((_) async {});
++      when(() => remoteAssetRepository.trash(any())).thenAnswer((_) async {});
++      when(() => remoteAssetRepository.delete(any())).thenAnswer((_) async {});
++      when(() => localAssetRepository.delete(any())).thenAnswer((_) async {});
++    });
++
++    test('asks the phone before the server', () async {
++      when(() => assetMediaRepository.deleteAll(['l1'])).thenAnswer((_) async => ['l1']);
++      expect(await sut.trashRemoteAndDeleteLocal(['r1'], ['l1']), isTrue);
++      verifyInOrder([
++        () => assetMediaRepository.deleteAll(['l1']),
++        () => assetApiRepository.delete(['r1'], false),
++        () => remoteAssetRepository.trash(['r1']),
++      ]);
++    });
++
++    test('leaves the server alone when the prompt is declined', () async {
++      when(() => assetMediaRepository.deleteAll(any())).thenAnswer((_) async => []);
++      expect(await sut.trashRemoteAndDeleteLocal(['r1'], ['l1']), isFalse);
++      expect(await sut.deleteRemoteAndLocal(['r1'], ['l1']), isFalse);
++      verifyNever(() => assetApiRepository.delete(any(), any()));
++    });
++
++    test('skips the phone without a copy on it', () async {
++      expect(await sut.trashRemoteAndDeleteLocal(['r1'], []), isTrue);
++      verifyNever(() => assetMediaRepository.deleteAll(any()));
++      verify(() => assetApiRepository.delete(['r1'], false)).called(1);
++    });
++  });
++
+   group('ActionService.updateRating', () {
+     const assetId = 'asset_id_1';
+ 
+diff --git a/mobile/test/unit/editor/draw_canvas_test.dart b/mobile/test/unit/editor/draw_canvas_test.dart
+new file mode 100644
+index 0000000..c4c621f
+--- /dev/null
++++ b/mobile/test/unit/editor/draw_canvas_test.dart
+@@ -0,0 +1,111 @@
++import 'dart:convert';
++
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/presentation/pages/editor/draw_canvas.widget.dart';
++
++final _pixel = MemoryImage(
++  base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='),
++);
++
++void main() {
++  late List<EditStroke> strokes;
++
++  setUp(() => strokes = const []);
++
++  Future<void> pump(
++    WidgetTester tester, {
++    Rect crop = MediaEditSpec.fullFrame,
++    int turns = 0,
++    bool flip = false,
++    DrawTool tool = DrawTool.pen,
++  }) => tester.pumpWidget(
++    MaterialApp(
++      home: Center(
++        child: SizedBox(
++          width: 400,
++          height: 400,
++          child: DrawCanvas(
++            image: _pixel,
++            aspectRatio: 2,
++            crop: crop,
++            quarterTurns: turns,
++            flipHorizontal: flip,
++            flipVertical: false,
++            strokes: strokes,
++            tool: tool,
++            color: Colors.red,
++            thickness: 8,
++            onChanged: (value) => strokes = value,
++          ),
++        ),
++      ),
++    ),
++  );
++
++  Future<void> tapAt(WidgetTester tester, Offset fromCenter) async {
++    await tester.tapAt(tester.getCenter(find.byType(DrawCanvas)) + fromCenter);
++    await tester.pump();
++  }
++
++  void expectPoint(Offset expected) {
++    final point = strokes.single.points.first;
++    expect(point.dx, closeTo(expected.dx, 0.01));
++    expect(point.dy, closeTo(expected.dy, 0.01));
++  }
++
++  testWidgets('a touch lands at the same place in the picture', (tester) async {
++    await pump(tester);
++    await tapAt(tester, const Offset(-100, -50));
++    expectPoint(const Offset(0.25, 0.25));
++    expect(strokes.single.width, closeTo(8 / 400, 0.0001));
++  });
++
++  testWidgets('with a crop', (tester) async {
++    await pump(tester, crop: const Rect.fromLTRB(0.5, 0, 1, 1));
++    await tapAt(tester, const Offset(-100, 100));
++    expectPoint(const Offset(0.625, 0.75));
++  });
++
++  testWidgets('with a quarter turn clockwise', (tester) async {
++    await pump(tester, turns: 1);
++    await tapAt(tester, const Offset(50, -100));
++    expectPoint(const Offset(0.25, 0.25));
++  });
++
++  testWidgets('mirrored', (tester) async {
++    await pump(tester, flip: true);
++    await tapAt(tester, const Offset(-100, -50));
++    expectPoint(const Offset(0.75, 0.25));
++  });
++
++  testWidgets('two fingers zoom instead of drawing', (tester) async {
++    await pump(tester);
++    final center = tester.getCenter(find.byType(DrawCanvas));
++    final one = await tester.startGesture(center - const Offset(20, 0), pointer: 1);
++    final two = await tester.startGesture(center + const Offset(20, 0), pointer: 2);
++    await one.moveBy(const Offset(-60, 0));
++    await two.moveBy(const Offset(60, 0));
++    await one.up();
++    await two.up();
++    await tester.pump();
++    expect(strokes, isEmpty);
++    final viewer = tester.widget<InteractiveViewer>(find.byType(InteractiveViewer));
++    expect(viewer.transformationController!.value.getMaxScaleOnAxis(), greaterThan(1.5));
++
++    await tapAt(tester, Offset.zero);
++    expect(strokes, hasLength(1));
++    expect(strokes.single.width, lessThan(8 / 400));
++  });
++
++  testWidgets('the eraser takes away only the line it touches', (tester) async {
++    strokes = const [
++      EditStroke(points: [Offset(0.1, 0.2), Offset(0.9, 0.2)], width: 0.02, color: Colors.red),
++      EditStroke(points: [Offset(0.1, 0.8), Offset(0.9, 0.8)], width: 0.02, color: Colors.blue),
++    ];
++    await pump(tester, tool: DrawTool.eraser);
++    await tapAt(tester, const Offset(0, -60));
++    expect(strokes.single.color, Colors.blue);
++  });
++}
+diff --git a/mobile/test/unit/editor/media_edit_model_test.dart b/mobile/test/unit/editor/media_edit_model_test.dart
+new file mode 100644
+index 0000000..bdeb126
+--- /dev/null
++++ b/mobile/test/unit/editor/media_edit_model_test.dart
+@@ -0,0 +1,56 @@
++import 'dart:ui';
++
++import 'package:flutter_test/flutter_test.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/presentation/pages/editor/video_trimmer.widget.dart';
++
++void main() {
++  const line = EditStroke(points: [Offset(0.1, 0.5), Offset(0.9, 0.5)], width: 0.02, color: Color(0xFFFF0000));
++
++  test('an untouched spec counts as empty', () {
++    expect(const MediaEditSpec().isEmpty, isTrue);
++    expect(const MediaEditSpec(quarterTurns: 4).isEmpty, isTrue);
++    expect(const MediaEditSpec(quarterTurns: 1).isEmpty, isFalse);
++    expect(const MediaEditSpec(crop: Rect.fromLTRB(0, 0, 0.5, 1)).isEmpty, isFalse);
++    expect(const MediaEditSpec(strokes: [line]).isEmpty, isFalse);
++    expect(const MediaEditSpec(startMs: 0, endMs: 900).isEmpty, isFalse);
++  });
++
++  test('the map has the shape the native side reads', () {
++    final map = const MediaEditSpec(
++      crop: Rect.fromLTRB(0.25, 0.5, 0.75, 1),
++      quarterTurns: 3,
++      flipVertical: true,
++      strokes: [line],
++      startMs: 100,
++      endMs: 900,
++    ).toMap();
++    expect(map['crop'], [0.25, 0.5, 0.5, 0.5]);
++    expect(map['quarterTurns'], 3);
++    expect(map['flipHorizontal'], false);
++    expect(map['flipVertical'], true);
++    expect(map['startMs'], 100);
++    expect(map['endMs'], 900);
++    expect(map['strokes'], [
++      {
++        'points': [0.1, 0.5, 0.9, 0.5],
++        'width': 0.02,
++        'color': 0xFFFF0000,
++      },
++    ]);
++  });
++
++  test('the eraser reaches a line but not the space around it', () {
++    expect(line.touches(const Offset(0.5, 0.5), 0.01, 1), isTrue);
++    expect(line.touches(const Offset(0.5, 0.515), 0.01, 1), isTrue);
++    expect(line.touches(const Offset(0.5, 0.6), 0.01, 1), isFalse);
++    expect(line.touches(const Offset(0.95, 0.5), 0.01, 1), isFalse);
++    expect(line.touches(const Offset(0.5, 0.53), 0.01, 2), isTrue);
++  });
++
++  test('trim times', () {
++    expect(formatTrimTime(0), '0:00.0');
++    expect(formatTrimTime(9960), '0:10.0');
++    expect(formatTrimTime(65400), '1:05.4');
++  });
++}
+diff --git a/mobile/test/unit/editor/media_editor_page_test.dart b/mobile/test/unit/editor/media_editor_page_test.dart
+new file mode 100644
+index 0000000..0e1a2d1
+--- /dev/null
++++ b/mobile/test/unit/editor/media_editor_page_test.dart
+@@ -0,0 +1,155 @@
++import 'dart:async';
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:drift/drift.dart' as drift;
++import 'package:drift/native.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/infrastructure/repositories/db.repository.dart';
++import 'package:immich_mobile/infrastructure/repositories/settings.repository.dart';
++import 'package:immich_mobile/presentation/pages/editor/draw_canvas.widget.dart';
++import 'package:immich_mobile/presentation/pages/editor/media_editor.page.dart';
++import 'package:immich_mobile/repositories/media_editor.repository.dart';
++import 'package:immich_mobile/services/media_editor.service.dart';
++import 'package:mocktail/mocktail.dart';
++
++import '../factories/remote_asset_factory.dart';
++import '../presentation/presentation_context.dart';
++
++class _MockService extends Mock implements MediaEditorService {}
++
++void main() {
++  late PresentationContext context;
++  late _MockService service;
++  late MediaEditSource source;
++  late Directory directory;
++  late Drift db;
++  final asset = RemoteAssetFactory.create();
++
++  setUpAll(() async {
++    db = Drift(drift.DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
++    await SettingsRepository.ensureInitialized(db);
++    registerFallbackValue(asset);
++    registerFallbackValue(const MediaEditSpec());
++    registerFallbackValue(MediaSaveMode.copy);
++  });
++
++  tearDownAll(() => db.close());
++
++  setUp(() async {
++    context = await PresentationContext.create();
++    service = _MockService();
++    directory = Directory.systemTemp.createTempSync('editor');
++    final file = File('${directory.path}/preview.png')
++      ..writeAsBytesSync(
++        base64Decode(
++          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
++        ),
++      );
++    source = MediaEditSource(
++      directory: directory.path,
++      path: file.path,
++      previewPath: file.path,
++      width: 400,
++      height: 400,
++      durationMs: 0,
++      isVideo: false,
++    );
++    registerFallbackValue(source);
++    when(() => service.open(any(), onProgress: any(named: 'onProgress'))).thenAnswer((_) async => source);
++    when(() => service.close(any())).thenAnswer((_) async {});
++  });
++
++  tearDown(() => directory.deleteSync(recursive: true));
++
++  void answerSave(Future<MediaSaveResult> Function() answer) {
++    when(
++      () => service.save(
++        asset: any(named: 'asset'),
++        source: any(named: 'source'),
++        spec: any(named: 'spec'),
++        mode: any(named: 'mode'),
++        userId: any(named: 'userId'),
++        onProgress: any(named: 'onProgress'),
++      ),
++    ).thenAnswer((_) => answer());
++  }
++
++  Future<void> open(WidgetTester tester) async {
++    tester.view.physicalSize = const Size(1206, 2622);
++    tester.view.devicePixelRatio = 3;
++    addTearDown(tester.view.reset);
++    await tester.runAsync(() async {
++      final loaded = Completer<void>();
++      FileImage(
++        File(source.previewPath),
++      ).resolve(ImageConfiguration.empty).addListener(ImageStreamListener((_, _) => loaded.complete()));
++      await loaded.future;
++    });
++    await tester.pumpTestWidget(
++      context,
++      MediaEditorPage(asset: asset),
++      overrides: [mediaEditorServiceProvider.overrideWithValue(service)],
++    );
++    await tester.pumpAndSettle();
++  }
++
++  bool canSave(WidgetTester tester) => tester.widget<TextButton>(find.byKey(const Key('editor_save'))).enabled;
++
++  testWidgets('rotating enables saving and reaches the service', (tester) async {
++    answerSave(() async => throw const PhotoLibraryDeclined());
++    await open(tester);
++    expect(canSave(tester), isFalse);
++    await tester.tap(find.byKey(const Key('rotate_right')));
++    await tester.pumpAndSettle();
++    expect(canSave(tester), isTrue);
++
++    await tester.tap(find.byKey(const Key('editor_save')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const Key('save_original')));
++    await tester.pump(const Duration(seconds: 1));
++    final captured = verify(
++      () => service.save(
++        asset: any(named: 'asset'),
++        source: any(named: 'source'),
++        spec: captureAny(named: 'spec'),
++        mode: captureAny(named: 'mode'),
++        userId: any(named: 'userId'),
++        onProgress: any(named: 'onProgress'),
++      ),
++    ).captured;
++    expect((captured[0] as MediaEditSpec).quarterTurns, 1);
++    expect((captured[0] as MediaEditSpec).crop, MediaEditSpec.fullFrame);
++    expect(captured[1], MediaSaveMode.original);
++    await tester.pump(const Duration(seconds: 10));
++    expect(find.byType(MediaEditorPage), findsOneWidget);
++    expect(canSave(tester), isTrue);
++  });
++
++  testWidgets('drawing, undo and redo', (tester) async {
++    await open(tester);
++    await tester.tap(find.byIcon(Icons.draw_rounded));
++    await tester.pumpAndSettle();
++    await tester.drag(find.byType(DrawCanvas), const Offset(60, 40));
++    await tester.pumpAndSettle();
++    expect(canSave(tester), isTrue);
++    await tester.tap(find.byKey(const Key('editor_undo')));
++    await tester.pumpAndSettle();
++    expect(canSave(tester), isFalse);
++    await tester.tap(find.byKey(const Key('editor_redo')));
++    await tester.pumpAndSettle();
++    expect(canSave(tester), isTrue);
++    expect(tester.takeException(), isNull);
++  });
++
++  testWidgets('says so when the file cannot be opened', (tester) async {
++    when(
++      () => service.open(any(), onProgress: any(named: 'onProgress')),
++    ).thenAnswer((_) async => throw const MediaEditorException('gone'));
++    await open(tester);
++    expect(find.textContaining('gone'), findsOneWidget);
++    expect(canSave(tester), isFalse);
++  });
++}
+diff --git a/mobile/test/unit/editor/media_editor_service_test.dart b/mobile/test/unit/editor/media_editor_service_test.dart
+new file mode 100644
+index 0000000..667247a
+--- /dev/null
++++ b/mobile/test/unit/editor/media_editor_service_test.dart
+@@ -0,0 +1,221 @@
++import 'dart:io';
++
++import 'package:drift/drift.dart' as drift;
++import 'package:drift/native.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
++import 'package:immich_mobile/domain/models/media_edit.model.dart';
++import 'package:immich_mobile/domain/models/store.model.dart';
++import 'package:immich_mobile/domain/services/store.service.dart';
++import 'package:immich_mobile/domain/utils/background_sync.dart';
++import 'package:immich_mobile/infrastructure/repositories/db.repository.dart';
++import 'package:immich_mobile/infrastructure/repositories/store.repository.dart';
++import 'package:immich_mobile/repositories/media_editor.repository.dart';
++import 'package:immich_mobile/repositories/upload.repository.dart';
++import 'package:immich_mobile/services/media_editor.service.dart';
++import 'package:mocktail/mocktail.dart';
++
++import '../../infrastructure/repository.mock.dart';
++import '../../repository.mocks.dart';
++import '../factories/local_asset_factory.dart';
++import '../factories/remote_asset_factory.dart';
++
++class _MockEditor extends Mock implements MediaEditorRepository {}
++
++class _MockSync extends Mock implements BackgroundSyncManager {}
++
++const _source = MediaEditSource(
++  directory: 'work',
++  path: 'work/source.heic',
++  previewPath: 'work/preview.jpg',
++  width: 100,
++  height: 50,
++  durationMs: 0,
++  isVideo: false,
++);
++const _spec = MediaEditSpec(quarterTurns: 1);
++
++void main() {
++  late _MockEditor editor;
++  late MockUploadRepository uploads;
++  late MockAssetApiRepository api;
++  late MockRemoteAssetRepository remoteAssets;
++  late MockDriftLocalAssetRepository localAssets;
++  late _MockSync sync;
++  late MediaEditorService sut;
++  late RemoteAsset asset;
++  late List<String> calls;
++  late List<UploadResult> uploadResults;
++  late Drift db;
++
++  setUpAll(() async {
++    registerFallbackValue(_source);
++    registerFallbackValue(_spec);
++    registerFallbackValue(File('x'));
++    db = Drift(drift.DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
++    await StoreService.init(storeRepository: DriftStoreRepository(db), listenUpdates: false);
++    await StoreService.I.put(StoreKey.deviceId, 'phone');
++  });
++
++  tearDownAll(() => db.close());
++
++  setUp(() {
++    editor = _MockEditor();
++    uploads = MockUploadRepository();
++    api = MockAssetApiRepository();
++    remoteAssets = MockRemoteAssetRepository();
++    localAssets = MockDriftLocalAssetRepository();
++    sync = _MockSync();
++    calls = [];
++    uploadResults = [UploadResult.success(remoteAssetId: 'new', statusCode: 201)];
++    asset = RemoteAssetFactory.create(name: 'IMG_1.HEIC', localId: 'phone-1');
++    sut = MediaEditorService(editor, uploads, api, remoteAssets, localAssets, sync);
++
++    when(() => editor.render(any(), any())).thenAnswer((_) async => (path: 'work/edited.heic', checksum: 'sum'));
++    when(() => editor.replaceLocal(any(), any())).thenAnswer((_) async {
++      calls.add('replaceLocal');
++      return (id: 'phone-1', checksum: 'sum');
++    });
++    when(
++      () => editor.saveCopy(
++        sourceId: any(named: 'sourceId'),
++        file: any(named: 'file'),
++        name: any(named: 'name'),
++        isVideo: any(named: 'isVideo'),
++      ),
++    ).thenAnswer((_) async {
++      calls.add('saveCopy');
++      return (id: 'phone-2', checksum: 'sum');
++    });
++    when(() => editor.exportLocal(any(), any())).thenAnswer((_) async => 'work/kept.heic');
++    when(
++      () => uploads.uploadFile(
++        file: any(named: 'file'),
++        originalFileName: any(named: 'originalFileName'),
++        fields: any(named: 'fields'),
++        cancelToken: any(named: 'cancelToken'),
++        onProgress: any(named: 'onProgress'),
++        logContext: any(named: 'logContext'),
++      ),
++    ).thenAnswer((call) async {
++      calls.add('upload ${call.namedArguments[#originalFileName]}');
++      return uploadResults.removeAt(0);
++    });
++    when(
++      () => api.copyDetails(
++        from: any(named: 'from'),
++        to: any(named: 'to'),
++        replacing: any(named: 'replacing'),
++      ),
++    ).thenAnswer((call) async => calls.add('details ${call.namedArguments[#to]} ${call.namedArguments[#replacing]}'));
++    when(
++      () => api.keepStackCover(
++        from: any(named: 'from'),
++        to: any(named: 'to'),
++      ),
++    ).thenAnswer((_) async => calls.add('cover'));
++    when(() => api.delete(any(), any())).thenAnswer((call) async {
++      calls.add('delete ${(call.positionalArguments[0] as List).single} force=${call.positionalArguments[1]}');
++    });
++    when(() => api.restoreTrash(any())).thenAnswer((_) async {
++      calls.add('restore');
++    });
++    when(() => remoteAssets.get(any())).thenAnswer((_) async => asset);
++    when(() => remoteAssets.trash(any())).thenAnswer((_) async {});
++    when(() => localAssets.getLocalIdsForRemote(any())).thenAnswer((_) async => {});
++    when(() => localAssets.updateHashes(any())).thenAnswer((_) async {});
++    when(() => sync.syncLocal()).thenAnswer((_) async {});
++    when(() => sync.syncRemote()).thenAnswer((_) async => true);
++  });
++
++  Future<MediaSaveResult> save(MediaSaveMode mode, [BaseAsset? target]) =>
++      sut.save(asset: target ?? asset, source: _source, spec: _spec, mode: mode, userId: asset.ownerId);
++
++  test('original replaces phone and server, trashing the old one last', () async {
++    final result = await save(MediaSaveMode.original);
++    expect(calls, ['upload IMG_1.heic', 'details new true', 'replaceLocal', 'cover', 'delete ${asset.id} force=false']);
++    expect(result.remoteId, 'new');
++    expect(result.replacedRemoteId, asset.id);
++    verify(() => localAssets.updateHashes({'phone-1': 'sum'})).called(1);
++  });
++
++  test('copy adds to phone and server and leaves the original alone', () async {
++    final result = await save(MediaSaveMode.copy);
++    expect(calls, ['upload IMG_1-edited.heic', 'details new false', 'saveCopy']);
++    expect(result.localId, 'phone-2');
++    expect(result.replacedRemoteId, isNull);
++  });
++
++  test('finds the phone copy when the asset came from search', () async {
++    when(() => localAssets.getLocalIdsForRemote([asset.id])).thenAnswer((_) async => {'phone-9'});
++    final fromSearch = RemoteAssetFactory.create(id: asset.id, ownerId: asset.ownerId);
++    await save(MediaSaveMode.original, fromSearch);
++    verify(() => editor.replaceLocal('phone-9', 'work/edited.heic')).called(1);
++  });
++
++  test('a photo only on the server never touches the phone', () async {
++    asset = RemoteAssetFactory.create(name: 'a.jpg');
++    await save(MediaSaveMode.original);
++    expect(calls, isNot(contains('replaceLocal')));
++    expect(calls.last, 'delete ${asset.id} force=false');
++  });
++
++  test('a photo only on the phone never touches the server', () async {
++    final result = await save(MediaSaveMode.original, LocalAssetFactory.create(id: 'phone-3'));
++    expect(calls, ['replaceLocal']);
++    expect(result.remoteId, isNull);
++  });
++
++  test('declining on the phone takes the upload back and keeps the original', () async {
++    when(() => editor.replaceLocal(any(), any())).thenThrow(const PhotoLibraryDeclined());
++    await expectLater(save(MediaSaveMode.original), throwsA(isA<PhotoLibraryDeclined>()));
++    expect(calls, ['upload IMG_1.heic', 'details new true', 'delete new force=true']);
++  });
++
++  test('declining never deletes something the server already had', () async {
++    uploadResults = [UploadResult.success(remoteAssetId: 'existing', statusCode: 200)];
++    when(() => editor.replaceLocal(any(), any())).thenThrow(const PhotoLibraryDeclined());
++    await expectLater(save(MediaSaveMode.original), throwsA(isA<PhotoLibraryDeclined>()));
++    expect(calls.where((c) => c.startsWith('delete')), isEmpty);
++  });
++
++  test('a failed upload changes nothing', () async {
++    uploadResults = [UploadResult.error(statusCode: 500, errorMessage: 'full')];
++    await expectLater(save(MediaSaveMode.original), throwsA(isA<MediaEditorException>()));
++    expect(calls, ['upload IMG_1.heic']);
++  });
++
++  test('a result identical to the original does not trash the original', () async {
++    uploadResults = [UploadResult.success(remoteAssetId: asset.id, statusCode: 200)];
++    final result = await save(MediaSaveMode.original);
++    expect(calls.where((c) => c.startsWith('delete')), isEmpty);
++    expect(result.replacedRemoteId, isNull);
++  });
++
++  test('uploads the version Photos kept when it rewrote the file', () async {
++    uploadResults.add(UploadResult.success(remoteAssetId: 'kept', statusCode: 201));
++    when(() => editor.replaceLocal(any(), any())).thenAnswer((_) async => (id: 'phone-1', checksum: 'other'));
++    final result = await save(MediaSaveMode.original);
++    expect(calls, [
++      'upload IMG_1.heic',
++      'details new true',
++      'upload IMG_1.heic',
++      'details kept true',
++      'delete new force=true',
++      'cover',
++      'delete ${asset.id} force=false',
++    ]);
++    expect(result.remoteId, 'kept');
++  });
++
++  test('a failing sync does not turn a saved edit into an error', () async {
++    when(() => sync.syncRemote()).thenThrow(Exception('offline'));
++    expect((await save(MediaSaveMode.original)).remoteId, 'new');
++  });
++
++  test('does not write to the server for a photo of someone else', () async {
++    asset = RemoteAssetFactory.create(localId: 'phone-1');
++    await sut.save(asset: asset, source: _source, spec: _spec, mode: MediaSaveMode.copy, userId: 'me');
++    expect(calls, ['saveCopy']);
++  });
++}

@@ -1,6 +1,6 @@
 # immich-search-toggle
 
-My build of the Immich iOS app (3.1.0) with one extra chip in search that switches between Newest first and Best match. It needs a patched Immich server to do anything useful, and that patch is in here too.
+My build of the Immich iOS app (3.1.0) with a chip in search that switches between Newest first and Best match, a photo and video editor, and a delete button that also removes the copy on the phone. The search chip needs a patched Immich server, and that patch is in here too. The editor and delete work without it.
 
 ## What it does
 
@@ -10,7 +10,22 @@ The server reads the order out of the search text. Put `!date` anywhere in a sea
 
 Typing `!best` on a phone gets old fast, so the app has a chip at the start of the filter row that adds the token for you. It remembers your pick between launches and starts on newest first. It also works for "similar photos": there the app sends only the token, and the server strips it and searches by the photo.
 
-Don't point this app at a stock server. There the token stays in your query and CLIP searches for "!date" along with everything else.
+Don't use the search chip on a stock server. There the token stays in your query and CLIP searches for "!date" along with everything else.
+
+### Delete
+
+Deleting a photo or video also deletes the copy on the phone, no matter if you opened it from the timeline or from search. iOS asks before it lets an app delete something, and if you say no there, nothing gets deleted on the server either. If you'd rather keep the phone copy, turn off "Also delete from this phone" in Settings, Preferences.
+
+### Editor
+
+Photos can be cropped, rotated, flipped and drawn on, videos can be trimmed, cropped, rotated and flipped. When you save you pick one of two:
+
+- Save as copy keeps the original and puts the edited version next to it.
+- Save as original replaces it. The old version goes to the server trash, and on the phone you can still get it back with Revert in Apple Photos.
+
+Both change the server and the phone, if the photo is on both. Edited Live Photos turn into normal photos.
+
+The editor isn't in the 3.1.0 release yet. For now you have to build it, see below.
 
 ## Installing
 
@@ -87,16 +102,17 @@ zip -qry Immich-sort-toggle.ipa Payload
 
 ## Putting the toggle on a newer Immich
 
-`patches/app-search-toggle.patch` is the whole app change against v3.1.0: the chip, the saved setting, the two labels in English and German, the cookie fix and a unit test.
+`patches/app-search-toggle.patch` is the whole app change against v3.1.0: the chip, the saved setting, the two labels in English and German, the cookie fix and a unit test. `patches/app-editor.patch` goes on top of it and adds the editor and the delete change.
 
 ```sh
 git clone https://github.com/immich-app/immich.git
 cd immich
 git checkout v3.3.5
 git apply -3 /path/to/immich-search-toggle/patches/app-search-toggle.patch
+git apply -3 /path/to/immich-search-toggle/patches/app-editor.patch
 ```
 
-On v3.3.5 six of the nine files go in clean. `search_api.repository.dart`, `search_filter.model.dart` and `app_settings.service.dart` changed upstream and need fixing by hand (`AppSettingsEnum` lost its Hive key argument, for one).
+On v3.3.5 six of the nine files go in clean. `search_api.repository.dart`, `search_filter.model.dart` and `app_settings.service.dart` changed upstream and need fixing by hand (`AppSettingsEnum` lost its Hive key argument, for one). I only tried that with the search patch, not with the editor one.
 
 After that copy `.github/workflows/ios-unsigned.yml` from here, set the Flutter and Xcode versions to whatever Immich's own `.github/workflows/build-mobile.yml` uses for that release, and build like above. Keep the app and the server on the same release.
 
