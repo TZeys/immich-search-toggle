@@ -147,6 +147,17 @@ jobs:
           swiftc -swift-version 5 -O Runner/Editor/MediaRenderer.swift EditorTests/main.swift -o /tmp/editor-tests
           /tmp/editor-tests
 
+      - name: Compile the photo library part for iOS
+        working-directory: mobile/ios
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          T=arm64-apple-ios15.0
+          mkdir -p /tmp/stub
+          swiftc -swift-version 5 -target $T -sdk "$SDK" -parse-as-library -emit-module -module-name Flutter \
+            -emit-module-path /tmp/stub/Flutter.swiftmodule EditorTests/FlutterStub.swift
+          swiftc -swift-version 5 -target $T -sdk "$SDK" -parse-as-library -typecheck -I /tmp/stub \
+            Runner/Editor/*.swift EditorTests/PHAssetStub.swift
+
   ios:
     needs: check
     runs-on: ${{ inputs.runner || 'macos-26' }}
