@@ -84,6 +84,27 @@ class AssetApiRepository extends ApiRepository {
     return _api.updateAsset(assetId, UpdateAssetDto(rating: Optional.present(rating)));
   }
 
+  Future<void> copyDetails({required String from, required String to, required bool replacing}) async {
+    await _api.copyAsset(
+      AssetCopyDto(
+        sourceId: from,
+        targetId: to,
+        albums: const Optional.present(true),
+        sidecar: const Optional.present(true),
+        favorite: Optional.present(replacing),
+        sharedLinks: Optional.present(replacing),
+        stack: Optional.present(replacing),
+      ),
+    );
+  }
+
+  Future<void> keepStackCover({required String from, required String to}) async {
+    final stack = (await _api.getAssetInfo(from))?.stack.orElse(null);
+    if (stack != null && stack.primaryAssetId == from) {
+      await _stacksApi.updateStack(stack.id, StackUpdateDto(primaryAssetId: Optional.present(to)));
+    }
+  }
+
   Future<AssetEditsResponseDto?> editAsset(String assetId, List<AssetEdit> edits) {
     return _api.editAsset(assetId, AssetEditsCreateDto(edits: edits.map((e) => e.toApi()).toList()));
   }

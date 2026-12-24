@@ -16,7 +16,6 @@ import 'package:immich_mobile/widgets/common/immich_toast.dart';
 /// This delete action has the following behavior:
 /// - Set the deletedAt information, put the asset in the trash in the server
 /// which will be permanently deleted after the number of days configure by the admin
-/// - Prompt to delete the asset locally
 class DeleteActionButton extends ConsumerWidget {
   final ActionSource source;
   final bool showConfirmation;
@@ -35,12 +34,15 @@ class DeleteActionButton extends ConsumerWidget {
       return;
     }
 
-    if (showConfirmation) {
+    if (showConfirmation && !await ref.read(actionProvider.notifier).hasLocalToDelete(source)) {
+      if (!context.mounted) {
+        return;
+      }
       final confirm = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: Text('delete'.t(context: context)),
-          content: Text('delete_action_confirmation_message'.t(context: context)),
+          content: Text('delete_server_only_confirmation'.t(context: context)),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
@@ -65,6 +67,9 @@ class DeleteActionButton extends ConsumerWidget {
     final stackIndex = ref.read(assetViewerProvider).stackIndex;
 
     final result = await ref.read(actionProvider.notifier).trashRemoteAndDeleteLocal(source);
+    if (result == null) {
+      return;
+    }
     ref.read(multiSelectProvider.notifier).reset();
 
     if (source == ActionSource.viewer && result.success) {

@@ -36,6 +36,9 @@ class DeleteTrashActionButton extends ConsumerWidget {
     }
 
     final result = await ref.read(actionProvider.notifier).deleteRemoteAndLocal(source);
+    if (result == null) {
+      return;
+    }
     ref.read(multiSelectProvider.notifier).reset();
 
     final successMessage = 'assets_permanently_deleted_count'.t(

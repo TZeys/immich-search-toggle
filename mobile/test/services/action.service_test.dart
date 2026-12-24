@@ -70,6 +70,38 @@ void main() {
     await Store.clear();
   });
 
+  group('deleting phone and server copies', () {
+    setUp(() {
+      when(() => assetApiRepository.delete(any(), any())).thenAnswer((_) async {});
+      when(() => remoteAssetRepository.trash(any())).thenAnswer((_) async {});
+      when(() => remoteAssetRepository.delete(any())).thenAnswer((_) async {});
+      when(() => localAssetRepository.delete(any())).thenAnswer((_) async {});
+    });
+
+    test('asks the phone before the server', () async {
+      when(() => assetMediaRepository.deleteAll(['l1'])).thenAnswer((_) async => ['l1']);
+      expect(await sut.trashRemoteAndDeleteLocal(['r1'], ['l1']), isTrue);
+      verifyInOrder([
+        () => assetMediaRepository.deleteAll(['l1']),
+        () => assetApiRepository.delete(['r1'], false),
+        () => remoteAssetRepository.trash(['r1']),
+      ]);
+    });
+
+    test('leaves the server alone when the prompt is declined', () async {
+      when(() => assetMediaRepository.deleteAll(any())).thenAnswer((_) async => []);
+      expect(await sut.trashRemoteAndDeleteLocal(['r1'], ['l1']), isFalse);
+      expect(await sut.deleteRemoteAndLocal(['r1'], ['l1']), isFalse);
+      verifyNever(() => assetApiRepository.delete(any(), any()));
+    });
+
+    test('skips the phone without a copy on it', () async {
+      expect(await sut.trashRemoteAndDeleteLocal(['r1'], []), isTrue);
+      verifyNever(() => assetMediaRepository.deleteAll(any()));
+      verify(() => assetApiRepository.delete(['r1'], false)).called(1);
+    });
+  });
+
   group('ActionService.updateRating', () {
     const assetId = 'asset_id_1';
 

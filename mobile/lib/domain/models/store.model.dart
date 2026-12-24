@@ -17,6 +17,7 @@ enum StoreKey<T> {
   readonlyModeEnabled<bool>._(138),
 
   smartSearchBestMatch<bool>._(9100),
+  deleteLocalWithRemote<bool>._(9101),
 
   syncMigrationStatus<String>._(1013),
 

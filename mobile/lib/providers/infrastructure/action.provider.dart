@@ -9,6 +9,7 @@ import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
 import 'package:immich_mobile/domain/models/asset_edit.model.dart';
 import 'package:immich_mobile/domain/services/asset.service.dart';
 import 'package:immich_mobile/domain/services/remote_album.service.dart';
+import 'package:immich_mobile/providers/app_settings.provider.dart';
 import 'package:immich_mobile/providers/asset_viewer/asset_viewer.provider.dart';
 import 'package:immich_mobile/providers/backup/asset_upload_progress.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
@@ -21,6 +22,7 @@ import 'package:immich_mobile/providers/user.provider.dart';
 import 'package:immich_mobile/providers/websocket.provider.dart';
 import 'package:immich_mobile/routing/router.dart';
 import 'package:immich_mobile/services/action.service.dart';
+import 'package:immich_mobile/services/app_settings.service.dart';
 import 'package:immich_mobile/services/foreground_upload.service.dart';
 import 'package:immich_mobile/utils/semver.dart';
 import 'package:immich_mobile/widgets/asset_grid/delete_dialog.dart';
@@ -84,6 +86,30 @@ class ActionNotifier extends Notifier<void> {
     }
 
     return localIds;
+  }
+
+  Future<List<String>> _getRemoteIdsToDelete(ActionSource source) async {
+    final ownerId = ref.read(currentUserProvider)?.id;
+    final ids = _getOwnedRemoteIdsForSource(source).toSet();
+    for (final remoteId in _getAssets(source).whereType<LocalAsset>().map((asset) => asset.remoteId).nonNulls) {
+      final remote = await _assetService.getRemoteAsset(remoteId);
+      if (remote != null && remote.ownerId == ownerId) {
+        ids.add(remote.id);
+      }
+    }
+    return ids.toList(growable: false);
+  }
+
+  Future<List<String>> _getLocalIdsToDelete(ActionSource source, List<String> remoteIds) async {
+    if (!ref.read(appSettingsServiceProvider).getSetting(AppSettingsEnum.deleteLocalWithRemote)) {
+      return const [];
+    }
+    final localOnlyIds = _getAssets(source).whereType<LocalAsset>().map((asset) => asset.id);
+    return {...localOnlyIds, ...await _service.getLocalIdsForRemote(remoteIds)}.toList(growable: false);
+  }
+
+  Future<bool> hasLocalToDelete(ActionSource source) async {
+    return (await _getLocalIdsToDelete(source, await _getRemoteIdsToDelete(source))).isNotEmpty;
   }
 
   List<String> _getOwnedRemoteIdsForSource(ActionSource source) {
@@ -247,11 +273,13 @@ class ActionNotifier extends Notifier<void> {
     }
   }
 
-  Future<ActionResult> trashRemoteAndDeleteLocal(ActionSource source) async {
-    final ids = _getOwnedRemoteIdsForSource(source);
-    final localIds = _getLocalIdsForSource(source);
+  Future<ActionResult?> trashRemoteAndDeleteLocal(ActionSource source) async {
+    final ids = await _getRemoteIdsToDelete(source);
     try {
-      await _service.trashRemoteAndDeleteLocal(ids, localIds);
+      final localIds = await _getLocalIdsToDelete(source, ids);
+      if (!await _service.trashRemoteAndDeleteLocal(ids, localIds)) {
+        return null;
+      }
       return ActionResult(count: ids.length, success: true);
     } catch (error, stack) {
       _logger.severe('Failed to delete assets', error, stack);
@@ -259,11 +287,13 @@ class ActionNotifier extends Notifier<void> {
     }
   }
 
-  Future<ActionResult> deleteRemoteAndLocal(ActionSource source) async {
-    final ids = _getOwnedRemoteIdsForSource(source);
-    final localIds = _getLocalIdsForSource(source);
+  Future<ActionResult?> deleteRemoteAndLocal(ActionSource source) async {
+    final ids = await _getRemoteIdsToDelete(source);
     try {
-      await _service.deleteRemoteAndLocal(ids, localIds);
+      final localIds = await _getLocalIdsToDelete(source, ids);
+      if (!await _service.deleteRemoteAndLocal(ids, localIds)) {
+        return null;
+      }
       return ActionResult(count: ids.length, success: true);
     } catch (error, stack) {
       _logger.severe('Failed to delete assets', error, stack);

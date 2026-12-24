@@ -125,22 +125,32 @@ class ActionService {
     return count;
   }
 
-  Future<void> trashRemoteAndDeleteLocal(List<String> remoteIds, List<String> localIds) async {
-    await _assetApiRepository.delete(remoteIds, false);
-    await _remoteAssetRepository.trash(remoteIds);
-
-    if (localIds.isNotEmpty) {
-      await _deleteLocalAssets(localIds);
-    }
+  Future<Set<String>> getLocalIdsForRemote(List<String> remoteIds) {
+    return _localAssetRepository.getLocalIdsForRemote(remoteIds);
   }
 
-  Future<void> deleteRemoteAndLocal(List<String> remoteIds, List<String> localIds) async {
-    await _assetApiRepository.delete(remoteIds, true);
-    await _remoteAssetRepository.delete(remoteIds);
-
-    if (localIds.isNotEmpty) {
-      await _deleteLocalAssets(localIds);
+  Future<bool> trashRemoteAndDeleteLocal(List<String> remoteIds, List<String> localIds) async {
+    if (localIds.isNotEmpty && await _deleteLocalAssets(localIds) == 0) {
+      return false;
     }
+
+    if (remoteIds.isNotEmpty) {
+      await _assetApiRepository.delete(remoteIds, false);
+      await _remoteAssetRepository.trash(remoteIds);
+    }
+    return true;
+  }
+
+  Future<bool> deleteRemoteAndLocal(List<String> remoteIds, List<String> localIds) async {
+    if (localIds.isNotEmpty && await _deleteLocalAssets(localIds) == 0) {
+      return false;
+    }
+
+    if (remoteIds.isNotEmpty) {
+      await _assetApiRepository.delete(remoteIds, true);
+      await _remoteAssetRepository.delete(remoteIds);
+    }
+    return true;
   }
 
   Future<int> deleteLocal(List<String> localIds) async {

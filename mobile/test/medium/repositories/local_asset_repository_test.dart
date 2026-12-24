@@ -19,6 +19,26 @@ void main() {
     await ctx.dispose();
   });
 
+  group('getLocalIdsForRemote', () {
+    test('finds every copy by checksum and skips iOS shared albums', () async {
+      final user = await ctx.newUser();
+      final remote = await ctx.newRemoteAsset(ownerId: user.id);
+      final other = await ctx.newRemoteAsset(ownerId: user.id);
+      final first = await ctx.newLocalAsset(checksum: remote.checksum);
+      final second = await ctx.newLocalAsset(checksum: remote.checksum);
+      final shared = await ctx.newLocalAsset(checksum: remote.checksum);
+      await ctx.newLocalAsset(checksum: other.checksum);
+      await ctx.newLocalAsset();
+      final album = await ctx.newLocalAlbum(isIosSharedAlbum: true);
+      await ctx.newLocalAlbumAsset(albumId: album.id, assetId: shared.id);
+      final normal = await ctx.newLocalAlbum();
+      await ctx.newLocalAlbumAsset(albumId: normal.id, assetId: first.id);
+
+      expect(await sut.getLocalIdsForRemote([remote.id]), {first.id, second.id});
+      expect(await sut.getLocalIdsForRemote([]), isEmpty);
+    });
+  });
+
   group('getRemovalCandidates', () {
     final cutoffDate = DateTime(2024, 1, 1);
     final beforeCutoff = DateTime(2023, 12, 31);

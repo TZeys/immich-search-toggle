@@ -43,29 +43,108 @@ jobs:
       - name: Analyze changed files
         run: >
           dart analyze --fatal-infos
-          lib/models/search/search_filter.model.dart
-          lib/infrastructure/repositories/search_api.repository.dart
-          lib/presentation/pages/search/drift_search.page.dart
-          lib/services/app_settings.service.dart
+          lib/domain/models/media_edit.model.dart
           lib/domain/models/store.model.dart
+          lib/infrastructure/repositories/local_asset.repository.dart
+          lib/infrastructure/repositories/search_api.repository.dart
+          lib/models/search/search_filter.model.dart
+          lib/presentation/pages/editor/draw_canvas.widget.dart
+          lib/presentation/pages/editor/media_editor.page.dart
+          lib/presentation/pages/editor/stroke_painter.dart
+          lib/presentation/pages/editor/video_trimmer.widget.dart
+          lib/presentation/pages/search/drift_search.page.dart
+          lib/presentation/pages/search/paginated_search.provider.dart
+          lib/presentation/widgets/action_buttons/delete_action_button.widget.dart
+          lib/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart
+          lib/presentation/widgets/action_buttons/delete_trash_action_button.widget.dart
+          lib/presentation/widgets/action_buttons/edit_media_action_button.widget.dart
+          lib/presentation/widgets/asset_viewer/bottom_bar.widget.dart
+          lib/presentation/widgets/bottom_sheet/archive_bottom_sheet.widget.dart
+          lib/presentation/widgets/bottom_sheet/favorite_bottom_sheet.widget.dart
+          lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart
+          lib/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart
+          lib/providers/infrastructure/action.provider.dart
+          lib/repositories/asset_api.repository.dart
+          lib/repositories/asset_media.repository.dart
+          lib/repositories/media_editor.repository.dart
+          lib/repositories/upload.repository.dart
+          lib/services/action.service.dart
+          lib/services/app_settings.service.dart
+          lib/services/media_editor.service.dart
+          lib/widgets/settings/preference_settings/delete_setting.dart
+          lib/widgets/settings/preference_settings/preference_setting.dart
+          test/medium/repositories/local_asset_repository_test.dart
+          test/services/action.service_test.dart
+          test/unit/editor/draw_canvas_test.dart
+          test/unit/editor/media_edit_model_test.dart
+          test/unit/editor/media_editor_page_test.dart
+          test/unit/editor/media_editor_service_test.dart
           test/unit/search_filter_order_test.dart
 
       - name: Format check
         continue-on-error: true
         run: >
           dart format --output=none --set-exit-if-changed
-          lib/models/search/search_filter.model.dart
-          lib/infrastructure/repositories/search_api.repository.dart
-          lib/presentation/pages/search/drift_search.page.dart
-          lib/services/app_settings.service.dart
+          lib/domain/models/media_edit.model.dart
           lib/domain/models/store.model.dart
+          lib/infrastructure/repositories/local_asset.repository.dart
+          lib/infrastructure/repositories/search_api.repository.dart
+          lib/models/search/search_filter.model.dart
+          lib/presentation/pages/editor/draw_canvas.widget.dart
+          lib/presentation/pages/editor/media_editor.page.dart
+          lib/presentation/pages/editor/stroke_painter.dart
+          lib/presentation/pages/editor/video_trimmer.widget.dart
+          lib/presentation/pages/search/drift_search.page.dart
+          lib/presentation/pages/search/paginated_search.provider.dart
+          lib/presentation/widgets/action_buttons/delete_action_button.widget.dart
+          lib/presentation/widgets/action_buttons/delete_permanent_action_button.widget.dart
+          lib/presentation/widgets/action_buttons/delete_trash_action_button.widget.dart
+          lib/presentation/widgets/action_buttons/edit_media_action_button.widget.dart
+          lib/presentation/widgets/asset_viewer/bottom_bar.widget.dart
+          lib/presentation/widgets/bottom_sheet/archive_bottom_sheet.widget.dart
+          lib/presentation/widgets/bottom_sheet/favorite_bottom_sheet.widget.dart
+          lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart
+          lib/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart
+          lib/providers/infrastructure/action.provider.dart
+          lib/repositories/asset_api.repository.dart
+          lib/repositories/asset_media.repository.dart
+          lib/repositories/media_editor.repository.dart
+          lib/repositories/upload.repository.dart
+          lib/services/action.service.dart
+          lib/services/app_settings.service.dart
+          lib/services/media_editor.service.dart
+          lib/widgets/settings/preference_settings/delete_setting.dart
+          lib/widgets/settings/preference_settings/preference_setting.dart
+          test/medium/repositories/local_asset_repository_test.dart
+          test/services/action.service_test.dart
+          test/unit/editor/draw_canvas_test.dart
+          test/unit/editor/media_edit_model_test.dart
+          test/unit/editor/media_editor_page_test.dart
+          test/unit/editor/media_editor_service_test.dart
           test/unit/search_filter_order_test.dart
 
       - name: Unit test
-        run: flutter test test/unit/search_filter_order_test.dart
+        run: >
+          flutter test
+          test/unit/search_filter_order_test.dart
+          test/unit/editor
+          test/services/action.service_test.dart
+          test/medium/repositories/local_asset_repository_test.dart
+
+  renderer:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Editor renderer test
+        working-directory: mobile/ios
+        run: |
+          swiftc -swift-version 5 -O Runner/Editor/MediaRenderer.swift EditorTests/main.swift -o /tmp/editor-tests
+          /tmp/editor-tests
 
   ios:
-    needs: check
+    needs: [check, renderer]
     runs-on: macos-26
     timeout-minutes: 75
     steps:
@@ -140,6 +219,10 @@ jobs:
           else
             echo "::warning::toggle strings not found in App.framework"
           fi
+          grep -aq "delete_setting_local_title" "$APP/Frameworks/App.framework/App"
+          grep -aq "immich/media_editor" "$APP/Frameworks/App.framework/App"
+          grep -aq "immich/media_editor" "$APP/$EXE"
+          echo "editor and delete setting present"
 
       - uses: actions/upload-artifact@v4
         with:

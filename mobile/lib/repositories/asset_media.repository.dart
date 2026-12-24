@@ -14,6 +14,7 @@ import 'package:immich_mobile/infrastructure/repositories/storage.repository.dar
 import 'package:immich_mobile/platform/native_sync_api.g.dart';
 import 'package:immich_mobile/providers/infrastructure/platform.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/storage.provider.dart';
+import 'package:immich_mobile/repositories/media_editor.repository.dart';
 import 'package:immich_mobile/services/api.service.dart';
 import 'package:immich_mobile/utils/image_url_builder.dart';
 import 'package:logging/logging.dart';
@@ -53,6 +54,13 @@ class AssetMediaRepository {
         );
       } else {
         return PhotoManager.editor.deleteWithIds(ids);
+      }
+    }
+    if (CurrentPlatform.isIOS) {
+      try {
+        return await const MediaEditorRepository().deleteLocal(ids);
+      } on PhotoLibraryDeclined {
+        return const [];
       }
     }
     return PhotoManager.editor.deleteWithIds(ids);

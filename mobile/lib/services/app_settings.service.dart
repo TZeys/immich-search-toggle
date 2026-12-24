@@ -6,6 +6,7 @@ enum AppSettingsEnum<T> {
   manageLocalMediaAndroid<bool>(StoreKey.manageLocalMediaAndroid, null, false),
   enableHapticFeedback<bool>(StoreKey.enableHapticFeedback, null, true),
   smartSearchBestMatch<bool>(StoreKey.smartSearchBestMatch, null, false),
+  deleteLocalWithRemote<bool>(StoreKey.deleteLocalWithRemote, null, true),
   readonlyModeEnabled<bool>(StoreKey.readonlyModeEnabled, "readonlyModeEnabled", false);
 
   const AppSettingsEnum(this.storeKey, this.hiveKey, this.defaultValue);

@@ -63,6 +63,18 @@ class PaginatedSearchNotifier extends StateNotifier<SearchState> {
     _assetCountController.add(assets.length);
   }
 
+  void replaceAsset(String remoteId, BaseAsset replacement) {
+    if (!state.assets.any((asset) => asset.remoteId == remoteId)) {
+      return;
+    }
+    state = SearchState(
+      assets: [for (final asset in state.assets) asset.remoteId == remoteId ? replacement : asset],
+      nextPage: state.nextPage,
+      isLoading: state.isLoading,
+    );
+    _assetCountController.add(state.assets.length);
+  }
+
   void clear() {
     state = const SearchState();
     _assetCountController.add(0);

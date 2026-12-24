@@ -44,11 +44,13 @@ class DeletePermanentActionButton extends ConsumerWidget {
       return;
     }
 
-    if (source == ActionSource.viewer) {
+    final result = await ref.read(actionProvider.notifier).deleteRemoteAndLocal(source);
+    if (result == null) {
+      return;
+    }
+    if (source == ActionSource.viewer && result.success) {
       EventStream.shared.emit(const ViewerReloadAssetEvent());
     }
-
-    final result = await ref.read(actionProvider.notifier).deleteRemoteAndLocal(source);
     ref.read(multiSelectProvider.notifier).reset();
 
     final successMessage = 'delete_permanently_action_prompt'.t(

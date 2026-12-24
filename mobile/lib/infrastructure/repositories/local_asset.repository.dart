@@ -76,6 +76,36 @@ class DriftLocalAssetRepository extends DriftDatabaseRepository {
     });
   }
 
+  Future<Set<String>> getLocalIdsForRemote(Iterable<String> remoteIds) async {
+    final sharedAlbumAssets = _db.localAlbumAssetEntity.selectOnly()
+      ..addColumns([_db.localAlbumAssetEntity.assetId])
+      ..join([
+        innerJoin(
+          _db.localAlbumEntity,
+          _db.localAlbumAssetEntity.albumId.equalsExp(_db.localAlbumEntity.id),
+          useColumns: false,
+        ),
+      ])
+      ..where(_db.localAlbumEntity.isIosSharedAlbum.equals(true));
+
+    final result = <String>{};
+    for (final slice in remoteIds.toSet().slices(kDriftMaxChunk)) {
+      final query =
+          _db.localAssetEntity.selectOnly().join([
+              innerJoin(
+                _db.remoteAssetEntity,
+                _db.localAssetEntity.checksum.equalsExp(_db.remoteAssetEntity.checksum),
+                useColumns: false,
+              ),
+            ])
+            ..addColumns([_db.localAssetEntity.id])
+            ..where(_db.remoteAssetEntity.id.isIn(slice) & _db.localAssetEntity.id.isNotInQuery(sharedAlbumAssets));
+      final ids = await query.map((row) => row.read(_db.localAssetEntity.id)!).get();
+      result.addAll(ids);
+    }
+    return result;
+  }
+
   Future<LocalAsset?> getById(String id) {
     final query = _db.localAssetEntity.select()..where((lae) => lae.id.equals(id));
 

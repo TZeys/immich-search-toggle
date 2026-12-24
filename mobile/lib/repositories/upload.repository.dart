@@ -136,7 +136,7 @@ class UploadRepository {
 
       try {
         final responseBody = jsonDecode(responseBodyString);
-        return UploadResult.success(remoteAssetId: responseBody['id'] as String);
+        return UploadResult.success(remoteAssetId: responseBody['id'] as String, statusCode: response.statusCode);
       } catch (e) {
         return UploadResult.error(errorMessage: 'Failed to parse server response');
       }
@@ -195,8 +195,8 @@ class UploadResult {
     this.statusCode,
   });
 
-  factory UploadResult.success({required String remoteAssetId}) {
-    return UploadResult(isSuccess: true, isCancelled: false, remoteAssetId: remoteAssetId);
+  factory UploadResult.success({required String remoteAssetId, int? statusCode}) {
+    return UploadResult(isSuccess: true, isCancelled: false, remoteAssetId: remoteAssetId, statusCode: statusCode);
   }
 
   factory UploadResult.error({String? errorMessage, int? statusCode}) {
