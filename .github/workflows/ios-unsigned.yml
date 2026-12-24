@@ -2,6 +2,10 @@ name: Unsigned iOS build
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac image for the app build
+        default: macos-26
   push:
     branches: [main]
     paths:
@@ -10,7 +14,7 @@ on:
       - '.github/workflows/ios-unsigned.yml'
 
 concurrency:
-  group: ios-unsigned
+  group: ios-unsigned-${{ github.ref_name }}-${{ inputs.runner || 'macos-26' }}
   cancel-in-progress: true
 
 env:
@@ -145,7 +149,7 @@ jobs:
 
   ios:
     needs: check
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
